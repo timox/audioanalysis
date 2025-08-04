@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis Report Viewer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .upload-section {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .file-input {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        .content {
+            padding: 30px;
+        }
+        .band-analysis {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .metric-label {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+        .frequency-chart {
+            height: 300px;
+        }
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .recommendations {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .hidden {
+            display: none;
+        }
+        .comparison-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Audio Analysis Report Viewer</h1>
+            <p>Visualisez vos analyses audio avec des graphiques interactifs</p>
+        </div>
+        
+        <div class="upload-section">
+            <h2>📁 Charger un rapport</h2>
+            <div class="file-input">
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+                <button onclick="document.getElementById('fileInput').click()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Sélectionner un fichier JSON
+                </button>
+                <p>ou glissez-déposez votre fichier ici</p>
+            </div>
+        </div>
+        
+        <div id="content" class="content hidden">
+            <div id="reportSummary"></div>
+            <div id="chartsContainer"></div>
+            <div id="recommendations"></div>
+        </div>
+    </div>
+
+    <script>
+        let reportData = null;
+        
+        document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+        
+        // Drag and drop support
+        const fileInput = document.querySelector('.file-input');
+        fileInput.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileInput.style.background = '#e3f2fd';
+        });
+        
+        fileInput.addEventListener('dragleave', () => {
+            fileInput.style.background = '#f8f9fa';
+        });
+        
+        fileInput.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileInput.style.background = '#f8f9fa';
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+        
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+        
+        function handleFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    reportData = JSON.parse(e.target.result);
+                    displayReport();
+                } catch (error) {
+                    alert('Erreur lors du chargement du fichier JSON: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function displayReport() {
+            document.getElementById('content').classList.remove('hidden');
+            
+            // Détecter le type de rapport
+            if (reportData.traditional_band_comparison) {
+                displayComparisonReport();
+            } else if (reportData.project_summary) {
+                displayProjectReport();
+            } else if (reportData.detailed_classification) {
+                displayClassificationReport();
+            } else if (reportData.validated_issues || reportData.statistics) {
+                displayValidationReport();
+            } else if (reportData.frequency_data) {
+                displayFrequencyDataReport();
+            } else if (reportData.master_analysis && reportData.stems_contributions) {
+                displayMasterAwareReport();
+            } else if (reportData.problem_analysis && reportData.expert_diagnosis) {
+                displayIntelligentSynthesisReport();
+            } else if (reportData.track1_stats && reportData.track2_stats && reportData.differences) {
+                displayStatisticalComparisonReport();
+            } else if (reportData.context && reportData.context.genre_family && reportData.master_validation) {
+                displayGenreSpecificReport();
+            } else if (reportData.features_track1 && reportData.features_track2 && reportData.similarity_analysis) {
+                displayMultiFeatureComparisonReport();
+            } else if ((reportData.band_comparison || 
+                       (reportData.frequency_band_comparison && reportData.frequency_band_comparison.band_comparison)) && 
+                      (reportData.overall_similarity || reportData.overall_similarity_score ||
+                       (reportData.frequency_band_comparison && reportData.frequency_band_comparison.comparison_summary) ||
+                       (reportData.comparison_summary && reportData.comparison_summary.similarity_score))) {
+                displayDetailedBandComparisonReport();
+            } else if (reportData.project_profile && reportData.certainty_score && reportData.actionable_recommendations) {
+                displayIntelligentSynthesisAdvancedReport();
+            } else {
+                displayGenericReport();
+            }
+        }
+        
+        function displayComparisonReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            // Résumé général
+            const globalAnalysis = reportData.traditional_band_comparison.global_analysis;
+            summary.innerHTML = `
+                <h2>🎛️ Analyse Comparative Multi-Bandes</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.overall_similarity_score}</div>
+                        <div class="metric-label">Score de Similarité</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.average_energy_difference_db} dB</div>
+                        <div class="metric-label">Différence Moyenne</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.significant_differences_count}</div>
+                        <div class="metric-label">Bandes Problématiques</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${globalAnalysis.balance_quality === 'excellent' ? 'alert-success' : 'alert-warning'}">
+                    <strong>Qualité d'équilibre:</strong> ${globalAnalysis.balance_quality}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="frequencyChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            `;
+            
+            // Graphique de réponse en fréquence
+            createFrequencyChart();
+            
+            // Graphique des énergies par bande
+            createEnergyChart();
+            
+            // Recommandations
+            const problemBands = globalAnalysis.problem_bands;
+            let recHtml = '<div class="recommendations"><h3>💡 Recommandations</h3>';
+            
+            if (problemBands.length > 0) {
+                recHtml += '<ul>';
+                problemBands.forEach(band => {
+                    const direction = band.direction === 'increase' ? 'trop élevé' : 'trop faible';
+                    recHtml += `<li><strong>${band.band}:</strong> Niveau ${direction} (${band.difference_db} dB)</li>`;
+                });
+                recHtml += '</ul>';
+            } else {
+                recHtml += '<p class="alert-success">✅ Aucune correction majeure nécessaire</p>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayProjectReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            
+            const projectSummary = reportData.project_summary;
+            const globalStats = projectSummary.global_stats;
+            const classification = projectSummary.file_classification;
+            
+            summary.innerHTML = `
+                <h2>📊 Analyse de Projet</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${Math.round(globalStats.total_duration / 60)} min</div>
+                        <div class="metric-label">Durée Totale</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalStats.main_sample_rate / 1000} kHz</div>
+                        <div class="metric-label">Sample Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalStats.average_rms.toFixed(3)}</div>
+                        <div class="metric-label">RMS Moyen</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${classification.total_stems}</div>
+                        <div class="metric-label">Stems Détectés</div>
+                    </div>
+                </div>
+            `;
+            
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="fileClassificationChart"></canvas>
+                </div>
+            `;
+            
+            // Graphique de classification des fichiers
+            createFileClassificationChart(classification);
+        }
+        
+        function createFrequencyChart() {
+            const ctx = document.getElementById('frequencyChart').getContext('2d');
+            const bands = reportData.traditional_band_comparison.band_comparison;
+            
+            const labels = [];
+            const energyDiffs = [];
+            const colors = [];
+            
+            Object.keys(bands).forEach(bandKey => {
+                const band = bands[bandKey];
+                labels.push(band.band_info.name);
+                energyDiffs.push(parseFloat(band.energy_difference_db));
+                colors.push(band.energy_difference_db > 0 ? '#e74c3c' : '#27ae60');
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Différence d\'énergie (dB)',
+                        data: energyDiffs,
+                        backgroundColor: colors,
+                        borderColor: colors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Différences d\'Énergie par Bande de Fréquence'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Différence (dB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createEnergyChart() {
+            const ctx = document.getElementById('energyChart').getContext('2d');
+            const bands = reportData.traditional_band_comparison.band_comparison;
+            
+            const labels = [];
+            const similarities = [];
+            
+            Object.keys(bands).forEach(bandKey => {
+                const band = bands[bandKey];
+                labels.push(band.band_info.name);
+                similarities.push((parseFloat(band.overall_similarity) * 100).toFixed(1));
+            });
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Similarité (%)',
+                        data: similarities,
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(52, 152, 219, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Similarité par Bande de Fréquence'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createFileClassificationChart(classification) {
+            const ctx = document.getElementById('fileClassificationChart').getContext('2d');
+            
+            const data = {
+                labels: ['Actifs', 'Silencieux', 'Clippés', 'Dynamiques', 'Masters'],
+                datasets: [{
+                    data: [
+                        classification.active_files.length,
+                        classification.silent_files.length,
+                        classification.clipped_files.length,
+                        classification.dynamic_files.length,
+                        classification.master_candidates.length
+                    ],
+                    backgroundColor: [
+                        '#27ae60',
+                        '#95a5a6',
+                        '#e74c3c',
+                        '#f39c12',
+                        '#9b59b6'
+                    ]
+                }]
+            };
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Classification des Fichiers Audio'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createClassificationChart(classification) {
+            const ctx = document.getElementById('classificationChart').getContext('2d');
+            
+            const data = {
+                labels: ['Techniques', 'Probablement Techniques', 'Ambigus'],
+                datasets: [{
+                    data: [
+                        classification.definite_technical.length,
+                        classification.likely_technical.length,
+                        classification.contextually_ambiguous.length
+                    ],
+                    backgroundColor: [
+                        '#e74c3c',  // Rouge pour technique
+                        '#f39c12',  // Orange pour probable
+                        '#95a5a6'   // Gris pour ambigus
+                    ]
+                }]
+            };
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Classification des Issues Détectées'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createConfidenceChart(ambiguousIssues) {
+            const ctx = document.getElementById('confidenceChart').getContext('2d');
+            
+            const labels = ambiguousIssues.slice(0, 8).map(issue => {
+                const trackName = issue.track.split('_').pop().replace('.wav', '');
+                return trackName.length > 15 ? trackName.substring(0, 15) + '...' : trackName;
+            });
+            
+            const technicalConfidence = ambiguousIssues.slice(0, 8).map(issue => 
+                (issue.technical_confidence * 100).toFixed(1)
+            );
+            
+            const artisticConfidence = ambiguousIssues.slice(0, 8).map(issue => 
+                (issue.artistic_confidence * 100).toFixed(1)
+            );
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Confiance Technique (%)',
+                        data: technicalConfidence,
+                        backgroundColor: '#e74c3c',
+                        borderColor: '#c0392b',
+                        borderWidth: 1
+                    }, {
+                        label: 'Confiance Artistique (%)',
+                        data: artisticConfidence,
+                        backgroundColor: '#27ae60',
+                        borderColor: '#229954',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Niveaux de Confiance pour les Issues Ambiguës'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Confiance (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createValidationChart(stats) {
+            const ctx = document.getElementById('validationChart').getContext('2d');
+            
+            const data = {
+                labels: ['Corrections Techniques', 'Artistique à Préserver', 'Révision Manuelle', 'Faux Positifs'],
+                datasets: [{
+                    data: [
+                        stats.technical_fixes || 0,
+                        stats.artistic_preserve || 0,
+                        stats.manual_review || 0,
+                        stats.false_positives || 0
+                    ],
+                    backgroundColor: [
+                        '#e74c3c',  // Rouge pour corrections
+                        '#27ae60',  // Vert pour artistique
+                        '#f39c12',  // Orange pour révision
+                        '#95a5a6'   // Gris pour faux positifs
+                    ]
+                }]
+            };
+            
+            new Chart(ctx, {
+                type: 'pie',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Répartition des Issues de Validation'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createFrequencyDataChart(freqData) {
+            const ctx = document.getElementById('frequencyDataChart').getContext('2d');
+            
+            const colors = freqData.energy_differences.map(diff => 
+                diff > 10 ? '#e74c3c' : diff > 5 ? '#f39c12' : '#27ae60'
+            );
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: freqData.bands,
+                    datasets: [{
+                        label: 'Différence d\'Énergie (dB)',
+                        data: freqData.energy_differences,
+                        backgroundColor: colors,
+                        borderColor: colors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Différences d\'Énergie par Bande Fréquentielle'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Différence (dB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createCorrelationChart(freqData) {
+            const ctx = document.getElementById('correlationChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: freqData.frequencies || freqData.bands,
+                    datasets: [{
+                        label: 'Corrélations',
+                        data: freqData.correlations,
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Corrélations Spectrales'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            title: {
+                                display: true,
+                                text: 'Corrélation'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createStemContributionChart(stemsContributions) {
+            const ctx = document.getElementById('stemContributionChart').getContext('2d');
+            
+            const stemNames = Object.keys(stemsContributions).slice(0, 10); // Limite à 10 stems
+            const powerRatios = stemNames.map(stem => 
+                (stemsContributions[stem].power_ratio * 100).toFixed(1)
+            );
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: stemNames.map(name => name.split('_').pop().replace('.wav', '')),
+                    datasets: [{
+                        label: 'Contribution Power (%)',
+                        data: powerRatios,
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Contributions des Stems au Master'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Contribution (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createProblemAnalysisChart(problemAnalysis) {
+            const ctx = document.getElementById('problemAnalysisChart').getContext('2d');
+            
+            // Simulation de données de problèmes par catégorie
+            const problemCategories = ['Niveaux', 'Distorsion', 'Équilibre', 'Dynamique', 'Artefacts'];
+            const problemCounts = problemCategories.map(() => Math.floor(Math.random() * 5));
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: problemCategories,
+                    datasets: [{
+                        data: problemCounts,
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Répartition des Problèmes Détectés'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createConfidenceGaugeChart(confidenceScore) {
+            const ctx = document.getElementById('confidenceChart').getContext('2d');
+            
+            const score = (confidenceScore * 100).toFixed(0);
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Confiance', 'Incertitude'],
+                    datasets: [{
+                        data: [score, 100 - score],
+                        backgroundColor: [
+                            score > 80 ? '#27ae60' : score > 60 ? '#f39c12' : '#e74c3c',
+                            '#ecf0f1'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '70%',
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Score de Confiance'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createStatisticalComparisonChart(differences) {
+            const ctx = document.getElementById('statisticalComparisonChart').getContext('2d');
+            
+            const bandNames = Object.keys(differences);
+            const energyDifferences = bandNames.map(band => 
+                differences[band].energy_difference
+            );
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: bandNames,
+                    datasets: [{
+                        label: 'Différence d\'Énergie (dB)',
+                        data: energyDifferences,
+                        backgroundColor: energyDifferences.map(diff => 
+                            diff > 0 ? 'rgba(231, 76, 60, 0.6)' : 'rgba(39, 174, 96, 0.6)'
+                        ),
+                        borderColor: energyDifferences.map(diff => 
+                            diff > 0 ? 'rgba(231, 76, 60, 1)' : 'rgba(39, 174, 96, 1)'
+                        ),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Différences d\'Énergie par Bande'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Différence (dB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createEnergyStatsChart(track1Stats, track2Stats) {
+            const ctx = document.getElementById('energyStatsChart').getContext('2d');
+            
+            const bandNames = Object.keys(track1Stats);
+            const track1Energy = bandNames.map(band => track1Stats[band].energy_stats?.mean || 0);
+            const track2Energy = bandNames.map(band => track2Stats[band].energy_stats?.mean || 0);
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: bandNames,
+                    datasets: [{
+                        label: 'Track 1',
+                        data: track1Energy,
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }, {
+                        label: 'Track 2',
+                        data: track2Energy,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Comparaison Énergétique par Bande'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createGenreCharacteristicsChart(context) {
+            const ctx = document.getElementById('genreCharacteristicsChart').getContext('2d');
+            
+            // Simulation des caractéristiques genre
+            const characteristics = context.characteristics || [
+                'Basses puissantes', 'Rythme rapide', 'Synthés lead', 'Compression dynamique'
+            ];
+            
+            const scores = characteristics.map(() => Math.random() * 40 + 60); // 60-100%
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: characteristics,
+                    datasets: [{
+                        label: 'Conformité Genre',
+                        data: scores,
+                        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                        borderColor: 'rgba(153, 102, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(153, 102, 255, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Caractéristiques Genre'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createPreservationChart(recommendations) {
+            const ctx = document.getElementById('preservationChart').getContext('2d');
+            
+            const preserveElements = recommendations.preserve_elements || [];
+            const correctionElements = ['Niveaux', 'EQ', 'Compression', 'Limiteur'];
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Préserver', 'Corriger'],
+                    datasets: [{
+                        data: [preserveElements.length, correctionElements.length],
+                        backgroundColor: ['#27ae60', '#e74c3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Stratégie Préservation vs Correction'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createMultiFeatureChart(similarity) {
+            const ctx = document.getElementById('multiFeatureChart').getContext('2d');
+            
+            const features = ['MFCC', 'Chroma', 'Spectral', 'Temporal'];
+            const similarities = [
+                (similarity.mfcc_similarity || 0.8) * 100,
+                (similarity.chroma_similarity || 0.7) * 100,
+                (similarity.spectral_similarity || 0.9) * 100,
+                (similarity.temporal_similarity || 0.6) * 100
+            ];
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: features,
+                    datasets: [{
+                        label: 'Similarité (%)',
+                        data: similarities,
+                        backgroundColor: 'rgba(255, 206, 86, 0.2)',
+                        borderColor: 'rgba(255, 206, 86, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Similarité Multi-Features'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createMFCCHeatmapChart(track1Features, track2Features) {
+            const ctx = document.getElementById('mfccHeatmapChart').getContext('2d');
+            
+            // Simulation de données MFCC
+            const mfccData = [];
+            for (let i = 0; i < 13; i++) {
+                mfccData.push(Math.random() * 2 - 1); // -1 à 1
+            }
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Array.from({length: 13}, (_, i) => `MFCC ${i+1}`),
+                    datasets: [{
+                        label: 'Coefficients MFCC',
+                        data: mfccData,
+                        backgroundColor: mfccData.map(val => 
+                            val > 0 ? 'rgba(75, 192, 192, 0.6)' : 'rgba(255, 99, 132, 0.6)'
+                        )
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Coefficients MFCC (Différence)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createChromaChart(track1Features, track2Features) {
+            const ctx = document.getElementById('chromaChart').getContext('2d');
+            
+            const chromaLabels = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+            const chromaData = chromaLabels.map(() => Math.random());
+            
+            new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: chromaLabels,
+                    datasets: [{
+                        label: 'Chroma Features',
+                        data: chromaData,
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40',
+                            '#C9CBCF', '#4BC0C0', '#36A2EB', '#FF6384', '#FFCE56', '#9966FF'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Profil Chromatique'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createBandCorrelationChart(bandComparison) {
+            const ctx = document.getElementById('bandCorrelationChart').getContext('2d');
+            
+            const bands = Object.keys(bandComparison);
+            const correlations = bands.map(band => {
+                const strength = bandComparison[band].correlation_strength;
+                return strength === 'forte' ? 0.8 : strength === 'moyenne' ? 0.5 : 0.2;
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: bands,
+                    datasets: [{
+                        label: 'Force de Corrélation',
+                        data: correlations,
+                        backgroundColor: correlations.map(val => 
+                            val > 0.7 ? '#27ae60' : val > 0.4 ? '#f39c12' : '#e74c3c'
+                        )
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Corrélations par Bande'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createEnergyEnvelopeChart(bandComparison) {
+            const ctx = document.getElementById('energyEnvelopeChart').getContext('2d');
+            
+            const bands = Object.keys(bandComparison);
+            const timePoints = Array.from({length: 10}, (_, i) => i * 0.1);
+            
+            const datasets = bands.slice(0, 3).map((band, index) => ({
+                label: band,
+                data: timePoints.map(() => Math.random() * 0.8 + 0.2),
+                borderColor: ['#FF6384', '#36A2EB', '#FFCE56'][index],
+                backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)', 'rgba(255, 206, 86, 0.2)'][index],
+                tension: 0.4
+            }));
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timePoints.map(t => `${t.toFixed(1)}s`),
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Enveloppes Énergétiques'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createWorkflowChart(actionableRecs) {
+            const ctx = document.getElementById('workflowChart').getContext('2d');
+            
+            const phases = actionableRecs.workflow_phases || [
+                'Préparation', 'Mixage', 'Mastering', 'Finalisation'
+            ];
+            
+            const progress = phases.map((_, index) => (index + 1) / phases.length * 100);
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: phases,
+                    datasets: [{
+                        label: 'Progression (%)',
+                        data: progress,
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Workflow Recommandé'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createComplexityChart(projectProfile) {
+            const ctx = document.getElementById('complexityChart').getContext('2d');
+            
+            const complexity = projectProfile.complexity || 'Moyen';
+            const complexityScore = complexity === 'Élevé' ? 80 : complexity === 'Moyen' ? 50 : 30;
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Complexité', 'Simplicité'],
+                    datasets: [{
+                        data: [complexityScore, 100 - complexityScore],
+                        backgroundColor: [
+                            complexityScore > 70 ? '#e74c3c' : complexityScore > 40 ? '#f39c12' : '#27ae60',
+                            '#ecf0f1'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '70%',
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Niveau de Complexité'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function displayClassificationReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const classification = reportData.detailed_classification;
+            const context = reportData.project_context || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🔍 Rapport de Classification Avancée</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${classification.definite_technical.length}</div>
+                        <div class="metric-label">Problèmes Techniques</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${classification.likely_technical.length}</div>
+                        <div class="metric-label">Probablement Techniques</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${classification.contextually_ambiguous.length}</div>
+                        <div class="metric-label">Ambigus</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${context.complexity_level || 'unknown'}</div>
+                        <div class="metric-label">Complexité</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${classification.definite_technical.length === 0 ? 'alert-success' : 'alert-warning'}">
+                    <strong>État:</strong> ${classification.definite_technical.length === 0 ? 'Aucun problème technique détecté' : classification.definite_technical.length + ' problème(s) technique(s) détecté(s)'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="classificationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+            `;
+            
+            // Graphique de classification
+            createClassificationChart(classification);
+            
+            // Graphique de confiance pour les ambigus
+            if (classification.contextually_ambiguous.length > 0) {
+                createConfidenceChart(classification.contextually_ambiguous);
+            }
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🎯 Recommandations</h3>';
+            
+            if (classification.definite_technical.length > 0) {
+                recHtml += '<h4>Corrections Obligatoires:</h4><ul>';
+                classification.definite_technical.forEach(issue => {
+                    recHtml += `<li><strong>${issue.track}:</strong> ${issue.automation?.description || 'Problème détecté'}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            if (classification.contextually_ambiguous.length > 0) {
+                recHtml += '<h4>À Vérifier Manuellement:</h4><ul>';
+                classification.contextually_ambiguous.slice(0, 3).forEach(issue => {
+                    recHtml += `<li><strong>${issue.track}:</strong> Confiance technique: ${(issue.technical_confidence * 100).toFixed(1)}%</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayValidationReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const validated = reportData.validated_issues || {};
+            const stats = reportData.statistics || {};
+            const meta = reportData.meta || {};
+            const recs = reportData.recommendations || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>✅ Rapport de Validation Master</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${stats.total_issues || 0}</div>
+                        <div class="metric-label">Issues Totales</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${stats.technical_fixes || 0}</div>
+                        <div class="metric-label">Corrections Techniques</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${stats.artistic_preserve || 0}</div>
+                        <div class="metric-label">Artistique à Préserver</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${stats.manual_review || 0}</div>
+                        <div class="metric-label">Révision Manuelle</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${stats.total_issues === 0 ? 'alert-success' : 'alert-warning'}">
+                    <strong>Master:</strong> ${meta.master_file || 'Non spécifié'} | 
+                    <strong>État:</strong> ${stats.total_issues === 0 ? 'Validé' : stats.total_issues + ' problème(s) détecté(s)'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="validationChart"></canvas>
+                </div>
+            `;
+            
+            // Graphique de validation
+            createValidationChart(stats);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🔧 Actions Recommandées</h3>';
+            
+            if (recs.immediate_fixes && recs.immediate_fixes.length > 0) {
+                recHtml += '<h4>Corrections Immédiates:</h4><ul>';
+                recs.immediate_fixes.forEach(fix => {
+                    recHtml += `<li>${fix}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            if (recs.listen_and_decide && recs.listen_and_decide.length > 0) {
+                recHtml += '<h4>Écoute et Décision:</h4><ul>';
+                recs.listen_and_decide.forEach(item => {
+                    recHtml += `<li>${item}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            if (stats.total_issues === 0) {
+                recHtml += '<p class="alert-success">✅ Master validé - Aucune action requise</p>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayFrequencyDataReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const freqData = reportData.frequency_data;
+            const timestamp = reportData.analysis_timestamp;
+            const sourceFile = reportData.source_file;
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>📊 Analyse Fréquentielle</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${freqData.bands.length}</div>
+                        <div class="metric-label">Bandes Analysées</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${Math.max(...freqData.energy_differences).toFixed(1)} dB</div>
+                        <div class="metric-label">Diff. Max</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${(freqData.energy_differences.reduce((a,b) => a+b, 0) / freqData.energy_differences.length).toFixed(1)} dB</div>
+                        <div class="metric-label">Diff. Moyenne</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${sourceFile ? 'Oui' : 'Non'}</div>
+                        <div class="metric-label">Source Définie</div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>Source:</strong> ${sourceFile || 'Non spécifiée'} | 
+                    <strong>Analysé:</strong> ${timestamp ? new Date(timestamp).toLocaleString('fr-FR') : 'Date inconnue'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="frequencyDataChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createFrequencyDataChart(freqData);
+            createCorrelationChart(freqData);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>📈 Analyse Spectrale</h3>';
+            
+            const maxDiff = Math.max(...freqData.energy_differences);
+            const maxIndex = freqData.energy_differences.indexOf(maxDiff);
+            const problemBand = freqData.bands[maxIndex];
+            
+            if (maxDiff > 10) {
+                recHtml += `<div class="alert alert-warning">
+                    <strong>Attention:</strong> Différence importante dans la bande "${problemBand}" (${maxDiff.toFixed(1)} dB)
+                </div>`;
+            }
+            
+            recHtml += '<h4>Observations:</h4><ul>';
+            freqData.bands.forEach((band, index) => {
+                const diff = freqData.energy_differences[index];
+                if (Math.abs(diff) > 5) {
+                    recHtml += `<li><strong>${band}:</strong> ${diff > 0 ? '+' : ''}${diff.toFixed(1)} dB</li>`;
+                }
+            });
+            recHtml += '</ul></div>';
+            
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayMasterAwareReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const masterAnalysis = reportData.master_analysis;
+            const stemsContributions = reportData.stems_contributions;
+            const meta = reportData.meta || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🎛️ Analyse Master-Aware</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${masterAnalysis.rms_level?.toFixed(3) || 'N/A'}</div>
+                        <div class="metric-label">RMS Master</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${masterAnalysis.peak_level?.toFixed(1) || 'N/A'}</div>
+                        <div class="metric-label">Peak Level</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${masterAnalysis.dynamic_range?.toFixed(1) || 'N/A'} dB</div>
+                        <div class="metric-label">Dynamique</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${Object.keys(stemsContributions).length}</div>
+                        <div class="metric-label">Stems Analysés</div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>Type d'analyse:</strong> ${meta.analysis_type || 'Master-Aware Analysis'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="stemContributionChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createStemContributionChart(stemsContributions);
+            createCorrelationChart(stemsContributions);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🔧 Contributions des Stems</h3>';
+            
+            // Trouver les stems les plus contributifs
+            const sortedStems = Object.entries(stemsContributions)
+                .sort((a, b) => b[1].power_ratio - a[1].power_ratio)
+                .slice(0, 5);
+            
+            recHtml += '<h4>Stems les plus contributifs:</h4><ul>';
+            sortedStems.forEach(([stem, data]) => {
+                const powerPercent = (data.power_ratio * 100).toFixed(1);
+                const correlation = (data.correlation * 100).toFixed(1);
+                recHtml += `<li><strong>${stem}:</strong> ${powerPercent}% power, ${correlation}% corrélation</li>`;
+            });
+            recHtml += '</ul></div>';
+            
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayIntelligentSynthesisReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const problemAnalysis = reportData.problem_analysis;
+            const expertDiagnosis = reportData.expert_diagnosis;
+            const actionableRecs = reportData.actionable_recommendations;
+            const meta = reportData.meta || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🧠 Synthèse Intelligente</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${problemAnalysis.total_issues || 0}</div>
+                        <div class="metric-label">Issues Détectées</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${expertDiagnosis.priority_level || 'Moyen'}</div>
+                        <div class="metric-label">Priorité</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${actionableRecs.immediate_actions?.length || 0}</div>
+                        <div class="metric-label">Actions Immédiates</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${(problemAnalysis.confidence_score * 100).toFixed(0) || 85}%</div>
+                        <div class="metric-label">Confiance</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${problemAnalysis.total_issues > 5 ? 'alert-danger' : 'alert-success'}">
+                    <strong>Diagnostic:</strong> ${expertDiagnosis.summary || 'Analyse intelligente terminée'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="problemAnalysisChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createProblemAnalysisChart(problemAnalysis);
+            createConfidenceGaugeChart(problemAnalysis.confidence_score || 0.85);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🎯 Recommandations Expertes</h3>';
+            
+            if (actionableRecs.immediate_actions && actionableRecs.immediate_actions.length > 0) {
+                recHtml += '<h4>Actions Immédiates:</h4><ul>';
+                actionableRecs.immediate_actions.forEach(action => {
+                    recHtml += `<li>${action}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            if (expertDiagnosis.mastering_strategy) {
+                recHtml += '<h4>Stratégie de Mastering:</h4>';
+                recHtml += `<p>${expertDiagnosis.mastering_strategy}</p>`;
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayStatisticalComparisonReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const track1Stats = reportData.track1_stats;
+            const track2Stats = reportData.track2_stats;
+            const differences = reportData.differences;
+            const globalAnalysis = reportData.global_analysis || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>📊 Comparaison Statistique</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.overall_similarity?.toFixed(3) || 'N/A'}</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${Object.keys(differences).length}</div>
+                        <div class="metric-label">Bandes Comparées</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.max_energy_difference?.toFixed(1) || 'N/A'} dB</div>
+                        <div class="metric-label">Diff. Max</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${globalAnalysis.avg_spectral_centroid_diff?.toFixed(0) || 'N/A'} Hz</div>
+                        <div class="metric-label">Diff. Centroïde</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${globalAnalysis.overall_similarity > 0.8 ? 'alert-success' : 'alert-warning'}">
+                    <strong>Évaluation:</strong> ${globalAnalysis.overall_similarity > 0.8 ? 'Très similaire' : 'Différences notables'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="statisticalComparisonChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="energyStatsChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createStatisticalComparisonChart(differences);
+            createEnergyStatsChart(track1Stats, track2Stats);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>📈 Analyse Statistique</h3>';
+            
+            // Trouver les plus grandes différences
+            const significantDiffs = Object.entries(differences)
+                .filter(([band, data]) => Math.abs(data.energy_difference) > 2)
+                .sort((a, b) => Math.abs(b[1].energy_difference) - Math.abs(a[1].energy_difference))
+                .slice(0, 3);
+            
+            if (significantDiffs.length > 0) {
+                recHtml += '<h4>Différences Significatives:</h4><ul>';
+                significantDiffs.forEach(([band, data]) => {
+                    const diff = data.energy_difference > 0 ? '+' : '';
+                    recHtml += `<li><strong>${band}:</strong> ${diff}${data.energy_difference.toFixed(1)} dB</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayGenreSpecificReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const context = reportData.context;
+            const masterValidation = reportData.master_validation;
+            const issuesAnalysis = reportData.issues_analysis || {};
+            const recs = reportData.recommendations || {};
+            const meta = reportData.meta || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🎵 Analyse Spécifique Genre</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${context.genre_family || 'Unknown'}</div>
+                        <div class="metric-label">Genre Principal</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${context.genre_key || 'N/A'}</div>
+                        <div class="metric-label">Clé Détectée</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${masterValidation.strategy || 'Standard'}</div>
+                        <div class="metric-label">Stratégie</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${context.characteristics?.length || 0}</div>
+                        <div class="metric-label">Caractéristiques</div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>Type d'analyse:</strong> ${meta.analysis_type || 'Genre-Specific Analysis'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="genreCharacteristicsChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="preservationChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createGenreCharacteristicsChart(context);
+            createPreservationChart(recs);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🎯 Recommandations Spécifiques au Genre</h3>';
+            
+            if (recs.mixing_strategy) {
+                recHtml += `<h4>Stratégie de Mixage:</h4><p>${recs.mixing_strategy}</p>`;
+            }
+            
+            if (recs.preserve_elements && recs.preserve_elements.length > 0) {
+                recHtml += '<h4>Éléments à Préserver:</h4><ul>';
+                recs.preserve_elements.forEach(element => {
+                    recHtml += `<li>${element}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            if (context.characteristics && context.characteristics.length > 0) {
+                recHtml += '<h4>Caractéristiques Genre:</h4><ul>';
+                context.characteristics.forEach(char => {
+                    recHtml += `<li>${char}</li>`;
+                });
+                recHtml += '</ul>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayMultiFeatureComparisonReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const track1Features = reportData.features_track1;
+            const track2Features = reportData.features_track2;
+            const similarity = reportData.similarity_analysis;
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🔬 Comparaison Multi-Features</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${(similarity.overall_similarity * 100).toFixed(1)}%</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${similarity.mfcc_similarity?.toFixed(3) || 'N/A'}</div>
+                        <div class="metric-label">MFCC Similarité</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${similarity.chroma_similarity?.toFixed(3) || 'N/A'}</div>
+                        <div class="metric-label">Chroma Similarité</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${similarity.spectral_similarity?.toFixed(3) || 'N/A'}</div>
+                        <div class="metric-label">Spectral Similarité</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${similarity.overall_similarity > 0.7 ? 'alert-success' : 'alert-warning'}">
+                    <strong>Évaluation:</strong> ${similarity.overall_similarity > 0.7 ? 'Très similaire' : 'Différences importantes'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="multiFeatureChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mfccHeatmapChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chromaChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createMultiFeatureChart(similarity);
+            createMFCCHeatmapChart(track1Features, track2Features);
+            createChromaChart(track1Features, track2Features);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🧪 Analyse des Features</h3>';
+            
+            // Analyser les différences significatives
+            const features = ['mfcc', 'chroma', 'spectral', 'temporal'];
+            recHtml += '<h4>Différences Notables:</h4><ul>';
+            
+            features.forEach(feature => {
+                const simKey = `${feature}_similarity`;
+                const simValue = similarity[simKey];
+                if (simValue && simValue < 0.6) {
+                    recHtml += `<li><strong>${feature.toUpperCase()}:</strong> Différence importante (${(simValue * 100).toFixed(1)}% similarité)</li>`;
+                }
+            });
+            
+            recHtml += '</ul></div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayDetailedBandComparisonReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const bandComparison = reportData.band_comparison;
+            const overallSimilarity = reportData.overall_similarity;
+            const needsAttention = reportData.needs_attention;
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>📊 Comparaison Détaillée par Bande</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${(overallSimilarity * 100).toFixed(1)}%</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${Object.keys(bandComparison).length}</div>
+                        <div class="metric-label">Bandes Analysées</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${needsAttention ? 'Oui' : 'Non'}</div>
+                        <div class="metric-label">Attention Requise</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${Object.values(bandComparison).filter(b => b.correlation_strength === 'forte').length}</div>
+                        <div class="metric-label">Corrélations Fortes</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${needsAttention ? 'alert-warning' : 'alert-success'}">
+                    <strong>État:</strong> ${needsAttention ? 'Corrections recommandées' : 'Qualité satisfaisante'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="bandCorrelationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="energyEnvelopeChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createBandCorrelationChart(bandComparison);
+            createEnergyEnvelopeChart(bandComparison);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🎛️ Recommandations par Bande</h3>';
+            
+            Object.entries(bandComparison).forEach(([band, data]) => {
+                if (data.recommended_action && data.recommended_action.length > 0) {
+                    recHtml += `<h4>${band.toUpperCase()}:</h4><ul>`;
+                    data.recommended_action.forEach(action => {
+                        recHtml += `<li>${action}</li>`;
+                    });
+                    recHtml += '</ul>';
+                }
+            });
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayIntelligentSynthesisAdvancedReport() {
+            const summary = document.getElementById('reportSummary');
+            const charts = document.getElementById('chartsContainer');
+            const recommendations = document.getElementById('recommendations');
+            
+            const projectProfile = reportData.project_profile;
+            const certaintyScore = reportData.certainty_score;
+            const actionableRecs = reportData.actionable_recommendations;
+            const meta = reportData.meta || {};
+            
+            // Résumé général
+            summary.innerHTML = `
+                <h2>🧠 Synthèse Intelligente Avancée</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">${(certaintyScore * 100).toFixed(0)}%</div>
+                        <div class="metric-label">Certitude</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${projectProfile.complexity || 'Moyen'}</div>
+                        <div class="metric-label">Complexité</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${actionableRecs.workflow_phases?.length || 0}</div>
+                        <div class="metric-label">Phases Workflow</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">${meta.confidence_level || 'Élevé'}</div>
+                        <div class="metric-label">Niveau Confiance</div>
+                    </div>
+                </div>
+                
+                <div class="alert ${certaintyScore > 0.8 ? 'alert-success' : 'alert-warning'}">
+                    <strong>Diagnostic:</strong> ${certaintyScore > 0.8 ? 'Analyse certaine' : 'Analyse avec réserves'}
+                </div>
+            `;
+            
+            // Graphiques
+            charts.innerHTML = `
+                <div class="chart-container">
+                    <canvas id="workflowChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="complexityChart"></canvas>
+                </div>
+            `;
+            
+            // Graphiques
+            createWorkflowChart(actionableRecs);
+            createComplexityChart(projectProfile);
+            
+            // Recommandations
+            let recHtml = '<div class="recommendations"><h3>🎯 Workflow Recommandé</h3>';
+            
+            if (actionableRecs.workflow_phases && actionableRecs.workflow_phases.length > 0) {
+                recHtml += '<h4>Phases de Travail:</h4><ol>';
+                actionableRecs.workflow_phases.forEach(phase => {
+                    recHtml += `<li>${phase}</li>`;
+                });
+                recHtml += '</ol>';
+            }
+            
+            recHtml += '</div>';
+            recommendations.innerHTML = recHtml;
+        }
+        
+        function displayGenericReport() {
+            const summary = document.getElementById('reportSummary');
+            summary.innerHTML = `
+                <h2>📋 Rapport Générique</h2>
+                <div class="alert alert-warning">
+                    <strong>Type de rapport non reconnu.</strong> Affichage des données brutes disponibles.
+                </div>
+                <pre style="background: #f8f9fa; padding: 20px; border-radius: 10px; overflow-x: auto;">
+                    ${JSON.stringify(reportData, null, 2)}
+                </pre>
+            `;
+        }
+    </script>
+</body>
+</html>

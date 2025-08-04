@@ -1,0 +1,18 @@
+{
+  "genre_family": "electronic_dance",
+  "genre_key": "electro",
+  "genre_name": "Electro",
+  "genre_description": "Électro-funk avec vocodeurs et boîtes à rythmes",
+  "characteristics": [
+    "funk électronique",
+    "vocoder",
+    "boîte à rythmes"
+  ],
+  "intentional_effects": [],
+  "accepts_rhythmic_patterns": true,
+  "accepts_electronic_elements": true,
+  "accepts_repetition": true,
+  "rejects_irregular_rhythms": true,
+  "target_bpm": 130,
+  "style_comments": "remix from samples"
+}

@@ -1,0 +1,14 @@
+{
+  "genre_family": "estimated",
+  "genre_name": "Experimental (estimé)",
+  "genre_description": "Genre estimé basé sur l'analyse du master",
+  "characteristics": [
+    "analyse automatique",
+    "estimation"
+  ],
+  "accepts_experimental_elements": true,
+  "accepts_electronic_elements": true,
+  "accepts_unusual_patterns": true,
+  "auto_generated": true,
+  "master_size_mb": 142.55402374267578
+}

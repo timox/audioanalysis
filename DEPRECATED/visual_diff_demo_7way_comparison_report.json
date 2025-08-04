@@ -1,0 +1,50 @@
+{
+  "analysis_timestamp": "2025-07-14T00:38:40.790989",
+  "source_file": "demo_7way_comparison.json",
+  "frequency_data": {
+    "bands": [
+      "Sub-Bass",
+      "Bas-Mediums",
+      "Hauts-Mediums",
+      "Pr\u00e9sence"
+    ],
+    "energy_differences": [
+      1.515846144496119,
+      33.48193543838814,
+      61.717836851840204,
+      1.013550351228212
+    ],
+    "correlations": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frequencies": [
+      40,
+      155,
+      375,
+      1250,
+      3000,
+      6000,
+      14000
+    ]
+  },
+  "detected_patterns": [
+    "\ud83d\udcc9 ENHANCEMENT basses fr\u00e9quences d\u00e9tect\u00e9",
+    "\ud83d\udd25 SATURATION/EXCITATION d\u00e9tect\u00e9e (mediums affect\u00e9s)",
+    "\ud83d\udd27 FILTRAGE agressif d\u00e9tect\u00e9 (Hauts-Mediums)",
+    "\ud83c\udf10 EFFET ST\u00c9R\u00c9O/PHASE d\u00e9tect\u00e9 (faible corr\u00e9lation)"
+  ],
+  "summary": {
+    "max_energy_difference": 61.717836851840204,
+    "min_correlation": 0,
+    "affected_bands": 2,
+    "pattern_count": 4
+  },
+  "generated_visuals": [
+    "visual_diff_demo_7way_comparison_frequency_response.png",
+    "visual_diff_demo_7way_comparison_radar.png",
+    "visual_diff_demo_7way_comparison_heatmap.png"
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "comparison_name": "Master vs Reference (Statistical)",
+  "track1_stats": {
+    "sub_bass": {
+      "energy_mean": 135028.390625,
+      "energy_std": 140014.75,
+      "energy_variance": 19604131840.0,
+      "energy_cv": 1.0369281768798828,
+      "energy_range": 1137533.125,
+      "skewness": 2.483734369277954,
+      "kurtosis": 8.590191841125488,
+      "q25": 42867.4990234375,
+      "q50": 95128.0,
+      "q75": 174391.78125,
+      "iqr": 131524.2822265625,
+      "peak_to_rms_ratio": 3103.672119140625,
+      "crest_factor": 8.446237564086914,
+      "spectral_centroid_mean": 54.37721392210866,
+      "spectral_centroid_std": 3.328961249218908,
+      "frequency_range": [
+        20,
+        80
+      ],
+      "center_frequency": 50,
+      "n_frames": 1292
+    },
+    "bass": {
+      "energy_mean": 146429.21875,
+      "energy_std": 109367.1171875,
+      "energy_variance": 11961166848.0,
+      "energy_cv": 0.7468940615653992,
+      "energy_range": 678138.5625,
+      "skewness": 1.4543787240982056,
+      "kurtosis": 2.4583444595336914,
+      "q25": 68913.630859375,
+      "q50": 114756.81640625,
+      "q75": 198574.60546875,
+      "iqr": 129660.974609375,
+      "peak_to_rms_ratio": 1783.87158203125,
+      "crest_factor": 4.661757946014404,
+      "spectral_centroid_mean": 154.23237684817803,
+      "spectral_centroid_std": 16.518104334775227,
+      "frequency_range": [
+        80,
+        300
+      ],
+      "center_frequency": 150,
+      "n_frames": 1292
+    },
+    "low_mid": {
+      "energy_mean": 63274.890625,
+      "energy_std": 61495.13671875,
+      "energy_variance": 3781651712.0,
+      "energy_cv": 0.9718726873397827,
+      "energy_range": 358146.96875,
+      "skewness": 1.5928586721420288,
+      "kurtosis": 2.3427796363830566,
+      "q25": 19171.33203125,
+      "q50": 41594.12890625,
+      "q75": 89594.8984375,
+      "iqr": 70423.56640625,
+      "peak_to_rms_ratio": 1425.2139892578125,
+      "crest_factor": 5.665841102600098,
+      "spectral_centroid_mean": 577.0592536409688,
+      "spectral_centroid_std": 52.73870704102048,
+      "frequency_range": [
+        300,
+        1000
+      ],
+      "center_frequency": 500,
+      "n_frames": 1292
+    },
+    "mid": {
+      "energy_mean": 20257.94140625,
+      "energy_std": 23172.537109375,
+      "energy_variance": 536966464.0,
+      "energy_cv": 1.1438742876052856,
+      "energy_range": 109137.1015625,
+      "skewness": 1.4005268812179565,
+      "kurtosis": 1.180189609527588,
+      "q25": 3177.3157958984375,
+      "q50": 9520.265625,
+      "q75": 31429.48681640625,
+      "iqr": 28252.171020507812,
+      "peak_to_rms_ratio": 766.992919921875,
+      "crest_factor": 5.388820171356201,
+      "spectral_centroid_mean": 1851.8003771511017,
+      "spectral_centroid_std": 230.5208974205286,
+      "frequency_range": [
+        1000,
+        3000
+      ],
+      "center_frequency": 1800,
+      "n_frames": 1292
+    },
+    "high_mid": {
+      "energy_mean": 4535.6640625,
+      "energy_std": 6497.55908203125,
+      "energy_variance": 42218276.0,
+      "energy_cv": 1.4325485229492188,
+      "energy_range": 39050.4296875,
+      "skewness": 1.9682111740112305,
+      "kurtosis": 3.632568836212158,
+      "q25": 255.29698944091797,
+      "q50": 1727.4837036132812,
+      "q75": 5918.7999267578125,
+      "iqr": 5663.5029373168945,
+      "peak_to_rms_ratio": 579.837158203125,
+      "crest_factor": 8.609651565551758,
+      "spectral_centroid_mean": 5018.407455515703,
+      "spectral_centroid_std": 607.7276220457529,
+      "frequency_range": [
+        3000,
+        8000
+      ],
+      "center_frequency": 5000,
+      "n_frames": 1292
+    },
+    "presence": {
+      "energy_mean": 4993.3271484375,
+      "energy_std": 10331.6533203125,
+      "energy_variance": 106743064.0,
+      "energy_cv": 2.069092035293579,
+      "energy_range": 58838.0703125,
+      "skewness": 2.682798385620117,
+      "kurtosis": 7.002103805541992,
+      "q25": 4.212965726852417,
+      "q50": 331.49806213378906,
+      "q75": 3443.2662963867188,
+      "iqr": 3439.0533306598663,
+      "peak_to_rms_ratio": 832.6520385742188,
+      "crest_factor": 11.783343315124512,
+      "spectral_centroid_mean": 11940.78639698585,
+      "spectral_centroid_std": 660.134834107249,
+      "frequency_range": [
+        8000,
+        20000
+      ],
+      "center_frequency": 12000,
+      "n_frames": 1292
+    }
+  },
+  "track2_stats": {
+    "sub_bass": {
+      "energy_mean": 153086.265625,
+      "energy_std": 99741.8515625,
+      "energy_variance": 9948437504.0,
+      "energy_cv": 0.6515401601791382,
+      "energy_range": 317947.25,
+      "skewness": 0.056187376379966736,
+      "kurtosis": -1.6270992755889893,
+      "q25": 56247.1298828125,
+      "q50": 147289.2265625,
+      "q75": 254785.63671875,
+      "iqr": 198538.5068359375,
+      "peak_to_rms_ratio": 865.1671142578125,
+      "crest_factor": 2.211219549179077,
+      "spectral_centroid_mean": 51.42868196785586,
+      "spectral_centroid_std": 4.667280926905999,
+      "frequency_range": [
+        20,
+        80
+      ],
+      "center_frequency": 50,
+      "n_frames": 1292
+    },
+    "bass": {
+      "energy_mean": 78723.0859375,
+      "energy_std": 110461.25,
+      "energy_variance": 12201688064.0,
+      "energy_cv": 1.4031621217727661,
+      "energy_range": 444795.9375,
+      "skewness": 1.2745383977890015,
+      "kurtosis": 0.3556175231933594,
+      "q25": 3579.405029296875,
+      "q50": 14103.8427734375,
+      "q75": 166546.0703125,
+      "iqr": 162966.66528320312,
+      "peak_to_rms_ratio": 1587.3773193359375,
+      "crest_factor": 5.657559394836426,
+      "spectral_centroid_mean": 154.6644696447398,
+      "spectral_centroid_std": 18.248181563888412,
+      "frequency_range": [
+        80,
+        300
+      ],
+      "center_frequency": 150,
+      "n_frames": 1292
+    },
+    "low_mid": {
+      "energy_mean": 3354.52783203125,
+      "energy_std": 6013.91796875,
+      "energy_variance": 36167212.0,
+      "energy_cv": 1.792776346206665,
+      "energy_range": 28249.37890625,
+      "skewness": 2.6693179607391357,
+      "kurtosis": 6.219849586486816,
+      "q25": 289.78466033935547,
+      "q50": 1039.2387084960938,
+      "q75": 2959.0198364257812,
+      "iqr": 2669.235176086426,
+      "peak_to_rms_ratio": 487.9703063964844,
+      "crest_factor": 8.425150871276855,
+      "spectral_centroid_mean": 577.5354799646071,
+      "spectral_centroid_std": 51.44994360139889,
+      "frequency_range": [
+        300,
+        1000
+      ],
+      "center_frequency": 500,
+      "n_frames": 1292
+    },
+    "mid": {
+      "energy_mean": 4140.29345703125,
+      "energy_std": 5640.380859375,
+      "energy_variance": 31813896.0,
+      "energy_cv": 1.362314224243164,
+      "energy_range": 22530.71875,
+      "skewness": 1.4984737634658813,
+      "kurtosis": 1.0401949882507324,
+      "q25": 279.1287078857422,
+      "q50": 1202.7066650390625,
+      "q75": 5770.8350830078125,
+      "iqr": 5491.70637512207,
+      "peak_to_rms_ratio": 350.2198181152344,
+      "crest_factor": 5.442835330963135,
+      "spectral_centroid_mean": 2062.7854112620385,
+      "spectral_centroid_std": 191.3159305419872,
+      "frequency_range": [
+        1000,
+        3000
+      ],
+      "center_frequency": 1800,
+      "n_frames": 1292
+    },
+    "high_mid": {
+      "energy_mean": 29241.779296875,
+      "energy_std": 50490.01171875,
+      "energy_variance": 2549241344.0,
+      "energy_cv": 1.7266395092010498,
+      "energy_range": 199854.96875,
+      "skewness": 2.056631565093994,
+      "kurtosis": 3.1352787017822266,
+      "q25": 219.1893081665039,
+      "q50": 4074.1429443359375,
+      "q75": 32849.0205078125,
+      "iqr": 32629.831199645996,
+      "peak_to_rms_ratio": 1168.798583984375,
+      "crest_factor": 6.834988117218018,
+      "spectral_centroid_mean": 5179.336100929217,
+      "spectral_centroid_std": 269.82980717296715,
+      "frequency_range": [
+        3000,
+        8000
+      ],
+      "center_frequency": 5000,
+      "n_frames": 1292
+    },
+    "presence": {
+      "energy_mean": 4663.06591796875,
+      "energy_std": 6743.64892578125,
+      "energy_variance": 45476804.0,
+      "energy_cv": 1.446183443069458,
+      "energy_range": 35229.96875,
+      "skewness": 1.842947006225586,
+      "kurtosis": 3.448657512664795,
+      "q25": 164.67565536499023,
+      "q50": 799.1510314941406,
+      "q75": 6704.1888427734375,
+      "iqr": 6539.513187408447,
+      "peak_to_rms_ratio": 515.928466796875,
+      "crest_factor": 7.555334568023682,
+      "spectral_centroid_mean": 11465.892458929096,
+      "spectral_centroid_std": 750.7558601205337,
+      "frequency_range": [
+        8000,
+        20000
+      ],
+      "center_frequency": 12000,
+      "n_frames": 1292
+    }
+  },
+  "differences": {
+    "sub_bass": {
+      "energy_std_difference": -40272.8984375,
+      "energy_std_ratio": 0.712366743950191,
+      "energy_mean_difference": 18057.875,
+      "coefficient_variation_diff": -0.38538801670074463,
+      "spectral_centroid_diff": -2.9485319542528003,
+      "spectral_centroid_std_diff": 1.3383196776870911,
+      "euclidean_distance": 44136.076023664085,
+      "shape_similarity": 0.07328778780420442
+    },
+    "bass": {
+      "energy_std_difference": 1094.1328125,
+      "energy_std_ratio": 1.0100042210185005,
+      "energy_mean_difference": -67706.1328125,
+      "coefficient_variation_diff": 0.6562680602073669,
+      "spectral_centroid_diff": 0.43209279656176136,
+      "spectral_centroid_std_diff": 1.730077229113185,
+      "euclidean_distance": 67714.97284369227,
+      "shape_similarity": 0.30463960674269513
+    },
+    "low_mid": {
+      "energy_std_difference": -55481.21875,
+      "energy_std_ratio": 0.09779501745406062,
+      "energy_mean_difference": -59920.36279296875,
+      "coefficient_variation_diff": 0.8209036588668823,
+      "spectral_centroid_diff": 0.4762263236383433,
+      "spectral_centroid_std_diff": -1.2887634396215901,
+      "euclidean_distance": 81661.59140901637,
+      "shape_similarity": 0.16796759701783412
+    },
+    "mid": {
+      "energy_std_difference": -17532.15625,
+      "energy_std_ratio": 0.24340799769797541,
+      "energy_mean_difference": -16117.64794921875,
+      "coefficient_variation_diff": 0.21843993663787842,
+      "spectral_centroid_diff": 210.9850341109368,
+      "spectral_centroid_std_diff": -39.2049668785414,
+      "euclidean_distance": 23815.95248722982,
+      "shape_similarity": 0.8077926114866563
+    },
+    "high_mid": {
+      "energy_std_difference": 43992.45263671875,
+      "energy_std_ratio": 7.770612176252185,
+      "energy_mean_difference": 24706.115234375,
+      "coefficient_variation_diff": 0.29409098625183105,
+      "spectral_centroid_diff": 160.92864541351355,
+      "spectral_centroid_std_diff": -337.8978148727858,
+      "euclidean_distance": 50455.46468914019,
+      "shape_similarity": 0.6306321260475192
+    },
+    "presence": {
+      "energy_std_difference": -3588.00439453125,
+      "energy_std_ratio": 0.6527173063891846,
+      "energy_mean_difference": -330.26123046875,
+      "coefficient_variation_diff": -0.6229085922241211,
+      "spectral_centroid_diff": -474.89393805675354,
+      "spectral_centroid_std_diff": 90.62102601328468,
+      "euclidean_distance": 3634.3324377290182,
+      "shape_similarity": 0.18541531744877465
+    }
+  },
+  "similarity_metrics": {},
+  "analysis_method": "statistical_frequency_bands",
+  "global_analysis": {
+    "avg_std_difference": 26993.477213541668,
+    "most_variable_band": "low_mid",
+    "overall_similarity": 2.210560370945731e-05,
+    "total_bands_analyzed": 6
+  }
+}

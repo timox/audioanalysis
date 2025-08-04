@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "analyzer": "mixing_workflow_analyzer",
+    "version": "1.0",
+    "timestamp": "2025-08-03T21:42:52.259214",
+    "file_analyzed": "stems_renoise/reference_05 Tunox.mp3",
+    "parameters": {
+      "anchor_zones": [
+        "sub_anchor",
+        "bass_anchor",
+        "mid_anchor",
+        "presence_zone",
+        "air_zone"
+      ],
+      "analysis_focus": "mixing_workflow"
+    }
+  },
+  "results": {
+    "anchor_analysis": {
+      "sub_anchor": {
+        "mean_level_db": -11.532047116421491,
+        "peak_level_db": -0.5225728887513383,
+        "consistency_score": 0.2995077231649277,
+        "consistency_rating": "poor",
+        "anchor_strength": "strong",
+        "strength_score": 100,
+        "importance": "critical",
+        "recommendation": "⚠️ Ancrage instable - Améliorer la consistance avant autres traitements"
+      },
+      "bass_anchor": {
+        "mean_level_db": -5.890722272375718,
+        "peak_level_db": 4.7261119601965484,
+        "consistency_score": -0.17691789209836895,
+        "consistency_rating": "poor",
+        "anchor_strength": "strong",
+        "strength_score": 100,
+        "importance": "critical",
+        "recommendation": "⚠️ Ancrage instable - Améliorer la consistance avant autres traitements"
+      },
+      "mid_anchor": {
+        "mean_level_db": -10.21692299968934,
+        "peak_level_db": 1.5037711377086593,
+        "consistency_score": 0.41559814641304405,
+        "consistency_rating": "fair",
+        "anchor_strength": "strong",
+        "strength_score": 100,
+        "importance": "important",
+        "recommendation": "Ancrage solide - Bon travail"
+      },
+      "presence_zone": {
+        "mean_level_db": -0.9862606097707697,
+        "peak_level_db": 7.829658329860731,
+        "consistency_score": -5.1220790195814265,
+        "consistency_rating": "poor",
+        "anchor_strength": "strong",
+        "strength_score": 100,
+        "importance": "important",
+        "recommendation": "Ancrage irrégulier - Utiliser compression douce pour stabiliser"
+      },
+      "air_zone": {
+        "mean_level_db": -2.2457142633985803,
+        "peak_level_db": 11.188887994538458,
+        "consistency_score": -2.5885510270190073,
+        "consistency_rating": "poor",
+        "anchor_strength": "strong",
+        "strength_score": 100,
+        "importance": "secondary",
+        "recommendation": "Ancrage irrégulier - Utiliser compression douce pour stabiliser"
+      }
+    },
+    "hierarchy_analysis": {
+      "zone_levels": {
+        "foundation": -2.7698717904512193,
+        "body": -8.71216420512795,
+        "presence": -1.4958427430160062,
+        "brilliance": -0.2464931350784562,
+        "air": -1.3786063483017457
+      },
+      "hierarchy_balance": {
+        "status": "inverted",
+        "score": 30,
+        "foundation_dominance_db": -1.3912654421494737
+      },
+      "foundation_strength": -2.7698717904512193,
+      "detail_balance": -1.3786063483017457,
+      "recommendations": [
+        "🚨 PRIORITÉ: Hiérarchie inversée - Réduire les hautes fréquences, renforcer les fondations"
+      ]
+    },
+    "tonal_compression": {
+      "low_warmth": {
+        "variation_ratio": 0.5456034837544179,
+        "coloration_level": "significant",
+        "tonal_impact": "audible",
+        "recommendation": "Coloration excessive en low_warmth - Réduire ratio compression ou ajuster EQ"
+      },
+      "mid_body": {
+        "variation_ratio": 0.4782630490817037,
+        "coloration_level": "significant",
+        "tonal_impact": "audible",
+        "recommendation": "Coloration excessive en mid_body - Réduire ratio compression ou ajuster EQ"
+      },
+      "presence": {
+        "variation_ratio": 0.4721653992797583,
+        "coloration_level": "significant",
+        "tonal_impact": "audible",
+        "recommendation": "Coloration excessive en presence - Réduire ratio compression ou ajuster EQ"
+      },
+      "brilliance": {
+        "variation_ratio": 0.6007721638204477,
+        "coloration_level": "significant",
+        "tonal_impact": "audible",
+        "recommendation": "Coloration excessive en brilliance - Réduire ratio compression ou ajuster EQ"
+      },
+      "air": {
+        "variation_ratio": 0.6066353806202326,
+        "coloration_level": "significant",
+        "tonal_impact": "audible",
+        "recommendation": "Coloration excessive en air - Réduire ratio compression ou ajuster EQ"
+      }
+    },
+    "routing_quality": {
+      "quality_score": 100,
+      "routing_issues": [],
+      "recommendations": [
+        "Routing propre - Excellent travail"
+      ]
+    },
+    "workflow_assessment": {
+      "global_score": 79.0,
+      "workflow_quality": "good",
+      "anchor_contribution": 100.0,
+      "hierarchy_contribution": 30.0,
+      "routing_contribution": 100.0,
+      "main_recommendations": [
+        "📊 Inverser la hiérarchie: Basses plus fortes que aigus"
+      ]
+    }
+  },
+  "summary": {
+    "workflow_quality": "good",
+    "global_score": 79.0,
+    "anchor_quality": 100.0,
+    "hierarchy_quality": 30.0,
+    "routing_quality": 100.0,
+    "weakest_critical_anchor": {
+      "name": "sub_anchor",
+      "score": 100
+    },
+    "main_issues": 0,
+    "needs_immediate_attention": false,
+    "primary_recommendation": "📊 Inverser la hiérarchie: Basses plus fortes que aigus"
+  },
+  "visualization_hints": {
+    "chart_type": "mixing_workflow_dashboard",
+    "recommended_display": "Graphique ancrage + hiérarchie + indicateurs workflow",
+    "anchor_visualization": {
+      "type": "foundation_pyramid",
+      "layers": [
+        "sub_anchor",
+        "bass_anchor",
+        "mid_anchor",
+        "presence_zone",
+        "air_zone"
+      ]
+    },
+    "hierarchy_display": "bar_chart_levels",
+    "workflow_indicators": {
+      "colors": {
+        "excellent": "#00FF00",
+        "good": "#90EE90",
+        "needs_work": "#FFA500",
+        "poor": "#FF4500"
+      }
+    }
+  }
+}

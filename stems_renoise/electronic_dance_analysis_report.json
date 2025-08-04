@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "analysis_type": "electronic_dance_specialized",
+    "genre_family": "electronic_dance",
+    "focus": "dance_music_production"
+  },
+  "context": {
+    "genre_family": "electronic_dance",
+    "genre_key": "techno",
+    "genre_name": "Techno",
+    "genre_description": "Musique électronique répétitive de Detroit",
+    "characteristics": [
+      "répétitif",
+      "industriel",
+      "futuriste",
+      "mechanistic"
+    ],
+    "accepts_repetition": true,
+    "accepts_mechanical_sounds": true,
+    "accepts_rhythmic_patterns": true,
+    "accepts_electronic_elements": true,
+    "accepts_sequencing": true,
+    "accepts_effects_processing": true,
+    "accepts_synthesizers": true,
+    "accepts_electronic_drums": true,
+    "accepts_sampling": true,
+    "accepts_industrial_sounds": true,
+    "target_bpm": [
+      120,
+      140
+    ],
+    "intentional_effects": [
+      "sidechaining",
+      "filter sweeps",
+      "automation",
+      "LFO modulation",
+      "reverb/delay",
+      "compression pumping"
+    ],
+    "style_comments": "Techno électronique danse - Accepte répétitions, automation, sons industriels",
+    "dance_specific": {
+      "accepts_four_on_floor": true,
+      "accepts_kick_patterns": true,
+      "accepts_filter_automation": true,
+      "accepts_buildup_breakdown": true,
+      "accepts_repetitive_loops": true,
+      "accepts_club_dynamics": true
+    }
+  },
+  "audio_analysis": {
+    "total_files": 25,
+    "master_detected": true,
+    "stems_count": 24,
+    "dance_characteristics": {
+      "likely_kick_stems": [],
+      "likely_bass_stems": [],
+      "likely_synth_stems": [],
+      "likely_fx_stems": []
+    }
+  },
+  "dance_validation": {
+    "master_validation": true,
+    "dance_elements_analysis": {
+      "repetitive_patterns": "ACCEPTÉS - Standard dance",
+      "filter_automation": "ACCEPTÉS - Effet dance typique",
+      "sidechain_compression": "ACCEPTÉS - Pumping dance",
+      "buildup_breakdown": "ACCEPTÉS - Structure dance",
+      "kick_pattern_loops": "ACCEPTÉS - Groove dance",
+      "synth_automation": "ACCEPTÉS - Modulation créative"
+    },
+    "production_validation": {
+      "four_on_floor_kick": "PRÉSERVÉ - Pattern dance fondamental",
+      "bass_sub_frequencies": "PRÉSERVÉ - Fondations dance",
+      "high_frequency_elements": "PRÉSERVÉ - Brillance dance",
+      "stereo_width": "PRÉSERVÉ - Spatialisation dance"
+    },
+    "confidence": "very_high",
+    "strategy": "preserve_dance_aesthetics",
+    "message": "Master + contexte dance = éléments dance entièrement validés"
+  },
+  "recommendations": {
+    "mixing_philosophy": "electronic_dance_optimized",
+    "preserve_dance_elements": [
+      "🥁 Préserver tous les patterns de kick (groove dance)",
+      "🔊 Maintenir les automations de bass (mouvement dance)",
+      "🎹 Conserver les sweeps de filtres (effets dance)",
+      "🎛️ Garder le sidechain/pumping (esthétique dance)",
+      "🔄 Respecter les loops/répétitions (hypnotisme dance)",
+      "📈 Préserver les build-ups/breakdowns (structure dance)"
+    ],
+    "dance_mastering_approach": {
+      "kick_processing": "punch_and_clarity",
+      "bass_treatment": "sub_presence_with_definition",
+      "mid_range": "synth_clarity_and_movement",
+      "high_frequencies": "sparkle_and_air",
+      "dynamics": "club_ready_with_pump",
+      "stereo_image": "wide_synths_mono_bass"
+    },
+    "technical_priorities": [
+      "✅ Kick/bass relationship optimisée",
+      "✅ Sidechaining/pumping préservé",
+      "✅ Automations créatives maintenues",
+      "✅ Transitions dance respectées",
+      "✅ Dynamique club-ready"
+    ],
+    "bpm_context": "BPM 120-140 - Tempo dance optimal",
+    "genre_specific": [
+      "Emphasis sur la répétition hypnotique",
+      "Textures industrielles préservées",
+      "Groove motorik respecté",
+      "Effets de modulation maintenus"
+    ],
+    "final_verdict": "🎯 PRÉSERVATION DANCE COMPLÈTE",
+    "confidence": "très élevée",
+    "reason": "Master + contexte dance = validation totale des éléments dance"
+  }
+}

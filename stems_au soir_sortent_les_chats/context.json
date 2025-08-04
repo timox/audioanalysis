@@ -1,0 +1,15 @@
+{
+  "genre": "experimental",
+  "sub_genre": "ambient_experimental",
+  "mix_philosophy": "organic_warm",
+  "dynamics": "controlled_compression",
+  "stereo_field": "wide_textural",
+  "frequency_balance": "contextual",
+  "accepts_unusual": true,
+  "accepts_noise": true,
+  "accepts_silence": true,
+  "accepts_extreme_automation": true,
+  "intentional_effects": [
+    "l"
+  ]
+}

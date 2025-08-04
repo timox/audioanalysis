@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "project": "tech-smurf pur 86%",
+    "genre": "Techno Expérimental",
+    "analysis_type": "tech_smurf_specialized",
+    "duration": "9min 25s",
+    "stems_count": 24
+  },
+  "context": {
+    "genre_family": "electronic_experimental",
+    "genre_key": "techno_experimental",
+    "genre_name": "Techno Expérimental",
+    "genre_description": "Techno longue forme avec éléments expérimentaux",
+    "characteristics": [
+      "répétitif",
+      "industriel",
+      "futuriste",
+      "expérimental",
+      "forme longue",
+      "24 stems"
+    ],
+    "accepts_rhythmic_patterns": true,
+    "accepts_electronic_elements": true,
+    "accepts_repetition": true,
+    "accepts_industrial_sounds": true,
+    "accepts_mechanical_rhythms": true,
+    "accepts_long_forms": true,
+    "accepts_experimental_techniques": true,
+    "accepts_unusual_patterns": true,
+    "accepts_complex_programming": true,
+    "rejects_irregular_rhythms": false,
+    "target_bpm": 130,
+    "style_comments": "tech-smurf pur 86% - Techno expérimentale longue durée",
+    "project_specific": {
+      "name": "tech-smurf",
+      "version": "pur 86%",
+      "duration": "9min 25s",
+      "stems_count": 24,
+      "complexity": "élevée"
+    },
+    "intentional_effects": [
+      "automation",
+      "modulation",
+      "industrial textures",
+      "mechanical rhythms"
+    ]
+  },
+  "audio_analysis": {
+    "total_files": 25,
+    "master_file": "master.wav",
+    "stems": [
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav"
+    ],
+    "project_characteristics": {
+      "duration": 564.9230839002267,
+      "sample_rate": 44100,
+      "is_long_form": true,
+      "is_high_stem_count": true,
+      "estimated_complexity": "high"
+    }
+  },
+  "master_validation": {
+    "master_present": true,
+    "validation_strategy": "techno_experimental_aware",
+    "issues_analysis": {
+      "technical_problems": [],
+      "creative_elements": [],
+      "techno_features": [
+        "Répétitions hypnotiques → Technique techno standard",
+        "Automation/LFO → Effets de modulation créatifs",
+        "Sons industriels → Textures techno intentionnelles",
+        "Patterns mécaniques → Grooves techno robotiques",
+        "Forme longue (9min) → Format extended mix typique"
+      ]
+    },
+    "confidence": "high",
+    "strategy": "preserve_techno_aesthetics",
+    "message": "Master + contexte techno → éléments inhabituels probablement créatifs"
+  },
+  "recommendations": {
+    "mixing_strategy": "techno_experimental",
+    "immediate_actions": [
+      "✅ Préserver les automations/LFO (effets techno)",
+      "✅ Maintenir les répétitions (hypnotisme techno)",
+      "✅ Conserver les textures industrielles (esthétique)",
+      "✅ Respecter la forme longue (extended mix)"
+    ],
+    "preserve_elements": [
+      "Sidechaining/pumping effects",
+      "Filter sweeps/automation",
+      "Industrial/mechanical sounds",
+      "Repetitive patterns",
+      "Long build-ups/breakdowns"
+    ],
+    "mastering_approach": {
+      "compression": "moderate_with_pump",
+      "eq": "techno_focused",
+      "limiting": "club_ready",
+      "stereo": "wide_with_mono_bass",
+      "notes": [
+        "Préserver le punch des kicks",
+        "Maintenir la largeur stéréo des pads",
+        "Compression avec pompage intentionnel",
+        "EQ centré sur les graves et aigus techno"
+      ]
+    },
+    "final_verdict": "PRÉSERVATION ARTISTIQUE RECOMMANDÉE",
+    "confidence": "high",
+    "reason": "Master présent + contexte techno expérimental = choix artistiques validés"
+  }
+}

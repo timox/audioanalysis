@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport Audio - master_to_reference_comparison.json</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .metric-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .metric-label {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .recommendations {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .band-analysis {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        .frequency-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 10px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #27ae60);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Rapport d'Analyse Audio</h1>
+            <p>Fichier: master_to_reference_comparison.json</p>
+            <p>Généré le: 14/07/2025 17:18:42</p>
+        </div>
+        
+        <div class="content">
+            
+        <h2>🎛️ Analyse Comparative Multi-Bandes</h2>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">0.6103023</div>
+                <div class="metric-label">Score de Similarité</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">6.385321 dB</div>
+                <div class="metric-label">Différence Moyenne</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">1</div>
+                <div class="metric-label">Bandes Problématiques</div>
+            </div>
+        </div>
+        
+        <div class="alert alert-warning">
+            <strong>Qualité d'équilibre:</strong> problématique
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="frequencyChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="energyChart"></canvas>
+        </div>
+        
+            <div class="band-analysis">
+                <h3>
+                    <span class="frequency-badge">20-250 Hz</span>
+                    Graves
+                </h3>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">-2.7774146 dB</div>
+                        <div class="metric-label">Différence d'Énergie</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">-0.010115281</div>
+                        <div class="metric-label">Corrélation Temporelle</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">0.9007309602069669</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                </div>
+                
+                <div class='alert alert-warning'><strong>Attention requise:</strong> Vérifier la cohérence temporelle</div>
+            </div>
+            
+            <div class="band-analysis">
+                <h3>
+                    <span class="frequency-badge">250-4000 Hz</span>
+                    Mediums
+                </h3>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">-2.7401996 dB</div>
+                        <div class="metric-label">Différence d'Énergie</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">-0.048699915</div>
+                        <div class="metric-label">Corrélation Temporelle</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">0.7131009908285082</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                </div>
+                
+                <div class='alert alert-warning'><strong>Attention requise:</strong> Vérifier la cohérence temporelle, Examiner le contenu fréquentiel</div>
+            </div>
+            
+            <div class="band-analysis">
+                <h3>
+                    <span class="frequency-badge">4000-20000 Hz</span>
+                    Aigus
+                </h3>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">13.63835 dB</div>
+                        <div class="metric-label">Différence d'Énergie</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">0.005889578</div>
+                        <div class="metric-label">Corrélation Temporelle</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">0.5480849903741881</div>
+                        <div class="metric-label">Similarité Globale</div>
+                    </div>
+                </div>
+                
+                <div class='alert alert-warning'><strong>Attention requise:</strong> Réduire le niveau de cette bande, Vérifier la cohérence temporelle, Examiner le contenu fréquentiel</div>
+            </div>
+            
+            <div class="recommendations">
+                <h3>💡 Recommandations</h3>
+                <ul>
+            <li><strong>treble:</strong> Niveau trop élevé (13.63835 dB)</li></ul></div>
+        </div>
+    </div>
+    
+    <script>
+        
+        const reportData = {"traditional_band_comparison": {"band_comparison": {"bass": {"band_info": {"frequency_range": [20, 250], "name": "Graves", "color": "#FF6B6B", "total_energy": "4149334500.0", "rms_level": "102.48659", "peak_level": "529.41125", "average_level": "70.2784", "dynamic_range_db": "17.539427", "crest_factor": "5.1656637", "energy_envelope": "[ 202.70587 1047.6969  1264.1644  ...  865.20844 1063.4484  1080.0945 ]", "activity_ratio": 3.806643833709242, "spectral_centroid": 98.74151272028814, "spectral_spread": 55.407157334970016, "spectral_rolloff": 172.265625, "energy_std": "292.3811", "frequency_bins_count": "11", "dominant_frequency": 64.599609375}, "energy_ratio": "0.7263221", "energy_difference_db": "-2.7774146", "rms_difference_db": "-1.3887067", "dynamic_range_diff_db": "-1.9023161", "crest_factor_ratio": "0.83574843", "temporal_correlation": "-0.010115281", "correlation_p_value": 0.05525081682953507, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": 8.55913098248837, "centroid_shift_percentage": 8.668219421282727, "activity_ratio_diff": 0.11419263219446973, "energy_change_significant": "False", "energy_change_direction": "decrease", "overall_similarity": 0.9007309602069669, "needs_attention": "True", "recommended_action": ["V\u00e9rifier la coh\u00e9rence temporelle"]}, "mid": {"band_info": {"frequency_range": [250, 4000], "name": "Mediums", "color": "#4ECDC4", "total_energy": "606558400.0", "rms_level": "9.85226", "peak_level": "266.63916", "average_level": "4.7293196", "dynamic_range_db": "35.022507", "crest_factor": "27.063757", "energy_envelope": "[613.6807 817.5497 532.6206 ... 765.4797 559.1875 529.4568]", "activity_ratio": 46.269039066633255, "spectral_centroid": 1422.7237366057298, "spectral_spread": 1060.1751404391807, "spectral_rolloff": 2777.783203125, "energy_std": "510.10007", "frequency_bins_count": "174", "dominant_frequency": 258.3984375}, "energy_ratio": "0.72944075", "energy_difference_db": "-2.7401996", "rms_difference_db": "-1.3700991", "dynamic_range_diff_db": "-8.547657", "crest_factor_ratio": "0.5601942", "temporal_correlation": "-0.048699915", "correlation_p_value": 2.6038445577207488e-20, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": 503.340558144419, "centroid_shift_percentage": 35.378657514020695, "activity_ratio_diff": 17.910617325202566, "energy_change_significant": "False", "energy_change_direction": "decrease", "overall_similarity": 0.7131009908285082, "needs_attention": "True", "recommended_action": ["V\u00e9rifier la coh\u00e9rence temporelle", "Examiner le contenu fr\u00e9quentiel"]}, "treble": {"band_info": {"frequency_range": [4000, 20000], "name": "Aigus", "color": "#45B7D1", "total_energy": "66867344.0", "rms_level": "1.5830214", "peak_level": "58.39919", "average_level": "0.7288561", "dynamic_range_db": "38.0753", "crest_factor": "36.890965", "energy_envelope": "[ 73.08977   77.84724   26.960022 ... 209.37398  199.6573   271.94724 ]", "activity_ratio": 194.89015119873025, "spectral_centroid": 9702.526325149824, "spectral_spread": 3969.033600160964, "spectral_rolloff": 14125.78125, "energy_std": "666.1746", "frequency_bins_count": "743", "dominant_frequency": 4026.708984375}, "energy_ratio": "4.80748", "energy_difference_db": "13.63835", "rms_difference_db": "6.819175", "dynamic_range_diff_db": "-9.533684", "crest_factor_ratio": "0.42099717", "temporal_correlation": "0.005889578", "correlation_p_value": 0.2643877054810326, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": -914.7266061964328, "centroid_shift_percentage": -9.42771578805593, "activity_ratio_diff": 32.319104502547845, "energy_change_significant": "True", "energy_change_direction": "increase", "overall_similarity": 0.5480849903741881, "needs_attention": "True", "recommended_action": ["R\u00e9duire le niveau de cette bande", "V\u00e9rifier la coh\u00e9rence temporelle", "Examiner le contenu fr\u00e9quentiel"]}}, "global_analysis": {"average_energy_difference_db": "6.385321", "significant_differences_count": 1, "problem_bands": [{"band": "treble", "difference_db": "13.63835", "direction": "increase"}], "balance_quality": "probl\u00e9matique", "overall_similarity_score": "0.6103023", "needs_eq_correction": true}, "comparison_summary": {"total_bands_analyzed": 3, "problematic_bands": 1, "average_difference_db": "6.385321", "overall_quality": "probl\u00e9matique", "similarity_score": "0.6103023", "major_issues": ["treble"], "eq_correction_needed": true}}, "extended_band_comparison": {"band_comparison": {"sub_bass": {"band_info": {"frequency_range": [20, 60], "name": "Sub-Bass", "color": "#8B0000", "total_energy": "1039422100.0", "rms_level": "120.2971", "peak_level": "438.22403", "average_level": "87.89508", "dynamic_range_db": "13.954632", "crest_factor": "3.642848", "energy_envelope": "[ 72.37273 243.51196 271.04428 ... 281.85095 390.61755 479.56342]", "activity_ratio": 0.6895553142316153, "spectral_centroid": 38.43093146886703, "spectral_spread": 8.850367536009538, "spectral_rolloff": 43.06640625, "energy_std": "105.69768", "frequency_bins_count": "2", "dominant_frequency": 43.06640625}, "energy_ratio": "0.56125045", "energy_difference_db": "-5.0168657", "rms_difference_db": "-2.508433", "dynamic_range_diff_db": "-1.6402025", "crest_factor_ratio": "0.8373468", "temporal_correlation": "-0.01823786", "correlation_p_value": 0.0005475070740530993, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": -1.399451733471352, "centroid_shift_percentage": -3.6414723244609633, "activity_ratio_diff": -0.02269373207473624, "energy_change_significant": "True", "energy_change_direction": "decrease", "overall_similarity": 0.8770924790083267, "needs_attention": "True", "recommended_action": ["V\u00e9rifier la coh\u00e9rence temporelle"]}, "bass_fundamental": {"band_info": {"frequency_range": [60, 250], "name": "Bass Fondamental", "color": "#FF4500", "total_energy": "3109912800.0", "rms_level": "98.090515", "peak_level": "529.41125", "average_level": "66.36359", "dynamic_range_db": "18.037266", "crest_factor": "5.3971705", "energy_envelope": "[130.33315 804.18494 993.12024 ... 583.3576  672.8308  600.531  ]", "activity_ratio": 3.120457772951299, "spectral_centroid": 116.49223527385311, "spectral_spread": 50.64394796942623, "spectral_rolloff": 172.265625, "energy_std": "248.89787", "frequency_bins_count": "9", "dominant_frequency": 64.599609375}, "energy_ratio": "0.78149366", "energy_difference_db": "-2.141491", "rms_difference_db": "-1.0707456", "dynamic_range_diff_db": "-2.266406", "crest_factor_ratio": "0.80570775", "temporal_correlation": "-0.0021110233", "correlation_p_value": 0.689118962253966, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": 7.7564693068892865, "centroid_shift_percentage": 6.658357347728085, "activity_ratio_diff": 0.12098682928187543, "energy_change_significant": "False", "energy_change_direction": "decrease", "overall_similarity": 0.9035740161196391, "needs_attention": "True", "recommended_action": ["V\u00e9rifier la coh\u00e9rence temporelle"]}, "low_mid": {"band_info": {"frequency_range": [250, 500], "name": "Bas-Mediums", "color": "#FFD700", "total_energy": "277811680.0", "rms_level": "25.389772", "peak_level": "266.63916", "average_level": "17.127623", "dynamic_range_db": "23.844538", "crest_factor": "10.501833", "energy_envelope": "[205.93681 389.02597 301.81772 ... 381.0669  275.2295  197.9179 ]", "activity_ratio": 4.207668532286359, "spectral_centroid": 368.6350373885474, "spectral_spread": 75.9730281137946, "spectral_rolloff": 452.197265625, "energy_std": "140.4709", "frequency_bins_count": "12", "dominant_frequency": 258.3984375}, "energy_ratio": "0.43564737", "energy_difference_db": "-7.217298", "rms_difference_db": "-3.6086497", "dynamic_range_diff_db": "-3.9395103", "crest_factor_ratio": "0.72488004", "temporal_correlation": "0.0018167682", "correlation_p_value": 0.7306390876261348, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": -12.734645860327987, "centroid_shift_percentage": -3.4545402820474336, "activity_ratio_diff": 0.46671121877871524, "energy_change_significant": "True", "energy_change_direction": "decrease", "overall_similarity": 0.8053739785770206, "needs_attention": "True", "recommended_action": ["Augmenter le niveau de cette bande", "V\u00e9rifier la coh\u00e9rence temporelle"]}, "mid_presence": {"band_info": {"frequency_range": [500, 2000], "name": "Mediums Pr\u00e9sence", "color": "#32CD32", "total_energy": "250316080.0", "rms_level": "10.050646", "peak_level": "231.20341", "average_level": "5.4496307", "dynamic_range_db": "32.552544", "crest_factor": "23.003838", "energy_envelope": "[343.25906 363.59827 210.16707 ... 248.03163 163.91605 200.26364]", "activity_ratio": 20.089494055077548, "spectral_centroid": 1068.913595197323, "spectral_spread": 427.16645697802005, "spectral_rolloff": 1636.5234375, "energy_std": "269.12582", "frequency_bins_count": "69", "dominant_frequency": 516.796875}, "energy_ratio": "0.61225104", "energy_difference_db": "-4.2614093", "rms_difference_db": "-2.130704", "dynamic_range_diff_db": "-9.769146", "crest_factor_ratio": "0.44285086", "temporal_correlation": "-0.060019888", "correlation_p_value": 5.0204079299384976e-30, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": 120.24379365409504, "centroid_shift_percentage": 11.249159351546826, "activity_ratio_diff": 6.155514716119512, "energy_change_significant": "True", "energy_change_direction": "decrease", "overall_similarity": 0.749292263751657, "needs_attention": "True", "recommended_action": ["V\u00e9rifier la coh\u00e9rence temporelle"]}, "high_mid": {"band_info": {"frequency_range": [2000, 4000], "name": "Hauts-Mediums", "color": "#00CED1", "total_energy": "78430310.0", "rms_level": "4.8459024", "peak_level": "91.89087", "average_level": "2.5951185", "dynamic_range_db": "30.982304", "crest_factor": "18.962591", "energy_envelope": "[ 64.48491   64.92515   20.635838 ... 136.38106  120.042015 131.27505 ]", "activity_ratio": 26.779856876340045, "spectral_centroid": 2871.6387842313165, "spectral_spread": 550.0088084930242, "spectral_rolloff": 3552.978515625, "energy_std": "232.10022", "frequency_bins_count": "93", "dominant_frequency": 2627.05078125}, "energy_ratio": "2.1441238", "energy_difference_db": "6.624997", "rms_difference_db": "3.3124983", "dynamic_range_diff_db": "-10.737551", "crest_factor_ratio": "0.40878934", "temporal_correlation": "0.0049278806", "correlation_p_value": 0.35038593256643064, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": 137.58728505867566, "centroid_shift_percentage": 4.791246232436758, "activity_ratio_diff": 8.841227410686937, "energy_change_significant": "True", "energy_change_direction": "increase", "overall_similarity": 0.7088506674595918, "needs_attention": "True", "recommended_action": ["R\u00e9duire le niveau de cette bande", "V\u00e9rifier la coh\u00e9rence temporelle"]}, "presence": {"band_info": {"frequency_range": [4000, 8000], "name": "Pr\u00e9sence", "color": "#4169E1", "total_energy": "31284020.0", "rms_level": "2.164108", "peak_level": "58.39919", "average_level": "1.1686566", "dynamic_range_db": "33.974396", "crest_factor": "26.985338", "energy_envelope": "[ 39.739887  42.847614  14.723009 ... 149.75435  148.58527  151.59663 ]", "activity_ratio": 55.513490936429704, "spectral_centroid": 5870.942128945004, "spectral_spread": 1155.8906359897155, "spectral_rolloff": 7299.755859375, "energy_std": "247.15048", "frequency_bins_count": "186", "dominant_frequency": 4026.708984375}, "energy_ratio": "7.721977", "energy_difference_db": "17.754572", "rms_difference_db": "8.877286", "dynamic_range_diff_db": "-12.030842", "crest_factor_ratio": "0.33218008", "temporal_correlation": "0.015430886", "correlation_p_value": 0.003451819489098493, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": -83.97106841098048, "centroid_shift_percentage": -1.4302826797931647, "activity_ratio_diff": 14.204967560493415, "energy_change_significant": "True", "energy_change_direction": "increase", "overall_similarity": 0.6248277656173908, "needs_attention": "True", "recommended_action": ["R\u00e9duire le niveau de cette bande", "V\u00e9rifier la coh\u00e9rence temporelle"]}, "brilliance": {"band_info": {"frequency_range": [8000, 20000], "name": "Brillance", "color": "#9370DB", "total_energy": "35583468.0", "rms_level": "1.3337386", "peak_level": "39.218033", "average_level": "0.5819923", "dynamic_range_db": "36.571373", "crest_factor": "29.404589", "energy_envelope": "[ 33.34983   34.999672  12.237039 ...  59.619835  51.072094 120.35068 ]", "activity_ratio": 136.96199147940857, "spectral_centroid": 12271.774096604828, "spectral_spread": 2995.870313287797, "spectral_rolloff": 15740.771484375, "energy_std": "453.36185", "frequency_bins_count": "557", "dominant_frequency": 10206.73828125}, "energy_ratio": "2.2450688", "energy_difference_db": "7.0245934", "rms_difference_db": "3.5122962", "dynamic_range_diff_db": "-8.94376", "crest_factor_ratio": "0.51209027", "temporal_correlation": "-0.013640605", "correlation_p_value": 0.009737025861596594, "correlation_strength": "tr\u00e8s faible", "centroid_difference_hz": -30.15990631943896, "centroid_shift_percentage": -0.2457664725737019, "activity_ratio_diff": 43.83849859382397, "energy_change_significant": "True", "energy_change_direction": "increase", "overall_similarity": 0.7456070930185387, "needs_attention": "True", "recommended_action": ["R\u00e9duire le niveau de cette bande", "V\u00e9rifier la coh\u00e9rence temporelle"]}}, "global_analysis": {"average_energy_difference_db": "7.1487465", "significant_differences_count": 6, "problem_bands": [{"band": "sub_bass", "difference_db": "-5.0168657", "direction": "decrease"}, {"band": "low_mid", "difference_db": "-7.217298", "direction": "decrease"}, {"band": "mid_presence", "difference_db": "-4.2614093", "direction": "decrease"}, {"band": "high_mid", "difference_db": "6.624997", "direction": "increase"}, {"band": "presence", "difference_db": "17.754572", "direction": "increase"}, {"band": "brilliance", "difference_db": "7.0245934", "direction": "increase"}], "balance_quality": "probl\u00e9matique", "overall_similarity_score": "0.583133", "needs_eq_correction": true}, "comparison_summary": {"total_bands_analyzed": 7, "problematic_bands": 6, "average_difference_db": "7.1487465", "overall_quality": "probl\u00e9matique", "similarity_score": "0.583133", "major_issues": ["low_mid", "high_mid", "presence", "brilliance"], "eq_correction_needed": true}}, "production_quality_analysis": {"dynamic_range_comparison": {"master_dr_db": "7.6701684", "reference_dr_db": "8.609161", "dr_difference_db": "-0.938993", "master_more_dynamic": "False"}, "loudness_comparison": {"master_rms_db": "-7.6718206", "reference_rms_db": "-8.715307", "loudness_difference_db": "1.0434866", "master_louder": "True"}, "quality_assessment": ["Dynamique \u00e9quivalente", "Loudness comparable"]}, "stylistic_analysis": {"style_indicators": {"bright_modern_style": true}, "overall_style_difference": "style_tr\u00e8s_diff\u00e9rent", "production_era_assessment": ["modern_bright", "vintage_scooped"]}, "master_to_reference_summary": {"total_bands_analyzed": 3, "problematic_bands": 1, "average_difference_db": "6.385321", "overall_quality": "probl\u00e9matique", "similarity_score": "0.6103023", "major_issues": ["treble"], "eq_correction_needed": true}};
+        
+        // Graphique de réponse en fréquence
+        const ctx1 = document.getElementById('frequencyChart').getContext('2d');
+        const bands = reportData.traditional_band_comparison.band_comparison;
+        
+        const labels = [];
+        const energyDiffs = [];
+        const colors = [];
+        
+        Object.keys(bands).forEach(bandKey => {
+            const band = bands[bandKey];
+            labels.push(band.band_info.name);
+            energyDiffs.push(parseFloat(band.energy_difference_db));
+            colors.push(band.energy_difference_db > 0 ? '#e74c3c' : '#27ae60');
+        });
+        
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Différence d\'énergie (dB)',
+                    data: energyDiffs,
+                    backgroundColor: colors,
+                    borderColor: colors,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Différences d\'Énergie par Bande de Fréquence'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Différence (dB)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Graphique radar de similarité
+        const ctx2 = document.getElementById('energyChart').getContext('2d');
+        const similarities = [];
+        
+        Object.keys(bands).forEach(bandKey => {
+            const band = bands[bandKey];
+            similarities.push((parseFloat(band.overall_similarity) * 100).toFixed(1));
+        });
+        
+        new Chart(ctx2, {
+            type: 'radar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Similarité (%)',
+                    data: similarities,
+                    backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                    borderColor: 'rgba(52, 152, 219, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(52, 152, 219, 1)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Similarité par Bande de Fréquence'
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20
+                        }
+                    }
+                }
+            }
+        });
+        
+    </script>
+</body>
+</html>

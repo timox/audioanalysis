@@ -1,0 +1,40 @@
+{
+  "genre_family": "electronic_dance",
+  "genre_key": "techno",
+  "genre_name": "Techno",
+  "genre_description": "Musique électronique répétitive de Detroit",
+  "characteristics": [
+    "répétitif",
+    "industriel",
+    "futuriste",
+    "mechanistic"
+  ],
+  "accepts_repetition": true,
+  "accepts_mechanical_sounds": true,
+  "accepts_rhythmic_patterns": true,
+  "accepts_electronic_elements": true,
+  "accepts_sequencing": true,
+  "accepts_effects_processing": true,
+  "accepts_synthesizers": true,
+  "accepts_electronic_drums": true,
+  "accepts_sampling": true,
+  "accepts_industrial_sounds": true,
+  "target_bpm": [120, 140],
+  "intentional_effects": [
+    "sidechaining",
+    "filter sweeps",
+    "automation",
+    "LFO modulation",
+    "reverb/delay",
+    "compression pumping"
+  ],
+  "style_comments": "Techno électronique danse - Accepte répétitions, automation, sons industriels",
+  "dance_specific": {
+    "accepts_four_on_floor": true,
+    "accepts_kick_patterns": true,
+    "accepts_filter_automation": true,
+    "accepts_buildup_breakdown": true,
+    "accepts_repetitive_loops": true,
+    "accepts_club_dynamics": true
+  }
+}

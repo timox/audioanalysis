@@ -1,0 +1,4 @@
+*.wav
+*.mp3
+audio_analysis_env/*
+audio_analysis_env*

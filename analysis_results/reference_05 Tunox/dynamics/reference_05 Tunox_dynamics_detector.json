@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "analyzer": "dynamics_detector",
+    "version": "1.0",
+    "timestamp": "2025-08-03T23:29:47.516746",
+    "file_analyzed": "stems_renoise/reference_05 Tunox.mp3",
+    "parameters": {
+      "threshold_clip_ratio": 0.98,
+      "window_ms": 10
+    }
+  },
+  "results": {
+    "clipping": {
+      "hard_clip_detected": false,
+      "soft_clip_detected": true,
+      "clip_ratio": 9.789339930913364e-07,
+      "plateau_count": 14,
+      "plateau_locations": [],
+      "harmonics_thd": 8.420017979212655,
+      "flat_top_duration_ms": [
+        0.022675736961451247,
+        0.022675736961451247,
+        0.045351473922902494,
+        0.022675736961451247,
+        0.09070294784580499,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247,
+        0.022675736961451247
+      ],
+      "waveform_symmetry": 0.7929973976815708
+    },
+    "limiting": {
+      "limiting_detected": false,
+      "pumping_score": 0.15359178568460982,
+      "gain_reduction_events": 1480,
+      "envelope_correlation": 0.4916813304866697,
+      "attack_time_ms": null,
+      "release_time_ms": null,
+      "compression_artifacts": []
+    },
+    "dominant_processing": "soft_clipper",
+    "transparency_score": 70,
+    "recommendations": [
+      "Soft clipping bien dosé - Préserve la dynamique"
+    ]
+  },
+  "summary": {
+    "dominant_processing": "soft_clipper",
+    "transparency_score": 70,
+    "needs_attention": false,
+    "main_issues": []
+  },
+  "visualization_hints": {
+    "chart_type": "mixed_dynamics",
+    "recommended_display": "Forme d'onde annotée + barres d'intensité + score",
+    "color_coding": {
+      "hard_clip": "red",
+      "soft_clip": "orange",
+      "limiter": "blue",
+      "transparent": "green"
+    }
+  }
+}

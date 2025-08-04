@@ -1,0 +1,67 @@
+{
+  "files": {
+    "file1": {
+      "name": "masterausoirsortentleschats.wav",
+      "duration_seconds": 347.07696145124714,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bit_depth": 24,
+      "size_mb": 87.58224868774414
+    },
+    "file2": {
+      "name": "ausoirsortentleschatsv62025V62025_01-2025-07-0718-57-34_Mix.wav",
+      "duration_seconds": 347.0769387755102,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bit_depth": 24,
+      "size_mb": 87.58329582214355
+    }
+  },
+  "metadata_comparison": {
+    "sample_rate_match": true,
+    "channels_match": true,
+    "bit_depth_match": true,
+    "duration_difference_seconds": 2.2675736943256197e-05,
+    "size_difference_mb": 0.0010471343994140625,
+    "format_compatibility": "excellent"
+  },
+  "audio_comparison": {
+    "level_differences": {
+      "rms_difference_db": -9.296824530372238,
+      "peak_difference_db": -8.270537991021829,
+      "rms_significant": true,
+      "peak_significant": true,
+      "file2_louder": false
+    },
+    "dynamic_differences": {
+      "dynamic_range_difference_db": 1.0262865393504086,
+      "file2_more_dynamic": true,
+      "significant_dr_change": false,
+      "compression_applied": false
+    },
+    "activity_differences": {
+      "silence_ratio_difference": 0.18102721088435375,
+      "activity_ratio_difference": -0.10999999999999999,
+      "file2_more_active": false,
+      "significant_activity_change": false
+    },
+    "character_assessment": {
+      "file1_character": [
+        "neutre"
+      ],
+      "file2_character": [
+        "faible"
+      ]
+    }
+  },
+  "overall_assessment": {
+    "compatibility_score": 100,
+    "similarity_score": 79,
+    "main_differences": [
+      "Niveau: fichier 2 plus faible (-9.3 dB)"
+    ],
+    "recommendations": [
+      "Normaliser les niveaux pour comparer le contenu"
+    ]
+  }
+}

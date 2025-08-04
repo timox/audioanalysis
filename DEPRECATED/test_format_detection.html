@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Détection des Formats JSON</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        .file-input {
+            margin: 20px 0;
+            padding: 10px;
+            border: 2px dashed #007bff;
+            border-radius: 5px;
+            background: white;
+            text-align: center;
+        }
+        #results {
+            margin-top: 20px;
+        }
+        .format-name {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Test de Détection des Formats JSON</h1>
+    
+    <div class="file-input">
+        <input type="file" id="fileInput" accept=".json" multiple>
+        <p>Sélectionnez un ou plusieurs fichiers JSON à tester</p>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        // Fonction de détection des formats (copiée du visualisateur principal)
+        function detectReportFormat(reportData) {
+            // 1. Comparaison Multi-Bandes (traditionnel)
+            if (reportData.traditional_band_comparison) {
+                return "Comparaison Multi-Bandes (Traditionnel)";
+            }
+            
+            // 2. Analyse de Projet
+            if (reportData.project_summary) {
+                return "Analyse de Projet";
+            }
+            
+            // 3. Classification Avancée
+            if (reportData.detailed_classification) {
+                return "Classification Avancée";
+            }
+            
+            // 4. Validation Master
+            if (reportData.validated_issues && reportData.statistics) {
+                return "Validation Master";
+            }
+            
+            // 5. Données Fréquentielles
+            if (reportData.frequency_data) {
+                return "Données Fréquentielles";
+            }
+            
+            // 6. Analyse Master-Aware
+            if (reportData.master_analysis && reportData.stems_contributions) {
+                return "Analyse Master-Aware";
+            }
+            
+            // 7. Synthèse Intelligente
+            if (reportData.problem_analysis && reportData.expert_diagnosis) {
+                return "Synthèse Intelligente";
+            }
+            
+            // 8. Comparaison Statistique
+            if (reportData.track1_stats && reportData.track2_stats) {
+                return "Comparaison Statistique";
+            }
+            
+            // 9. Rapports Spécifiques Genre (NOUVEAU)
+            if (reportData.context && reportData.context.genre_family && reportData.master_validation) {
+                return "Rapport Spécifique Genre";
+            }
+            
+            // 10. Comparaison Multi-Features (NOUVEAU)
+            if (reportData.features_track1 && reportData.features_track2 && reportData.similarity_analysis) {
+                return "Comparaison Multi-Features";
+            }
+            
+            // 11. Comparaison Détaillée par Bande (NOUVEAU)
+            if (reportData.band_comparison && reportData.overall_similarity && reportData.needs_attention !== undefined) {
+                return "Comparaison Détaillée par Bande";
+            }
+            
+            // 12. Synthèse Intelligente Avancée (NOUVEAU)
+            if (reportData.project_profile && reportData.certainty_score && reportData.actionable_recommendations) {
+                return "Synthèse Intelligente Avancée";
+            }
+            
+            // Format générique
+            return "Format Générique";
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            
+            if (files.length === 0) return;
+            
+            const summary = {
+                total: files.length,
+                detected: 0,
+                generic: 0,
+                formats: {}
+            };
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const jsonData = JSON.parse(e.target.result);
+                        const format = detectReportFormat(jsonData);
+                        
+                        if (format === "Format Générique") {
+                            summary.generic++;
+                        } else {
+                            summary.detected++;
+                            summary.formats[format] = (summary.formats[format] || 0) + 1;
+                        }
+                        
+                        const resultDiv = document.createElement('div');
+                        resultDiv.className = format === "Format Générique" ? 'test-result error' : 'test-result success';
+                        resultDiv.innerHTML = `
+                            <strong>📁 ${file.name}</strong><br>
+                            <span class="format-name">Format détecté: ${format}</span>
+                        `;
+                        resultsDiv.appendChild(resultDiv);
+                        
+                        // Afficher le résumé quand tous les fichiers sont traités
+                        if (resultsDiv.children.length === files.length) {
+                            showSummary(summary);
+                        }
+                        
+                    } catch (error) {
+                        const resultDiv = document.createElement('div');
+                        resultDiv.className = 'test-result error';
+                        resultDiv.innerHTML = `
+                            <strong>📁 ${file.name}</strong><br>
+                            <span style="color: red;">❌ Erreur JSON: ${error.message}</span>
+                        `;
+                        resultsDiv.appendChild(resultDiv);
+                    }
+                };
+                reader.readAsText(file);
+            });
+        });
+        
+        function showSummary(summary) {
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'test-result info';
+            
+            let formatsText = '';
+            for (const [format, count] of Object.entries(summary.formats)) {
+                formatsText += `<br>  • ${format}: ${count} fichier(s)`;
+            }
+            
+            summaryDiv.innerHTML = `
+                <h3>📊 Résumé des Tests</h3>
+                <strong>Total fichiers:</strong> ${summary.total}<br>
+                <strong>Formats détectés:</strong> ${summary.detected}<br>
+                <strong>Formats génériques:</strong> ${summary.generic}<br>
+                <strong>Taux de détection:</strong> ${Math.round((summary.detected / summary.total) * 100)}%
+                ${formatsText}
+            `;
+            
+            document.getElementById('results').insertBefore(summaryDiv, document.getElementById('results').firstChild);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+{
+  "sessions": {
+    "session_20250803_223851": {
+      "session_id": "session_20250803_223851",
+      "name": "Test Session Renoise",
+      "created_at": "2025-08-03T22:38:51.396707",
+      "stems": [
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "e10c0149dd45647d627756a5cac92885"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "c11e8ea26a03d1f5d1b26a01aa23ee87"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "19902a905d5ddc1a5457aad5ff412a61"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "22b27fc2436bb9189e9cad5a6f19faa4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "4ed64c752331b4d1f9b3fd9f62b6f553"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ed8b0b54cdf1fb27fbb867c89b8d71cb"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "8142eb7bb1f84194be0509dc2d89024a"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "03eaa4dcf14ec47d6c920c24c4346aa4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "d147fa87930f3798d740bf087e594bd8"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "7f14add5f7dfcfa8944c15d00436b8a9"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ed46bdcacae95997b8789819a3064e20"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "e0f897eb7e5e1d6ae111920622a44632"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ea4fe43925030d9bd946b0e0c84ac406"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "52f7c91de45a8f4f50269b45aee14558"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "773e97db54c19a5f26eb290a816ccc30"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "71a525681ddefca21ee3295b4e557928"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ab3863345b0e84ebf7b752983ed1f48f"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "384f05d8a908be2db12af2b439c7ac60"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ef7d7112af038592a0598ee009d157da"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "80dc9662f69cee3506c8e9f05d9a3817"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "9afa79f92b07241bef7fa3b9fe486a41"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "d9d1648db657df0ba991ec77bacacb9a"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "2cb8bbe2f169897d1be3d544fb8e1bb4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "2ca95988512c88b4746493ae38624602"
+        }
+      ],
+      "masters": [
+        {
+          "path": "stems_renoise/master.wav",
+          "name": "master.wav",
+          "type": "master",
+          "size_mb": 142.55402374267578,
+          "duration_seconds": null,
+          "last_modified": "2025-07-07T19:47:06",
+          "file_hash": "eec373cd3877fe2f25c810b2d81e504b"
+        }
+      ],
+      "references": [
+        {
+          "path": "stems_renoise/reference_05 Tunox.mp3",
+          "name": "reference_05 Tunox.mp3",
+          "type": "reference",
+          "size_mb": 15.910282135009766,
+          "duration_seconds": null,
+          "last_modified": "2024-12-22T04:45:02.021221",
+          "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328"
+        }
+      ],
+      "existing_analyses": {
+        "stems_renoise/reference_05 Tunox.mp3": [
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "mixing",
+            "analysis_date": "2025-08-03T21:42:52.259214",
+            "results_path": "analysis_results/reference_05 Tunox/consolidated_report.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "dynamics_detector",
+            "analysis_date": "2025-08-03T21:14:01.888588",
+            "results_path": "analysis_results/reference_05 Tunox/dynamics/reference_05 Tunox_dynamics_detector.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "mixing_workflow_analyzer",
+            "analysis_date": "2025-08-03T21:42:52.259214",
+            "results_path": "analysis_results/reference_05 Tunox/mixing/reference_05 Tunox_mixing_workflow_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "frequency_analyzer",
+            "analysis_date": "2025-08-03T21:14:11.361355",
+            "results_path": "analysis_results/reference_05 Tunox/frequency/reference_05 Tunox_frequency_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "temporal_analyzer",
+            "analysis_date": "2025-08-03T21:14:00.661340",
+            "results_path": "analysis_results/reference_05 Tunox/temporal/reference_05 Tunox_temporal_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          }
+        ]
+      },
+      "proposed_analyses": [
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "frequency:stems_renoise/master.wav",
+        "temporal:stems_renoise/master.wav",
+        "mixing:stems_renoise/master.wav",
+        "dynamics:stems_renoise/master.wav",
+        "frequency:stems_renoise/reference_05 Tunox.mp3",
+        "temporal:stems_renoise/reference_05 Tunox.mp3",
+        "dynamics:stems_renoise/reference_05 Tunox.mp3",
+        "comparison:master_vs_reference"
+      ],
+      "status": "draft"
+    },
+    "session_20250803_234622": {
+      "session_id": "session_20250803_234622",
+      "name": "Test Session Compl\u00e8te",
+      "created_at": "2025-08-03T23:46:22.178220",
+      "stems": [
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "e10c0149dd45647d627756a5cac92885"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "c11e8ea26a03d1f5d1b26a01aa23ee87"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "19902a905d5ddc1a5457aad5ff412a61"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "22b27fc2436bb9189e9cad5a6f19faa4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "4ed64c752331b4d1f9b3fd9f62b6f553"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ed8b0b54cdf1fb27fbb867c89b8d71cb"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "8142eb7bb1f84194be0509dc2d89024a"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "03eaa4dcf14ec47d6c920c24c4346aa4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "d147fa87930f3798d740bf087e594bd8"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "7f14add5f7dfcfa8944c15d00436b8a9"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ed46bdcacae95997b8789819a3064e20"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "e0f897eb7e5e1d6ae111920622a44632"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ea4fe43925030d9bd946b0e0c84ac406"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "52f7c91de45a8f4f50269b45aee14558"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "773e97db54c19a5f26eb290a816ccc30"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "71a525681ddefca21ee3295b4e557928"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ab3863345b0e84ebf7b752983ed1f48f"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "384f05d8a908be2db12af2b439c7ac60"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "ef7d7112af038592a0598ee009d157da"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "80dc9662f69cee3506c8e9f05d9a3817"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "9afa79f92b07241bef7fa3b9fe486a41"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "d9d1648db657df0ba991ec77bacacb9a"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "2cb8bbe2f169897d1be3d544fb8e1bb4"
+        },
+        {
+          "path": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+          "type": "stem",
+          "size_mb": 142.55489349365234,
+          "duration_seconds": null,
+          "last_modified": "2025-06-30T18:50:30",
+          "file_hash": "2ca95988512c88b4746493ae38624602"
+        }
+      ],
+      "masters": [
+        {
+          "path": "stems_renoise/master.wav",
+          "name": "master.wav",
+          "type": "master",
+          "size_mb": 142.55402374267578,
+          "duration_seconds": null,
+          "last_modified": "2025-07-07T19:47:06",
+          "file_hash": "eec373cd3877fe2f25c810b2d81e504b"
+        }
+      ],
+      "references": [
+        {
+          "path": "stems_renoise/reference_05 Tunox.mp3",
+          "name": "reference_05 Tunox.mp3",
+          "type": "reference",
+          "size_mb": 15.910282135009766,
+          "duration_seconds": null,
+          "last_modified": "2024-12-22T04:45:02.021221",
+          "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328"
+        }
+      ],
+      "existing_analyses": {
+        "stems_renoise/reference_05 Tunox.mp3": [
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "temporal",
+            "analysis_date": "2025-08-03T23:29:46.419824",
+            "results_path": "analysis_results/reference_05 Tunox/consolidated_report.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "dynamics",
+            "analysis_date": "2025-08-03T23:29:47.516746",
+            "results_path": "analysis_results/reference_05 Tunox/consolidated_report.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "frequency",
+            "analysis_date": "2025-08-03T23:29:56.584405",
+            "results_path": "analysis_results/reference_05 Tunox/consolidated_report.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "dynamics_detector",
+            "analysis_date": "2025-08-03T23:29:47.516746",
+            "results_path": "analysis_results/reference_05 Tunox/dynamics/reference_05 Tunox_dynamics_detector.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "mixing_workflow_analyzer",
+            "analysis_date": "2025-08-03T21:42:52.259214",
+            "results_path": "analysis_results/reference_05 Tunox/mixing/reference_05 Tunox_mixing_workflow_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "frequency_analyzer",
+            "analysis_date": "2025-08-03T23:29:56.584405",
+            "results_path": "analysis_results/reference_05 Tunox/frequency/reference_05 Tunox_frequency_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          },
+          {
+            "file_path": "stems_renoise/reference_05 Tunox.mp3",
+            "analyzer_type": "temporal_analyzer",
+            "analysis_date": "2025-08-03T23:29:46.419824",
+            "results_path": "analysis_results/reference_05 Tunox/temporal/reference_05 Tunox_temporal_analyzer.json",
+            "file_hash": "671d3c27890f7d17c5c0fcceb9ba9328",
+            "is_current": true
+          }
+        ]
+      },
+      "proposed_analyses": [
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "dynamics:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "frequency:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "mixing:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "temporal:stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav",
+        "dynamics:stems_renoise/master.wav",
+        "frequency:stems_renoise/master.wav",
+        "mixing:stems_renoise/master.wav",
+        "temporal:stems_renoise/master.wav",
+        "mixing:stems_renoise/reference_05 Tunox.mp3",
+        "comparison:master_vs_reference"
+      ],
+      "status": "draft"
+    }
+  },
+  "file_registry": {},
+  "analysis_registry": {}
+}

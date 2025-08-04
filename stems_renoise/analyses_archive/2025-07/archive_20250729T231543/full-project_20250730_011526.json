@@ -1,0 +1,670 @@
+{
+  "meta": {
+    "analysis_type": "basic_audio_analysis",
+    "total_files": 25,
+    "analysis_timestamp": null
+  },
+  "files": {
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.06632955566990302,
+        "peak_level": 0.2673466205596924,
+        "dynamic_range": 0.033633398416008396,
+        "rms_variation": 0.006642004364260223,
+        "silence_ratio": 0.0151445,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": false,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0073161331281094396,
+        "peak_level": 0.13981986045837402,
+        "dynamic_range": 0.0161966216234526,
+        "rms_variation": 0.005927045598063788,
+        "silence_ratio": 0.6981965,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 6e-06,
+        "is_likely_silent": false,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.04261655036250026,
+        "peak_level": 0.4248180389404297,
+        "dynamic_range": 0.1097528610009113,
+        "rms_variation": 0.03616793360882821,
+        "silence_ratio": 0.6779995,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": false,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.009743053247093826,
+        "peak_level": 0.06734371185302734,
+        "dynamic_range": 0.011686057223914062,
+        "rms_variation": 0.0033446400412114967,
+        "silence_ratio": 0.367452,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": false,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "master.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55402374267578
+      },
+      "audio_analysis": {
+        "rms_level": 0.35092738825859165,
+        "peak_level": 0.9997609853744507,
+        "dynamic_range": 0.16565580876021646,
+        "rms_variation": 0.03318837305558534,
+        "silence_ratio": 0.002378,
+        "clipping_ratio": 0.005152,
+        "activity_ratio": 0.4517965,
+        "is_likely_silent": false,
+        "has_clipping": true,
+        "is_highly_dynamic": false,
+        "is_active": true
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.03799209383391076,
+        "peak_level": 0.344555139541626,
+        "dynamic_range": 0.059391905306046266,
+        "rms_variation": 0.010945129166560376,
+        "silence_ratio": 0.0598645,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 6.25e-05,
+        "is_likely_silent": false,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    },
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav": {
+      "file_info": {
+        "duration": 564.9230839002267,
+        "sample_rate": 44100,
+        "channels": 2,
+        "sample_width": 3,
+        "total_frames": 24913108,
+        "file_size_mb": 142.55489349365234
+      },
+      "audio_analysis": {
+        "rms_level": 0.0,
+        "peak_level": 0.0,
+        "dynamic_range": 0.0,
+        "rms_variation": 0.0,
+        "silence_ratio": 1.0,
+        "clipping_ratio": 0.0,
+        "activity_ratio": 0.0,
+        "is_likely_silent": true,
+        "has_clipping": false,
+        "is_highly_dynamic": false,
+        "is_active": false
+      },
+      "status": "success"
+    }
+  },
+  "project_summary": {
+    "status": "analysis_complete",
+    "global_stats": {
+      "total_duration": 14123.077097505668,
+      "average_duration": 564.9230839002267,
+      "consistent_sample_rate": true,
+      "main_sample_rate": 44100,
+      "average_rms": 0.020596990980004358,
+      "max_peak": 0.9997609853744507,
+      "overall_dynamic_range": 0.9997609853744507
+    },
+    "file_classification": {
+      "silent_files": [
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+        "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav"
+      ],
+      "clipped_files": [
+        "master.wav"
+      ],
+      "dynamic_files": [],
+      "active_files": [
+        "master.wav"
+      ],
+      "master_candidates": [
+        "master.wav"
+      ],
+      "total_stems": 24
+    },
+    "project_characteristics": {
+      "characteristics": [
+        "low_levels",
+        "compressed",
+        "static"
+      ],
+      "estimated_genre": "ambient_minimal",
+      "complexity_level": "medium",
+      "audio_metrics": {
+        "average_rms": 0.020596990980004358,
+        "average_peak": 0.089745774269104,
+        "average_dynamic_range": 0.015852666093221963,
+        "average_activity": 0.0180746
+      }
+    }
+  }
+}

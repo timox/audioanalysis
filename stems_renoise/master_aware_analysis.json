@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "analysis_type": "master_aware_synthesis",
+    "master_file": "master.wav",
+    "stems_count": 24,
+    "master_duration": 564.9230839002267
+  },
+  "master_analysis": {
+    "duration": 564.9230839002267,
+    "rms_level": 0.41448983550071716,
+    "peak_level": 0.9998098015785217,
+    "dynamic_range": 0.585319995880127,
+    "spectral_centroid": 2626.7010229979073,
+    "onset_count": 4095,
+    "estimated_genre": "experimental"
+  },
+  "stems_contributions": {
+    "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav": {
+      "correlation": -0.26302297869207586,
+      "power_ratio": 

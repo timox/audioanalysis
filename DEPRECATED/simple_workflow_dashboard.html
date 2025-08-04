@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis - Workflow Simplifié</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+        }
+
+        .step.active {
+            border-left-color: #27ae60;
+            box-shadow: 0 5px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .step.completed {
+            border-left-color: #95a5a6;
+            opacity: 0.8;
+        }
+
+        .step.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            float: left;
+            margin-right: 15px;
+        }
+
+        .step.active .step-number {
+            background: #27ae60;
+        }
+
+        .step.completed .step-number {
+            background: #95a5a6;
+        }
+
+        .step h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .file-selector {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-selector:hover {
+            background: #f8f9fa;
+            border-color: #27ae60;
+        }
+
+        .file-selector.has-file {
+            border-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn.success {
+            background: #27ae60;
+        }
+
+        .btn.success:hover {
+            background: #219a52;
+        }
+
+        .analysis-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-card:hover {
+            border-color: #3498db;
+            background: white;
+        }
+
+        .option-card.selected {
+            border-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            border-left: 5px solid #f39c12;
+        }
+
+        .timestamp {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #856404;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #155724;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #27ae60;
+            transition: width 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Audio Analysis</h1>
+            <p>Workflow Simplifié - Étape par Étape</p>
+        </div>
+
+        <!-- ÉTAPE 1: SÉLECTION DES FICHIERS -->
+        <div class="step active" id="step1">
+            <div class="step-number">1</div>
+            <h3>📁 Sélection des Fichiers</h3>
+            <p>Choisissez les fichiers audio à analyser</p>
+            
+            <div class="file-selector" id="masterSelector" onclick="selectMaster()">
+                <div id="masterDisplay">
+                    <strong>🎛️ Master</strong><br>
+                    <span>Cliquez pour sélectionner votre master</span>
+                </div>
+            </div>
+
+            <div class="file-selector" id="referenceSelector" onclick="selectReference()">
+                <div id="referenceDisplay">
+                    <strong>🎯 Référence</strong><br>
+                    <span>Cliquez pour sélectionner votre référence (optionnel)</span>
+                </div>
+            </div>
+
+            <button class="btn" id="step1Btn" onclick="goToStep2()" disabled>
+                Continuer avec ces fichiers
+            </button>
+        </div>
+
+        <!-- ÉTAPE 2: CHOIX DU TYPE D'ANALYSE -->
+        <div class="step disabled" id="step2">
+            <div class="step-number">2</div>
+            <h3>🔍 Type d'Analyse</h3>
+            <p>Choisissez le type d'analyse à effectuer</p>
+            
+            <div class="analysis-options" id="analysisOptions">
+                <!-- Options générées dynamiquement -->
+            </div>
+
+            <button class="btn" id="step2Btn" onclick="goToStep3()" disabled>
+                Lancer cette analyse
+            </button>
+        </div>
+
+        <!-- ÉTAPE 3: EXÉCUTION -->
+        <div class="step disabled" id="step3">
+            <div class="step-number">3</div>
+            <h3>⚡ Analyse en Cours</h3>
+            <p>Traitement de vos fichiers audio...</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <div id="analysisStatus">Prêt à démarrer...</div>
+        </div>
+
+        <!-- ÉTAPE 4: RÉSULTATS -->
+        <div class="step disabled" id="step4">
+            <div class="step-number">4</div>
+            <h3>📊 Résultats</h3>
+            <p>Votre analyse est terminée</p>
+            
+            <div class="results-section" id="resultsSection">
+                <div class="timestamp" id="analysisTimestamp"></div>
+                <div id="resultsContent"></div>
+            </div>
+
+            <button class="btn success" onclick="openVisualizer()">
+                📋 Voir les Résultats Détaillés
+            </button>
+            
+            <button class="btn" onclick="restart()" style="margin-top: 10px; background: #95a5a6;">
+                🔄 Nouvelle Analyse
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedMaster = null;
+        let selectedReference = null;
+        let selectedAnalysis = null;
+        let analysisTimestamp = null;
+
+        // Étape 1: Sélection des fichiers
+        function selectMaster() {
+            // Simulation de sélection de fichier
+            const files = ['master.wav', 'final_mix.wav', 'track_01.wav'];
+            const selected = files[Math.floor(Math.random() * files.length)];
+            
+            selectedMaster = selected;
+            document.getElementById('masterDisplay').innerHTML = `
+                <strong>🎛️ Master</strong><br>
+                <span style="color: #27ae60;">✅ ${selected}</span>
+            `;
+            document.getElementById('masterSelector').classList.add('has-file');
+            
+            updateStep1Button();
+        }
+
+        function selectReference() {
+            // Simulation de sélection de fichier
+            const files = ['reference.mp3', 'ref_track.wav', 'target.flac'];
+            const selected = files[Math.floor(Math.random() * files.length)];
+            
+            selectedReference = selected;
+            document.getElementById('referenceDisplay').innerHTML = `
+                <strong>🎯 Référence</strong><br>
+                <span style="color: #27ae60;">✅ ${selected}</span>
+            `;
+            document.getElementById('referenceSelector').classList.add('has-file');
+            
+            updateStep1Button();
+        }
+
+        function updateStep1Button() {
+            const btn = document.getElementById('step1Btn');
+            if (selectedMaster) {
+                btn.disabled = false;
+                btn.textContent = `Continuer avec ${selectedMaster}${selectedReference ? ' + ' + selectedReference : ''}`;
+            }
+        }
+
+        // Étape 2: Choix de l'analyse
+        function goToStep2() {
+            completeStep(1);
+            activateStep(2);
+            
+            const options = document.getElementById('analysisOptions');
+            options.innerHTML = '';
+            
+            // Options basées sur les fichiers sélectionnés
+            if (selectedMaster && selectedReference) {
+                // Analyses de comparaison
+                addAnalysisOption('comparison', '🔄 Comparaison Master/Référence', 'Compare votre master avec la référence');
+                addAnalysisOption('genre', '🎵 Analyse Spécifique Genre', 'Analyse contextuelle selon le style');
+                addAnalysisOption('multifeature', '🔬 Comparaison Multi-Features', 'Analyse MFCC, Chroma, Spectral');
+                addAnalysisOption('banddetail', '📊 Comparaison par Bande', 'Analyse fréquentielle détaillée');
+            } else if (selectedMaster) {
+                // Analyses du master seul
+                addAnalysisOption('master', '🎛️ Analyse Master', 'Analyse complète du master');
+                addAnalysisOption('intelligent', '🧠 Synthèse Intelligente', 'Diagnostic et recommandations');
+            }
+        }
+
+        function addAnalysisOption(type, title, description) {
+            const option = document.createElement('div');
+            option.className = 'option-card';
+            option.onclick = () => selectAnalysis(type, option);
+            option.innerHTML = `
+                <strong>${title}</strong><br>
+                <small>${description}</small>
+            `;
+            document.getElementById('analysisOptions').appendChild(option);
+        }
+
+        function selectAnalysis(type, element) {
+            // Désélectionner les autres
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Sélectionner celui-ci
+            element.classList.add('selected');
+            selectedAnalysis = type;
+            
+            document.getElementById('step2Btn').disabled = false;
+        }
+
+        // Étape 3: Exécution
+        function goToStep3() {
+            completeStep(2);
+            activateStep(3);
+            
+            analysisTimestamp = new Date().toLocaleString();
+            
+            // Simuler l'analyse
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                document.getElementById('progressFill').style.width = progress + '%';
+                
+                if (progress <= 30) {
+                    document.getElementById('analysisStatus').textContent = 'Chargement des fichiers...';
+                } else if (progress <= 60) {
+                    document.getElementById('analysisStatus').textContent = 'Analyse en cours...';
+                } else if (progress <= 90) {
+                    document.getElementById('analysisStatus').textContent = 'Génération du rapport...';
+                } else {
+                    document.getElementById('analysisStatus').textContent = 'Finalisation...';
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    goToStep4();
+                }
+            }, 500);
+        }
+
+        // Étape 4: Résultats
+        function goToStep4() {
+            completeStep(3);
+            activateStep(4);
+            
+            document.getElementById('analysisTimestamp').textContent = 
+                `Analyse effectuée le ${analysisTimestamp}`;
+            
+            const analysisNames = {
+                'comparison': 'Comparaison Master/Référence',
+                'genre': 'Analyse Spécifique Genre',
+                'multifeature': 'Comparaison Multi-Features',
+                'banddetail': 'Comparaison par Bande',
+                'master': 'Analyse Master',
+                'intelligent': 'Synthèse Intelligente'
+            };
+            
+            document.getElementById('resultsContent').innerHTML = `
+                <div class="success-message">
+                    <strong>✅ Analyse terminée avec succès !</strong><br>
+                    Type: ${analysisNames[selectedAnalysis]}<br>
+                    Fichiers: ${selectedMaster}${selectedReference ? ' + ' + selectedReference : ''}<br>
+                    Rapport JSON généré et prêt à visualiser
+                </div>
+                <div class="warning">
+                    <strong>⚠️ Note importante:</strong> Ces résultats sont spécifiques à cette analyse (${analysisTimestamp}). 
+                    Ils ne sont valides que pour ces fichiers à ce moment précis.
+                </div>
+            `;
+        }
+
+        // Fonctions utilitaires
+        function completeStep(stepNum) {
+            const step = document.getElementById('step' + stepNum);
+            step.classList.remove('active');
+            step.classList.add('completed');
+        }
+
+        function activateStep(stepNum) {
+            const step = document.getElementById('step' + stepNum);
+            step.classList.remove('disabled');
+            step.classList.add('active');
+        }
+
+        function openVisualizer() {
+            window.open('audio_report_viewer.html', '_blank');
+        }
+
+        function restart() {
+            // Reset tout
+            currentStep = 1;
+            selectedMaster = null;
+            selectedReference = null;
+            selectedAnalysis = null;
+            analysisTimestamp = null;
+            
+            // Reset l'interface
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === 0) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.add('disabled');
+                }
+            });
+            
+            // Reset les sélections
+            document.getElementById('masterSelector').classList.remove('has-file');
+            document.getElementById('referenceSelector').classList.remove('has-file');
+            document.getElementById('masterDisplay').innerHTML = `
+                <strong>🎛️ Master</strong><br>
+                <span>Cliquez pour sélectionner votre master</span>
+            `;
+            document.getElementById('referenceDisplay').innerHTML = `
+                <strong>🎯 Référence</strong><br>
+                <span>Cliquez pour sélectionner votre référence (optionnel)</span>
+            `;
+            document.getElementById('step1Btn').disabled = true;
+            document.getElementById('step1Btn').textContent = 'Continuer avec ces fichiers';
+            
+            // Reset progress
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('analysisStatus').textContent = 'Prêt à démarrer...';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: var(--dark-bg);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .control-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .control-section {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .control-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .file-selector {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .file-selector:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .file-preview {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+
+        .file-preview.active {
+            border-color: var(--secondary-color);
+            background: #f0f8ff;
+        }
+
+        .file-preview .file-icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .file-preview .file-details {
+            flex: 1;
+        }
+
+        .file-preview .file-path {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .file-preview .file-info {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .file-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+        }
+
+        .file-option .file-name {
+            font-weight: bold;
+        }
+
+        .file-option .file-location {
+            font-size: 0.85em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .file-remove-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .file-remove-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .file-selector-container {
+            position: relative;
+        }
+
+        .custom-file-indicator {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--warning-color);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .file-preview .remove-file-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 0.8em;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.2s;
+        }
+
+        .file-preview .remove-file-btn:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn:disabled:hover {
+            background: #95a5a6;
+            transform: none;
+        }
+
+        .status-bar {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-height: 200px;
+        }
+
+        .result-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .log-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: var(--success-color);
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: var(--warning-color);
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: var(--danger-color);
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: var(--secondary-color);
+            color: #0c5460;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--warning-color), var(--danger-color));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .file-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background: white;
+        }
+
+        .file-item {
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+
+        .file-item:hover {
+            background: var(--light-bg);
+        }
+
+        .file-item.selected {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active:hover {
+            background: var(--secondary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🎵 Audio Analysis Dashboard</h1>
+            <p>Analysez vos projets audio en temps réel avec sélection dynamique</p>
+        </div>
+
+        <div class="control-panel">
+            <div class="control-grid">
+                <div class="control-section">
+                    <h3>📁 Sélection Master</h3>
+                    <div class="file-selector-container">
+                        <select id="masterSelect" class="file-selector" onchange="previewFile('master')">
+                            <option value="">Sélectionnez un fichier master...</option>
+                        </select>
+                        <div id="masterCustomIndicator" class="custom-file-indicator hidden">Personnalisé</div>
+                    </div>
+                    <div id="masterPreview" class="file-preview"></div>
+                    <button class="btn btn-success btn-full" onclick="scanForFiles()">
+                        🔍 Scanner les fichiers
+                    </button>
+                    <button class="btn btn-full" onclick="browseForFile('master')">
+                        📂 Parcourir autres emplacements
+                    </button>
+                </div>
+                
+                <div class="control-section">
+                    <h3>🎯 Sélection Référence</h3>
+                    <div class="file-selector-container">
+                        <select id="referenceSelect" class="file-selector" onchange="previewFile('reference')">
+                            <option value="">Sélectionnez une référence...</option>
+                        </select>
+                        <div id="referenceCustomIndicator" class="custom-file-indicator hidden">Personnalisé</div>
+                    </div>
+                    <div id="referencePreview" class="file-preview"></div>
+                    <button class="btn btn-warning btn-full" onclick="downloadReference()">
+                        📥 Télécharger nouvelle référence
+                    </button>
+                    <button class="btn btn-full" onclick="browseForFile('reference')">
+                        📂 Parcourir autres emplacements
+                    </button>
+                </div>
+                
+                <div class="control-section">
+                    <h3>⚙️ Actions</h3>
+                    <button id="comparisonBtn" class="btn btn-full" onclick="runComparison()" disabled>
+                        🔄 Comparaison Master/Référence
+                    </button>
+                    <button id="masterOnlyBtn" class="btn btn-full" onclick="runMasterAnalysis()" disabled>
+                        🎛️ Analyse Master Uniquement
+                    </button>
+                    <button id="referenceOnlyBtn" class="btn btn-full" onclick="runReferenceAnalysis()" disabled>
+                        🎯 Analyse Référence Uniquement
+                    </button>
+                    <button class="btn btn-full" onclick="runFullAnalysis()">
+                        📊 Analyse Complète du Projet
+                    </button>
+                    
+                    <!-- Nouveaux formats d'analyse -->
+                    <div class="control-section" style="margin-top: 20px;">
+                        <h3>🆕 Analyses Avancées</h3>
+                        <button id="genreAnalysisBtn" class="btn btn-full" onclick="runGenreAnalysis()" disabled>
+                            🎵 Analyse Spécifique Genre
+                        </button>
+                        <button id="multiFeatureBtn" class="btn btn-full" onclick="runMultiFeatureAnalysis()" disabled>
+                            🔬 Comparaison Multi-Features
+                        </button>
+                        <button id="bandDetailBtn" class="btn btn-full" onclick="runBandDetailAnalysis()" disabled>
+                            📊 Comparaison Détaillée par Bande
+                        </button>
+                        <button id="intelligentBtn" class="btn btn-full" onclick="runIntelligentSynthesis()" disabled>
+                            🧠 Synthèse Intelligente Avancée
+                        </button>
+                        <button id="viewReportsBtn" class="btn btn-success btn-full" onclick="openReportViewer()">
+                            📋 Visualiseur de Rapports
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <div id="statusText">🟡 Prêt à analyser - Sélectionnez vos fichiers</div>
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-fill" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('results')">📊 Résultats</button>
+            <button class="tab" onclick="showTab('comparison')">🔄 Comparaison</button>
+            <button class="tab" onclick="showTab('project')">📁 Projet</button>
+            <button class="tab" onclick="showTab('logs')">📋 Logs</button>
+        </div>
+
+        <div id="results" class="tab-content active">
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>🎛️ Métriques Rapides</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="scoreValue">-</div>
+                            <div class="metric-label">Score Similarité</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="issuesValue">-</div>
+                            <div class="metric-label">Issues Détectées</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="stemsValue">-</div>
+                            <div class="metric-label">Stems Actifs</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="qualityValue">-</div>
+                            <div class="metric-label">Qualité Master</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3>📈 Graphique Principal</h3>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>💡 Recommandations</h3>
+                <div id="recommendations">
+                    <div class="alert alert-info">
+                        Lancez une analyse pour voir les recommandations personnalisées
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparison" class="tab-content">
+            <div class="result-card">
+                <h3>🔄 Comparaison Master vs Référence</h3>
+                <div id="comparisonResults">
+                    <div class="alert alert-info">
+                        Sélectionnez un master et une référence, puis lancez la comparaison
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="project" class="tab-content">
+            <div class="result-card">
+                <h3>📁 Analyse du Projet</h3>
+                <div id="projectResults">
+                    <div class="alert alert-info">
+                        Lancez l'analyse complète du projet pour voir les détails
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="projectChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="logs" class="tab-content">
+            <div class="result-card">
+                <h3>📋 Logs d'Analyse</h3>
+                <div class="log-output" id="logOutput">
+Prêt à analyser...
+Sélectionnez vos fichiers et lancez une analyse pour voir les logs détaillés.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentAnalysis = null;
+        let availableFiles = {
+            masters: [],
+            references: [],
+            stems: []
+        };
+        let customFiles = {
+            masters: [],
+            references: []
+        };
+        let backendUrl = 'http://localhost:8080';
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            checkBackendStatus();
+            scanForFiles();
+            loadQuickMetrics();
+        });
+
+        // Gestion des onglets
+        function showTab(tabName) {
+            // Masquer tous les contenus
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Désactiver tous les onglets
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Activer l'onglet sélectionné
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Vérifier le statut du backend
+        function checkBackendStatus() {
+            fetch(`${backendUrl}/api/status`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addLog('✅ Backend connecté');
+                    } else {
+                        addLog('❌ Backend non disponible');
+                    }
+                })
+                .catch(error => {
+                    addLog('⚠️ Backend non accessible - Mode simulation');
+                    backendUrl = null; // Passer en mode simulation
+                });
+        }
+
+        // Scanner les fichiers disponibles
+        function scanForFiles() {
+            updateStatus('🔍 Scanning des fichiers...', 20);
+            addLog('Scanning des fichiers audio...');
+            
+            if (backendUrl) {
+                // Utiliser l'API backend
+                fetch(`${backendUrl}/api/scan`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            availableFiles = data.files;
+                            updateFileSelectors();
+                            updateStatus('✅ Fichiers scannés avec succès', 100);
+                            addLog(`Trouvé: ${availableFiles.masters.length} masters, ${availableFiles.references.length} références`);
+                        } else {
+                            throw new Error(data.error);
+                        }
+                    })
+                    .catch(error => {
+                        addLog(`❌ Erreur scan: ${error.message}`);
+                        fallbackScanFiles();
+                    });
+            } else {
+                fallbackScanFiles();
+            }
+        }
+
+        // Fallback pour le scan des fichiers (mode simulation)
+        function fallbackScanFiles() {
+            setTimeout(() => {
+                availableFiles = {
+                    masters: [
+                        'stems_renoise/master.wav',
+                        'stems_au soir_sortent_les_chats/masterausoirsortentleschats.wav'
+                    ],
+                    references: [
+                        'stems_renoise/reference_05 Tunox.mp3'
+                    ],
+                    stems: [],
+                    projects: [
+                        {name: 'stems_renoise', path: 'stems_renoise', stems_count: 25},
+                        {name: 'stems_au soir_sortent_les_chats', path: 'stems_au soir_sortent_les_chats', stems_count: 24}
+                    ]
+                };
+                
+                updateFileSelectors();
+                updateStatus('✅ Fichiers scannés (simulation)', 100);
+                addLog(`Trouvé: ${availableFiles.masters.length} masters, ${availableFiles.references.length} références`);
+            }, 1500);
+        }
+
+        // Charger les métriques rapides
+        function loadQuickMetrics() {
+            if (backendUrl) {
+                fetch(`${backendUrl}/api/metrics`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            updateQuickMetrics(data.metrics);
+                        }
+                    })
+                    .catch(error => {
+                        addLog(`⚠️ Erreur métriques: ${error.message}`);
+                    });
+            }
+        }
+
+        // Mettre à jour les métriques rapides
+        function updateQuickMetrics(metrics) {
+            document.getElementById('scoreValue').textContent = metrics.quality_score || '-';
+            document.getElementById('issuesValue').textContent = metrics.issues_count || '-';
+            document.getElementById('stemsValue').textContent = metrics.total_files || '-';
+            
+            if (metrics.last_analysis) {
+                addLog(`📊 Dernière analyse: ${metrics.last_analysis}`);
+            }
+        }
+
+        // Mettre à jour les sélecteurs de fichiers
+        function updateFileSelectors() {
+            const masterSelect = document.getElementById('masterSelect');
+            const referenceSelect = document.getElementById('referenceSelect');
+            
+            // Vider les sélecteurs
+            masterSelect.innerHTML = '<option value="">Sélectionnez un fichier master...</option>';
+            referenceSelect.innerHTML = '<option value="">Sélectionnez une référence...</option>';
+            
+            // Ajouter les masters avec chemins complets
+            availableFiles.masters.forEach(file => {
+                const option = document.createElement('option');
+                option.value = file;
+                
+                // Créer un affichage plus lisible
+                const fileName = file.split('/').pop();
+                const dirName = file.split('/')[0];
+                option.innerHTML = `
+                    <div class="file-option">
+                        <span class="file-name">${fileName}</span>
+                        <span class="file-location">${dirName}</span>
+                    </div>
+                `;
+                option.textContent = `${fileName} (${dirName})`;
+                masterSelect.appendChild(option);
+            });
+            
+            // Ajouter les références avec chemins complets
+            availableFiles.references.forEach(file => {
+                const option = document.createElement('option');
+                option.value = file;
+                
+                // Créer un affichage plus lisible
+                const fileName = file.split('/').pop();
+                const dirName = file.split('/')[0];
+                option.innerHTML = `
+                    <div class="file-option">
+                        <span class="file-name">${fileName}</span>
+                        <span class="file-location">${dirName}</span>
+                    </div>
+                `;
+                option.textContent = `${fileName} (${dirName})`;
+                referenceSelect.appendChild(option);
+            });
+            
+            // Mettre à jour l'état des boutons d'action
+            updateActionButtons();
+        }
+
+        // Lancer une comparaison
+        function runComparison() {
+            const master = document.getElementById('masterSelect').value;
+            const reference = document.getElementById('referenceSelect').value;
+            
+            if (!master || !reference) {
+                addLog('❌ Comparaison impossible : master ET référence requis');
+                return;
+            }
+            
+            updateStatus('🔄 Lancement de l\'analyse...', 10);
+            addLog(`Comparaison: ${master} vs ${reference}`);
+            
+            if (backendUrl) {
+                // Utiliser l'API backend
+                fetch(`${backendUrl}/api/compare`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        master: master,
+                        reference: reference
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateStatus('🔄 Analyse en cours...', 50);
+                        addLog('✅ Analyse lancée avec succès');
+                        
+                        // Polling pour vérifier le statut
+                        pollAnalysisStatus('comparison');
+                    } else {
+                        throw new Error(data.error);
+                    }
+                })
+                .catch(error => {
+                    addLog(`❌ Erreur: ${error.message}`);
+                    updateStatus('❌ Erreur lors de l\'analyse', 0);
+                });
+            } else {
+                // Mode simulation
+                simulateComparison();
+            }
+        }
+
+        // Simulation de comparaison
+        function simulateComparison() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                updateStatus(`🔄 Analyse en cours... ${progress}%`, progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeComparison();
+                }
+            }, 500);
+        }
+
+        // Polling pour vérifier le statut d'analyse
+        function pollAnalysisStatus(type) {
+            const checkInterval = setInterval(() => {
+                // Vérifier si l'analyse est terminée
+                fetch(`${backendUrl}/api/status`)
+                    .then(response => response.json())
+                    .then(data => {
+                        // Simulation du polling - en réalité il faudrait une vraie API de statut
+                        updateStatus('🔄 Analyse en cours...', Math.random() * 100);
+                    })
+                    .catch(error => {
+                        clearInterval(checkInterval);
+                        if (type === 'comparison') {
+                            completeComparison();
+                        } else {
+                            completeFullAnalysis();
+                        }
+                    });
+            }, 2000);
+            
+            // Arrêter le polling après 30 secondes
+            setTimeout(() => {
+                clearInterval(checkInterval);
+                if (type === 'comparison') {
+                    completeComparison();
+                } else {
+                    completeFullAnalysis();
+                }
+            }, 30000);
+        }
+
+        // Compléter la comparaison
+        function completeComparison() {
+            updateStatus('✅ Comparaison terminée', 100);
+            addLog('Comparaison terminée avec succès');
+            
+            // Mettre à jour les métriques
+            document.getElementById('scoreValue').textContent = '0.85';
+            document.getElementById('issuesValue').textContent = '3';
+            document.getElementById('qualityValue').textContent = 'Bon';
+            
+            // Afficher les recommandations
+            const recommendations = document.getElementById('recommendations');
+            recommendations.innerHTML = `
+                <div class="alert alert-warning">
+                    <strong>Ajustements recommandés:</strong>
+                    <ul>
+                        <li>Réduire les hautes fréquences de 2dB</li>
+                        <li>Augmenter légèrement les basses</li>
+                        <li>Vérifier la compression sur les voix</li>
+                    </ul>
+                </div>
+            `;
+            
+            // Créer le graphique
+            createComparisonChart();
+        }
+
+        // Lancer l'analyse du master uniquement
+        function runMasterAnalysis() {
+            const master = document.getElementById('masterSelect').value;
+            
+            if (!master) {
+                addLog('❌ Analyse master impossible : aucun master sélectionné');
+                return;
+            }
+            
+            updateStatus('🎛️ Analyse du master en cours...', 10);
+            addLog(`Analyse master: ${master}`);
+            
+            // Similaire à la comparaison mais pour le master uniquement
+            if (backendUrl) {
+                fetch(`${backendUrl}/api/analyze`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: 'master',
+                        file: master
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateStatus('🎛️ Analyse master en cours...', 50);
+                        addLog('✅ Analyse master lancée avec succès');
+                        pollAnalysisStatus('master');
+                    } else {
+                        throw new Error(data.error);
+                    }
+                })
+                .catch(error => {
+                    addLog(`❌ Erreur: ${error.message}`);
+                    updateStatus('❌ Erreur lors de l\'analyse master', 0);
+                });
+            } else {
+                simulateMasterAnalysis();
+            }
+        }
+
+        // Lancer l'analyse de la référence uniquement
+        function runReferenceAnalysis() {
+            const reference = document.getElementById('referenceSelect').value;
+            
+            if (!reference) {
+                addLog('❌ Analyse référence impossible : aucune référence sélectionnée');
+                return;
+            }
+            
+            updateStatus('🎯 Analyse de la référence en cours...', 10);
+            addLog(`Analyse référence: ${reference}`);
+            
+            // Similaire à la comparaison mais pour la référence uniquement
+            if (backendUrl) {
+                fetch(`${backendUrl}/api/analyze`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: 'reference',
+                        file: reference
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateStatus('🎯 Analyse référence en cours...', 50);
+                        addLog('✅ Analyse référence lancée avec succès');
+                        pollAnalysisStatus('reference');
+                    } else {
+                        throw new Error(data.error);
+                    }
+                })
+                .catch(error => {
+                    addLog(`❌ Erreur: ${error.message}`);
+                    updateStatus('❌ Erreur lors de l\'analyse référence', 0);
+                });
+            } else {
+                simulateReferenceAnalysis();
+            }
+        }
+
+        // Simulations pour les analyses individuelles
+        function simulateMasterAnalysis() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 15;
+                updateStatus(`🎛️ Analyse master... ${progress}%`, progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeMasterAnalysis();
+                }
+            }, 600);
+        }
+
+        function simulateReferenceAnalysis() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 15;
+                updateStatus(`🎯 Analyse référence... ${progress}%`, progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeReferenceAnalysis();
+                }
+            }, 600);
+        }
+
+        function completeMasterAnalysis() {
+            updateStatus('✅ Analyse master terminée', 100);
+            addLog('✅ Analyse master terminée avec succès');
+            
+            // Mettre à jour les métriques avec les résultats du master
+            document.getElementById('qualityValue').textContent = 'Très Bon';
+            
+            // Afficher les recommandations spécifiques au master
+            const recommendations = document.getElementById('recommendations');
+            recommendations.innerHTML = `
+                <div class="alert alert-success">
+                    <strong>Résultats Master:</strong>
+                    <ul>
+                        <li>Dynamique : Excellente</li>
+                        <li>Niveaux : Optimaux</li>
+                        <li>Distorsion : Minimale</li>
+                        <li>Équilibre spectral : Bon</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function completeReferenceAnalysis() {
+            updateStatus('✅ Analyse référence terminée', 100);
+            addLog('✅ Analyse référence terminée avec succès');
+            
+            // Afficher les informations de la référence
+            const recommendations = document.getElementById('recommendations');
+            recommendations.innerHTML = `
+                <div class="alert alert-info">
+                    <strong>Caractéristiques Référence:</strong>
+                    <ul>
+                        <li>Style : Electronique</li>
+                        <li>Loudness : -14 LUFS</li>
+                        <li>Dynamique : 8 dB</li>
+                        <li>Caractère : Punch et clarté</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Lancer l'analyse complète
+        function runFullAnalysis() {
+            updateStatus('📊 Analyse complète du projet...', 0);
+            addLog('Lancement de l\'analyse complète');
+            
+            // Simulation
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 15;
+                updateStatus(`📊 Analyse en cours... ${progress}%`, progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeFullAnalysis();
+                }
+            }, 800);
+        }
+
+        // Compléter l'analyse complète
+        function completeFullAnalysis() {
+            updateStatus('✅ Analyse complète terminée', 100);
+            addLog('Analyse complète terminée');
+            
+            // Mettre à jour les métriques
+            document.getElementById('stemsValue').textContent = '24';
+            document.getElementById('issuesValue').textContent = '7';
+            
+            // Afficher les résultats du projet
+            const projectResults = document.getElementById('projectResults');
+            projectResults.innerHTML = `
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">24</div>
+                        <div class="metric-label">Stems Totaux</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">18</div>
+                        <div class="metric-label">Stems Actifs</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">3.2 min</div>
+                        <div class="metric-label">Durée Totale</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">44.1 kHz</div>
+                        <div class="metric-label">Sample Rate</div>
+                    </div>
+                </div>
+            `;
+            
+            createProjectChart();
+        }
+        
+        // Nouvelles fonctions d'analyse avancée
+        function runGenreAnalysis() {
+            updateStatus('🎵 Analyse spécifique genre...', 0);
+            addLog('Lancement de l\'analyse genre');
+            
+            simulateAdvancedAnalysis('genre', () => {
+                updateStatus('✅ Analyse genre terminée', 100);
+                addLog('Analyse genre terminée - Rapport généré');
+                
+                // Ouvrir automatiquement le visualiseur
+                setTimeout(() => {
+                    openReportViewer();
+                }, 1000);
+            });
+        }
+        
+        function runMultiFeatureAnalysis() {
+            updateStatus('🔬 Comparaison multi-features...', 0);
+            addLog('Lancement de l\'analyse multi-features');
+            
+            simulateAdvancedAnalysis('multi-features', () => {
+                updateStatus('✅ Analyse multi-features terminée', 100);
+                addLog('Analyse multi-features terminée - Rapport généré');
+                
+                setTimeout(() => {
+                    openReportViewer();
+                }, 1000);
+            });
+        }
+        
+        function runBandDetailAnalysis() {
+            updateStatus('📊 Comparaison détaillée par bande...', 0);
+            addLog('Lancement de l\'analyse par bande');
+            
+            simulateAdvancedAnalysis('band-detail', () => {
+                updateStatus('✅ Analyse par bande terminée', 100);
+                addLog('Analyse par bande terminée - Rapport généré');
+                
+                setTimeout(() => {
+                    openReportViewer();
+                }, 1000);
+            });
+        }
+        
+        function runIntelligentSynthesis() {
+            updateStatus('🧠 Synthèse intelligente avancée...', 0);
+            addLog('Lancement de la synthèse intelligente');
+            
+            simulateAdvancedAnalysis('intelligent', () => {
+                updateStatus('✅ Synthèse intelligente terminée', 100);
+                addLog('Synthèse intelligente terminée - Rapport généré');
+                
+                setTimeout(() => {
+                    openReportViewer();
+                }, 1000);
+            });
+        }
+        
+        function simulateAdvancedAnalysis(type, callback) {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                updateStatus(`🔄 Analyse ${type} en cours... ${progress}%`, progress);
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    callback();
+                }
+            }, 600);
+        }
+        
+        function openReportViewer() {
+            addLog('Ouverture du visualiseur de rapports');
+            
+            // Ouvrir le visualiseur dans un nouvel onglet
+            window.open('audio_report_viewer.html', '_blank');
+        }
+
+        // Mettre à jour l'état des boutons d'action
+        function updateActionButtons() {
+            const master = document.getElementById('masterSelect').value;
+            const reference = document.getElementById('referenceSelect').value;
+            
+            const comparisonBtn = document.getElementById('comparisonBtn');
+            const masterOnlyBtn = document.getElementById('masterOnlyBtn');
+            const referenceOnlyBtn = document.getElementById('referenceOnlyBtn');
+            
+            // Bouton comparaison : nécessite master ET référence
+            if (master && reference) {
+                comparisonBtn.disabled = false;
+                comparisonBtn.textContent = '🔄 Comparaison Master/Référence';
+            } else {
+                comparisonBtn.disabled = true;
+                comparisonBtn.textContent = '🔄 Comparaison (Master + Référence requis)';
+            }
+            
+            // Bouton master uniquement
+            if (master) {
+                masterOnlyBtn.disabled = false;
+                masterOnlyBtn.textContent = '🎛️ Analyse Master Uniquement';
+            } else {
+                masterOnlyBtn.disabled = true;
+                masterOnlyBtn.textContent = '🎛️ Analyse Master (Sélectionnez un master)';
+            }
+            
+            // Bouton référence uniquement
+            if (reference) {
+                referenceOnlyBtn.disabled = false;
+                referenceOnlyBtn.textContent = '🎯 Analyse Référence Uniquement';
+            } else {
+                referenceOnlyBtn.disabled = true;
+                referenceOnlyBtn.textContent = '🎯 Analyse Référence (Sélectionnez une référence)';
+            }
+            
+            // Nouveaux boutons d'analyse avancée
+            const genreBtn = document.getElementById('genreAnalysisBtn');
+            const multiFeatureBtn = document.getElementById('multiFeatureBtn');
+            const bandDetailBtn = document.getElementById('bandDetailBtn');
+            const intelligentBtn = document.getElementById('intelligentBtn');
+            
+            // Analyse genre : nécessite master et référence
+            if (master && reference) {
+                genreBtn.disabled = false;
+                genreBtn.textContent = '🎵 Analyse Spécifique Genre';
+            } else {
+                genreBtn.disabled = true;
+                genreBtn.textContent = '🎵 Analyse Genre (Master + Référence requis)';
+            }
+            
+            // Multi-features : nécessite master et référence
+            if (master && reference) {
+                multiFeatureBtn.disabled = false;
+                multiFeatureBtn.textContent = '🔬 Comparaison Multi-Features';
+            } else {
+                multiFeatureBtn.disabled = true;
+                multiFeatureBtn.textContent = '🔬 Multi-Features (Master + Référence requis)';
+            }
+            
+            // Bande détaillée : nécessite master et référence
+            if (master && reference) {
+                bandDetailBtn.disabled = false;
+                bandDetailBtn.textContent = '📊 Comparaison Détaillée par Bande';
+            } else {
+                bandDetailBtn.disabled = true;
+                bandDetailBtn.textContent = '📊 Bande Détaillée (Master + Référence requis)';
+            }
+            
+            // Synthèse intelligente : peut fonctionner avec master seul ou master+référence
+            if (master) {
+                intelligentBtn.disabled = false;
+                intelligentBtn.textContent = '🧠 Synthèse Intelligente Avancée';
+            } else {
+                intelligentBtn.disabled = true;
+                intelligentBtn.textContent = '🧠 Synthèse Intelligente (Master requis)';
+            }
+            
+            // Mettre à jour le statut
+            if (master && reference) {
+                updateStatus('✅ Prêt pour comparaison complète', 100);
+            } else if (master || reference) {
+                updateStatus('🟡 Prêt pour analyse individuelle', 50);
+            } else {
+                updateStatus('🟡 Prêt à analyser - Sélectionnez vos fichiers', 0);
+            }
+        }
+
+        // Prévisualiser un fichier sélectionné
+        function previewFile(type) {
+            const selectElement = document.getElementById(type + 'Select');
+            const previewElement = document.getElementById(type + 'Preview');
+            
+            const selectedFile = selectElement.value;
+            
+            if (!selectedFile) {
+                previewElement.innerHTML = '<div class="file-icon">📄</div>Aucun fichier sélectionné';
+                previewElement.classList.remove('active');
+                return;
+            }
+            
+            // Extraire les informations du fichier
+            const fileName = selectedFile.split('/').pop();
+            const dirPath = selectedFile.split('/').slice(0, -1).join('/');
+            const fileExtension = fileName.split('.').pop().toLowerCase();
+            
+            // Icône selon le type de fichier
+            const getFileIcon = (ext) => {
+                switch(ext) {
+                    case 'wav': return '🎵';
+                    case 'mp3': return '🎶';
+                    case 'flac': return '🎼';
+                    case 'aiff': return '🎧';
+                    default: return '📄';
+                }
+            };
+            
+            // Simuler des informations détaillées
+            const getFileInfo = (path) => {
+                // En mode réel, ces infos viendraient du backend
+                const mockInfo = {
+                    size: Math.floor(Math.random() * 50) + 10 + ' MB',
+                    duration: Math.floor(Math.random() * 300) + 60 + 's',
+                    sampleRate: fileExtension === 'wav' ? '44.1 kHz' : '44.1 kHz'
+                };
+                return mockInfo;
+            };
+            
+            const fileInfo = getFileInfo(selectedFile);
+            const isCustomFile = customFiles[type + 's'].includes(selectedFile);
+            
+            let removeButtonHtml = '';
+            if (isCustomFile) {
+                removeButtonHtml = `
+                    <button class="remove-file-btn" onclick="removeCustomFile('${type}', '${selectedFile}')">
+                        ✕ Supprimer
+                    </button>
+                `;
+            }
+            
+            previewElement.innerHTML = `
+                <div class="file-icon">${getFileIcon(fileExtension)}</div>
+                <div class="file-details">
+                    <div class="file-path">${fileName}</div>
+                    <div class="file-info">
+                        📁 ${dirPath} • 
+                        💾 ${fileInfo.size} • 
+                        ⏱️ ${fileInfo.duration} • 
+                        📊 ${fileInfo.sampleRate}
+                    </div>
+                </div>
+                ${removeButtonHtml}
+            `;
+            
+            previewElement.classList.add('active');
+            
+            // Afficher/cacher l'indicateur personnalisé
+            const customIndicator = document.getElementById(type + 'CustomIndicator');
+            if (isCustomFile) {
+                customIndicator.classList.remove('hidden');
+            } else {
+                customIndicator.classList.add('hidden');
+            }
+            
+            addLog(`📋 Prévisualisation: ${fileName} (${dirPath})${isCustomFile ? ' [Personnalisé]' : ''}`);
+            
+            // Mettre à jour l'état des boutons d'action
+            updateActionButtons();
+        }
+
+        // Parcourir pour d'autres fichiers
+        function browseForFile(type) {
+            addLog(`📂 Parcours ${type}...`);
+            
+            // Créer un input file invisible
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.wav,.mp3,.flac,.aiff';
+            fileInput.style.display = 'none';
+            
+            fileInput.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    // Ajouter le fichier à la liste
+                    const customPath = `Personnalisé/${file.name}`;
+                    
+                    if (type === 'master') {
+                        availableFiles.masters.push(customPath);
+                        customFiles.masters.push(customPath);
+                    } else {
+                        availableFiles.references.push(customPath);
+                        customFiles.references.push(customPath);
+                    }
+                    
+                    // Mettre à jour les sélecteurs
+                    updateFileSelectors();
+                    
+                    // Sélectionner le nouveau fichier
+                    document.getElementById(type + 'Select').value = customPath;
+                    previewFile(type);
+                    
+                    addLog(`✅ Fichier ajouté: ${file.name} [Personnalisé]`);
+                }
+            };
+            
+            document.body.appendChild(fileInput);
+            fileInput.click();
+            document.body.removeChild(fileInput);
+        }
+
+        // Supprimer un fichier personnalisé
+        function removeCustomFile(type, filePath) {
+            addLog(`🗑️ Suppression: ${filePath}`);
+            
+            // Confirmation
+            const fileName = filePath.split('/').pop();
+            if (!confirm(`Supprimer "${fileName}" de la liste ?`)) {
+                return;
+            }
+            
+            // Supprimer des listes
+            if (type === 'master') {
+                availableFiles.masters = availableFiles.masters.filter(f => f !== filePath);
+                customFiles.masters = customFiles.masters.filter(f => f !== filePath);
+            } else {
+                availableFiles.references = availableFiles.references.filter(f => f !== filePath);
+                customFiles.references = customFiles.references.filter(f => f !== filePath);
+            }
+            
+            // Mettre à jour l'interface
+            updateFileSelectors();
+            
+            // Réinitialiser la sélection si c'était le fichier sélectionné
+            const selectElement = document.getElementById(type + 'Select');
+            if (selectElement.value === filePath) {
+                selectElement.value = '';
+                previewFile(type);
+            }
+            
+            addLog(`✅ Fichier supprimé: ${fileName}`);
+            
+            // Mettre à jour l'état des boutons d'action
+            updateActionButtons();
+        }
+
+        // Télécharger une nouvelle référence
+        function downloadReference() {
+            addLog('📥 Ouverture du sélecteur de fichiers...');
+            browseForFile('reference');
+        }
+
+        // Mettre à jour le statut
+        function updateStatus(message, progress) {
+            document.getElementById('statusText').textContent = message;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressBar').textContent = progress + '%';
+        }
+
+        // Ajouter un log
+        function addLog(message) {
+            const logOutput = document.getElementById('logOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            logOutput.textContent += `\n[${timestamp}] ${message}`;
+            logOutput.scrollTop = logOutput.scrollHeight;
+        }
+
+        // Créer le graphique de comparaison
+        function createComparisonChart() {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Sub-Bass', 'Bass', 'Low-Mid', 'Mid', 'High-Mid', 'Presence', 'Brilliance'],
+                    datasets: [{
+                        label: 'Différence d\'Énergie (dB)',
+                        data: [0.5, -2.1, 1.8, -0.3, 2.5, -1.2, 0.8],
+                        backgroundColor: [
+                            '#27ae60', '#e74c3c', '#f39c12', '#27ae60', '#e74c3c', '#f39c12', '#27ae60'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Comparaison Fréquentielle Master vs Référence'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Différence (dB)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Créer le graphique principal
+        function createMainChart() {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Stems Actifs', 'Stems Silencieux', 'Stems Problématiques'],
+                    datasets: [{
+                        data: [18, 4, 2],
+                        backgroundColor: ['#27ae60', '#95a5a6', '#e74c3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Répartition des Stems'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Créer le graphique de projet
+        function createProjectChart() {
+            const ctx = document.getElementById('projectChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Dynamique', 'Equilibre', 'Clarté', 'Cohérence', 'Mastering'],
+                    datasets: [{
+                        label: 'Score Qualité',
+                        data: [85, 92, 78, 88, 82],
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Analyse Qualité du Projet'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialiser le graphique principal
+        setTimeout(createMainChart, 1000);
+    </script>
+</body>
+</html>

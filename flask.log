@@ -1,0 +1,138 @@
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+🎵 Audio Analysis Backend Server
+========================================
+Base directory: /home/timo/audio_analysis
+Serveur démarré sur http://localhost:5000
+Endpoints disponibles:
+  GET  /api/projects
+  GET  /api/project/<id>/files
+  POST /api/analysis/start
+  GET  /api/analysis/<id>/status
+  GET  /api/analysis/<id>/logs
+  GET  /api/analysis/<id>/result
+========================================
+ * Serving Flask app 'backend_server'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.13.37.250:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with watchdog (inotify)
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+ * Debugger is active!
+ * Debugger PIN: 142-296-634
+127.0.0.1 - - [17/Jul/2025 07:36:13] "GET /socket.io/?EIO=4&transport=polling&t=PWMuXj4 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 07:36:13] "POST /socket.io/?EIO=4&transport=polling&t=PWMuXjE&sid=inJoRajPvrnFG-sjAAAA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 07:36:13] "GET /socket.io/?EIO=4&transport=polling&t=PWMuXjJ&sid=inJoRajPvrnFG-sjAAAA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 07:36:13] "GET /socket.io/?EIO=4&transport=polling&t=PWMuXjZ&sid=inJoRajPvrnFG-sjAAAA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 18:44:07] "GET /socket.io/?EIO=4&transport=websocket&sid=inJoRajPvrnFG-sjAAAA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "GET /socket.io/?EIO=4&transport=polling&t=PWPPSLk HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "POST /socket.io/?EIO=4&transport=polling&t=PWPPSM2&sid=S38iR4glLPckvCdGAAAC HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "GET /socket.io/?EIO=4&transport=polling&t=PWPPSM3&sid=S38iR4glLPckvCdGAAAC HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Jul/2025 19:19:16] "GET /socket.io/?EIO=4&transport=polling&t=PWPPSMT&sid=S38iR4glLPckvCdGAAAC HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:20] "GET /api/project/stems_renoise/files HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:38] "POST /api/analysis/start HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:42] "GET /audio_report_viewer.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:19:50] "POST /api/analysis/start HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:20:59] "POST /api/analysis/start HTTP/1.1" 200 -
+127.0.0.1 - - [17/Jul/2025 19:21:12] "[36mGET /audio_report_viewer.html HTTP/1.1[0m" 304 -
+176.32.195.85 - - [17/Jul/2025 20:20:55] "GET / HTTP/1.0" 200 -
+176.32.195.85 - - [17/Jul/2025 20:21:14] code 400, message Bad request version ('À\x13À')
+176.32.195.85 - - [17/Jul/2025 20:21:14] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03³Õ\x1e\x07Ò»I\x1cÙ¯\x95\x09\x83èÛu\x06ÊWµfÂ\x1c\x03Ñ«\x1d\x9fÐlÕï ',Ä\x0f\x8f\x93\x8e\x9eMî&ÃºÅ+ýøU0Ðã¸\x81\x8b³\x09Ð\x09û¯y\x1a\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [17/Jul/2025 20:21:14] "[33mGET /v2/_catalog HTTP/1.1[0m" 404 -
+176.32.195.85 - - [17/Jul/2025 20:21:16] code 400, message Bad request version ('À\x13À')
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03ä}ËRÂ\x8a\x98àÀÇ\x0bfàudç\x83-\x9d§\x1cüæ\x84¶y\x84:\x9dÛ\x98+ ±\x89c\x11!Yfz\x87D/>é>q³D½û\x86(+\x11v\x0bß\x0d\x0bKÜÉ­\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [17/Jul/2025 20:21:16] code 400, message Bad request version ('+1')
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03ÓQ\x8e1(0b¡\x09|¢ub\x1b[\x0c\x9a½\x83?²ó9äÅ\x05PË^ô\x16) äRi\x85+1[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[33mGET /aaa9 HTTP/1.1[0m" 404 -
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[33mGET /v2/_catalog HTTP/1.1[0m" 404 -
+176.32.195.85 - - [17/Jul/2025 20:21:16] code 400, message Bad request version ('À\x13À')
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03".V\x98\x1cÀþW\x98Äè²Ç~S/hyÑïh\x8eì\x9e\x84AÐ@\x1fµÀ\x95 '\x1cn\x89ÀáÕ\x03°£ëì¨ä¤W\x0eÕØÉÈõÛ¬ßÆÂßxMð\x0f\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [17/Jul/2025 20:21:16] "[33mGET /aab9 HTTP/1.1[0m" 404 -
+162.216.150.91 - - [17/Jul/2025 20:24:20] code 400, message Bad request version ('À\x13À')
+162.216.150.91 - - [17/Jul/2025 20:24:20] "[35m[1m\x16\x03\x01\x00î\x01\x00\x00ê\x03\x03ÅýôD\x12Z¨\x8aÊb^a\x11Á¸×u\x03sÅÖ\x1c\x83v\x93åPê\x0b\x0f R 6\x1aÀXßS\x8f^\x02ÃW³Ön\x80\x0dV½\x88\x00wÈ ï¾Å\x04©\x87L"%\x00&À+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+162.216.150.91 - - [17/Jul/2025 20:24:20] code 400, message Bad request version ("Â¸·n\x8b§\x88'Û\x87")
+162.216.150.91 - - [17/Jul/2025 20:24:20] "[35m[1m\x16\x03\x01\x00Ê\x01\x00\x00Æ\x03\x03MÕ\x15ø¾Wìo »\x0dÂ¸·n\x8b§\x88'Û\x87[0m" HTTPStatus.BAD_REQUEST -
+147.185.132.108 - - [17/Jul/2025 20:33:35] "GET / HTTP/1.0" 200 -
+146.190.134.221 - - [17/Jul/2025 21:15:55] "GET / HTTP/1.1" 200 -
+3.130.96.91 - - [17/Jul/2025 21:27:09] "GET / HTTP/1.1" 200 -
+3.130.96.91 - - [17/Jul/2025 21:28:54] "GET / HTTP/1.1" 200 -
+3.130.96.91 - - [17/Jul/2025 21:30:30] code 400, message Bad request version ('À\x14À')
+3.130.96.91 - - [17/Jul/2025 21:30:30] "[35m[1m\x16\x03\x01\x00{\x01\x00\x00w\x03\x03\x0f\x9aÿ¼7,ç\x1aÄKª\x9d!À×~\x1esÞ\x11YZû&*ÚL¬ây\x81T\x00\x00\x1aÀ/À+À\x11À\x07À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+3.130.96.91 - - [17/Jul/2025 21:32:17] code 400, message Bad request syntax ('SSH-2.0-Go')
+3.130.96.91 - - [17/Jul/2025 21:32:17] "[35m[1mSSH-2.0-Go[0m" HTTPStatus.BAD_REQUEST -
+3.130.96.91 - - [17/Jul/2025 21:33:25] code 400, message Bad request version ('À\x14À')
+3.130.96.91 - - [17/Jul/2025 21:33:25] "[35m[1m\x16\x03\x01\x00{\x01\x00\x00w\x03\x033\x0e\x02\x18ØÄ\x08+k4ó2¼\x14G\x1e\x97R\x1b\x898\x9d.1ñàç^P\x93\x8b6\x00\x00\x1aÀ/À+À\x11À\x07À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+142.93.109.56 - - [17/Jul/2025 22:01:34] "GET / HTTP/1.1" 200 -
+142.93.109.56 - - [17/Jul/2025 22:01:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+147.185.132.189 - - [17/Jul/2025 22:12:03] "GET / HTTP/1.1" 200 -
+115.231.78.11 - - [18/Jul/2025 02:37:40] "GET / HTTP/1.1" 200 -
+115.231.78.11 - - [18/Jul/2025 02:37:41] "GET / HTTP/1.1" 200 -
+115.231.78.11 - - [18/Jul/2025 02:38:02] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+18.220.154.78 - - [18/Jul/2025 22:26:55] code 400, message Bad request syntax ('SSH-2.0-Go')
+18.220.154.78 - - [18/Jul/2025 22:26:55] "[35m[1mSSH-2.0-Go[0m" HTTPStatus.BAD_REQUEST -
+159.223.28.12 - - [18/Jul/2025 22:59:58] code 400, message Bad request version ('À\x14À')
+159.223.28.12 - - [18/Jul/2025 22:59:58] "[35m[1m\x16\x03\x01\x00{\x01\x00\x00w\x03\x03\x88b\x89\x16è¦l\x1fLY\x99Ï1\x9b¥jNW¶\x8e\x08ÓZ³f$êâ$\x9aÇ\x85\x00\x00\x1aÀ/À+À\x11À\x07À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+159.223.28.12 - - [18/Jul/2025 22:59:58] code 400, message Bad request version ('À\x14À')
+159.223.28.12 - - [18/Jul/2025 22:59:58] "[35m[1m\x16\x03\x01\x00{\x01\x00\x00w\x03\x03©KÇª\x82\\¯\x9dH-\x86´5.ðª\x08ÒR\x07ù\x9fþ\x85vÞøyÞH\x17»\x00\x00\x1aÀ/À+À\x11À\x07À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+159.223.28.12 - - [18/Jul/2025 22:59:58] "GET / HTTP/1.1" 200 -
+198.235.24.75 - - [19/Jul/2025 00:33:03] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [19/Jul/2025 03:02:34] "GET /socket.io/?EIO=4&transport=websocket&sid=S38iR4glLPckvCdGAAAC HTTP/1.1" 200 -
+147.185.132.42 - - [19/Jul/2025 05:34:05] "GET / HTTP/1.1" 200 -
+162.216.149.125 - - [19/Jul/2025 05:37:15] code 400, message Bad request version ('À\x13À')
+162.216.149.125 - - [19/Jul/2025 05:37:15] "[35m[1m\x16\x03\x01\x00î\x01\x00\x00ê\x03\x035R4<^\x1a¢ØQÃ¯ü(´ç\x08\x9f\x98ÄÏ× ö/só<ÍV\x8b:' \x7f¸UiÒ/Xýß¥^GÌ½Ü'h5\x99\x91®ã'j\x92\x0e®bµ±µ\x94\x00&À+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+162.216.149.125 - - [19/Jul/2025 05:37:16] code 400, message Bad request version ('À(À$À\x14À')
+162.216.149.125 - - [19/Jul/2025 05:37:16] "[35m[1m\x16\x03\x01\x00Ê\x01\x00\x00Æ\x03\x03m`]¯Vù±<(a\x99¬\x04 ;Ä?S\x14\x0eA\x8cá­¡­åº\x8cÞÞî\x00\x00hÌ\x14Ì\x13À/À+À0À,À\x11À\x07À'À#À\x13À\x09À(À$À\x14À[0m" HTTPStatus.BAD_REQUEST -
+64.62.197.122 - - [19/Jul/2025 13:00:39] "GET / HTTP/1.1" 200 -
+64.62.197.124 - - [19/Jul/2025 13:00:53] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+199.45.155.65 - - [19/Jul/2025 18:08:33] code 400, message Bad request version ('À\x14À')
+199.45.155.65 - - [19/Jul/2025 18:08:33] "[35m[1m\x16\x03\x01\x00î\x01\x00\x00ê\x03\x03\x83J1÷\x19\x96\x82°9\x86\x9e¥äá\x0e\x1d¾å^\x8c»CQ\x8eV±f\x0cþÚíí UÑ\\"[ùø,]\x14Ê\x1aÍÃ\x12w3Ð@ÐþÿÒ\x86\x87õ\x03^¬ì\x99\x1f\x00&Ì¨Ì©À/À0À+À,À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+199.45.155.65 - - [19/Jul/2025 18:08:37] "GET / HTTP/1.1" 200 -
+199.45.155.65 - - [19/Jul/2025 18:08:43] "GET / HTTP/1.1" 200 -
+199.45.155.65 - - [19/Jul/2025 18:08:45] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+199.45.155.65 - - [19/Jul/2025 18:08:46] code 505, message Invalid HTTP version (2.0)
+199.45.155.65 - - [19/Jul/2025 18:08:46] "[35m[1mPRI * HTTP/2.0[0m" HTTPStatus.HTTP_VERSION_NOT_SUPPORTED -
+199.45.155.65 - - [19/Jul/2025 18:08:49] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+199.45.155.65 - - [19/Jul/2025 18:08:50] code 505, message Invalid HTTP version (2.0)
+199.45.155.65 - - [19/Jul/2025 18:08:50] "[35m[1mPRI * HTTP/2.0[0m" HTTPStatus.HTTP_VERSION_NOT_SUPPORTED -
+199.45.155.65 - - [19/Jul/2025 18:08:56] code 400, message Bad request version ('À\x14À')
+199.45.155.65 - - [19/Jul/2025 18:08:56] "[35m[1m\x16\x03\x01\x00î\x01\x00\x00ê\x03\x03Ç\x0dd\x15¿SYÂy^EVÙúÓà7|£?ù\x9dÔ\x862\x88\x18\x93¨\x80\x9a÷ {ì\x81\x03\x0dt%\x1axé\x992i©Îw»Q\x86J¤©*Ïêo»L\x9dÄ\x95m\x00&Ì¨Ì©À/À0À+À,À\x13À\x09À\x14À[0m" HTTPStatus.BAD_REQUEST -
+199.45.155.65 - - [19/Jul/2025 18:08:57] "[33mGET /login HTTP/1.1[0m" 404 -
+95.215.0.144 - - [19/Jul/2025 21:36:37] "GET / HTTP/1.0" 200 -
+176.32.195.85 - - [19/Jul/2025 21:36:54] code 400, message Bad request version ('À\x13À')
+176.32.195.85 - - [19/Jul/2025 21:36:54] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03\x10\x84g\x14v9¹é\x88fÐÁïfmB-¾íþÀ·¥·\x0eépÄ?æþ3 Áæâ#oÙ9ó)l\x05óÄ\x11ç¹+9\x05\x83tàÌ|\x9dçV'n\x0eV)\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [19/Jul/2025 21:36:54] "[33mGET /v2/_catalog HTTP/1.1[0m" 404 -
+46.161.50.108 - - [19/Jul/2025 21:37:22] code 400, message Bad request version ('À\x13À')
+46.161.50.108 - - [19/Jul/2025 21:37:22] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03àà7\x8dq\x83\x07$G(\x07\x9chMósr*ãöèPÙF´\x81\x00\x824¹;G ¦í\x9b»:AFºè'\x93£¯UMz\x9ewÿ®VRa\x00ÈTÿv¹hã\x04\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+176.32.195.85 - - [19/Jul/2025 21:37:22] code 400, message Bad request version ('À\x13À')
+176.32.195.85 - - [19/Jul/2025 21:37:22] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03wî\x1be5(\x19`Snº\x04Þ\x9b¦\x89mú\x90¾É\x7fÆ·f®\\\x96\x91Ä¦U mÐ \x10³\x8fÑØc½\x8d¹\x07 \x92óÊâµ¤Z\x9f>Íi5\x16\x9e)AÁ!\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+46.161.50.108 - - [19/Jul/2025 21:37:22] "[33mGET /aaa9 HTTP/1.1[0m" 404 -
+176.32.195.85 - - [19/Jul/2025 21:37:22] "[33mGET /v2/_catalog HTTP/1.1[0m" 404 -
+46.161.50.108 - - [19/Jul/2025 21:37:22] code 400, message Bad request version ('À\x13À')
+46.161.50.108 - - [19/Jul/2025 21:37:22] "[35m[1m\x16\x03\x01\x05¨\x01\x00\x05¤\x03\x03rr°[HFô9>Ø\x04¯ìq\x96\x01$\x93\x92\x14tK\x9fÛ±3>*\x18´\x8f\x11 \\/\x8cõ1\x88è×£\x0d÷\x08g\x18Xr\x13AX«û&©\x1dù\x81Á^!\x88\x04¬\x00\x1aÀ+À/À,À0Ì©Ì¨À\x09À\x13À[0m" HTTPStatus.BAD_REQUEST -
+46.161.50.108 - - [19/Jul/2025 21:37:22] "[33mGET /aab9 HTTP/1.1[0m" 404 -
+195.184.76.67 - - [20/Jul/2025 01:29:06] code 400, message Bad request version ('À#À¬À®À+À')
+195.184.76.67 - - [20/Jul/2025 01:29:06] "[35m[1m\x16\x03\x03\x01¨\x01\x00\x01¤\x03\x03ÿf1Ý\x9f8\x13ÐïrË·¡\x08Æ¿\x14b)Â;«n\x0b%í\x1f\x16ðÑ=\x81 ví±å|;/\x9drò,\x0bí\x0f\x82\x93\x11î¼Ñ*Ü\x1d¶r\x12\x0dÙô\x922Ó\x00\x8a\x00\x16\x003\x00gÀ\x9eÀ¢\x00\x9e\x009\x00kÀ\x9fÀ£\x00\x9f\x00E\x00¾\x00\x88\x00Ä\x00\x9aÀ\x08À\x09À#À¬À®À+À[0m" HTTPStatus.BAD_REQUEST -
+195.184.76.171 - - [20/Jul/2025 01:29:09] "GET / HTTP/1.1" 200 -
+205.210.31.105 - - [20/Jul/2025 01:39:16] "GET / HTTP/1.1" 200 -
+195.184.76.171 - - [20/Jul/2025 01:40:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+46.19.141.90 - - [20/Jul/2025 05:37:33] "[31m[1mCONNECT google.com:443 HTTP/1.1[0m" 405 -
+147.185.132.39 - - [20/Jul/2025 06:40:46] "GET / HTTP/1.0" 200 -
+216.218.206.67 - - [20/Jul/2025 08:32:20] "GET / HTTP/1.1" 200 -
+216.218.206.67 - - [20/Jul/2025 08:32:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+118.26.104.19 - - [20/Jul/2025 09:17:16] code 400, message Bad request version ('\x00\x9eÌ¨Ìª\x003\x00=\x00\x16À')
+118.26.104.19 - - [20/Jul/2025 09:17:16] "[35m[1m\x16\x03\x01\x01\x17\x01\x00\x01\x13\x03\x03ÐM7øYº1\x8d\x0fÜØ\x8aÙ¸>½ßtãÒ´\x99þl\x1b=\x93´\x80£\x7fB ý\x08éØ\x95t\x12ø,oòý5!f\x9d\x1cN1ÅÜÛt­¦:\x08ö\x8a\x98ÞÁ\x004Ì¨Ì©À/À0À+À,À\x09\x00\x9eÌ¨Ìª\x003\x00=\x00\x16À[0m" HTTPStatus.BAD_REQUEST -
+118.26.104.19 - - [20/Jul/2025 09:17:26] "GET / HTTP/1.1" 200 -
+118.26.104.19 - - [20/Jul/2025 09:17:27] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+118.26.104.19 - - [20/Jul/2025 09:17:27] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+118.26.104.19 - - [20/Jul/2025 09:17:27] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+118.26.104.19 - - [20/Jul/2025 09:17:27] "[33mGET /config.json HTTP/1.1[0m" 404 -
+147.185.132.237 - - [21/Jul/2025 00:09:57] "GET / HTTP/1.0" 200 -
+120.0.52.106 - - [21/Jul/2025 00:39:45] "GET / HTTP/1.1" 200 -
+36.32.3.79 - - [21/Jul/2025 00:40:24] "GET / HTTP/1.1" 200 -
+112.94.252.180 - - [21/Jul/2025 00:40:36] "GET / HTTP/1.1" 200 -
+36.106.167.190 - - [21/Jul/2025 00:40:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -

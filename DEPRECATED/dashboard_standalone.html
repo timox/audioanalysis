@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Audio Standalone</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0; }
+        .workflow-card { 
+            background: #f8f9fa; 
+            border: 2px solid #e9ecef; 
+            border-radius: 10px; 
+            padding: 25px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        .workflow-card:hover { 
+            border-color: #3498db; 
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2); 
+            transform: translateY(-2px);
+        }
+        .workflow-card.active { border-color: #27ae60; background: #d4edda; }
+        .workflow-title { font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #2c3e50; }
+        .workflow-desc { color: #6c757d; margin-bottom: 15px; line-height: 1.5; }
+        .workflow-steps { font-size: 14px; color: #495057; }
+        .btn { background: #3498db; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px 5px; }
+        .btn:hover { background: #2980b9; }
+        .btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        .btn.success { background: #27ae60; }
+        .btn.purple { background: #9b59b6; }
+        .status { margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 5px; display: none; }
+        .progress { background: #e0e0e0; height: 20px; border-radius: 10px; margin: 10px 0; }
+        .progress-fill { background: #27ae60; height: 100%; border-radius: 10px; transition: width 0.5s; }
+        .results { margin: 30px 0; padding: 20px; border: 2px solid #3498db; border-radius: 10px; display: none; }
+        .alert { padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .alert-info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .alert-warning { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Dashboard Audio Standalone</h1>
+            <p>Interface locale - Choisissez le type d'analyse selon vos besoins</p>
+            <div class="alert alert-info">
+                <strong>📝 Mode Démo :</strong> Cette version fonctionne sans serveur. 
+                Les analyses ne sont pas réellement lancées mais l'interface est entièrement fonctionnelle.
+            </div>
+        </div>
+        
+        <div class="workflow-grid">
+            <div class="workflow-card" onclick="selectWorkflow('basic_analysis', this)">
+                <div class="workflow-title">📊 Analyse Basique</div>
+                <div class="workflow-desc">Analyse rapide des niveaux, dynamique et métadonnées</div>
+                <div class="workflow-steps">• Niveaux RMS/Peak • Détection de clipping • Analyse durée</div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('master_reference', this)">
+                <div class="workflow-title">🎯 Master vs Référence</div>
+                <div class="workflow-desc">Compare votre master avec une référence professionnelle</div>
+                <div class="workflow-steps">• Analyse fréquentielle • Équilibre spectral • Recommandations ciblées</div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('complete_analysis', this)">
+                <div class="workflow-title">🔬 Analyse Complète</div>
+                <div class="workflow-desc">Workflow complet avec synthèse intelligente</div>
+                <div class="workflow-steps">• Basique + Comparaison + Synthèse • Score qualité • Plan d'action</div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('correlation_matrix', this)">
+                <div class="workflow-title">🔗 Matrice de Corrélation</div>
+                <div class="workflow-desc">Analyse des relations entre stems et détection de phase</div>
+                <div class="workflow-steps">• Corrélations inter-stems • Problèmes de phase • Redondances</div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('genre_aware', this)">
+                <div class="workflow-title">🎼 Analyse Genre-Aware</div>
+                <div class="workflow-desc">Analyse adaptée au style musical détecté</div>
+                <div class="workflow-steps">• Détection automatique du genre • Seuils adaptatifs • Contexte musical</div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('stems_optimization', this)">
+                <div class="workflow-title">🎛️ Optimisation Stems</div>
+                <div class="workflow-desc">Analyse détaillée de chaque stem pour optimisation</div>
+                <div class="workflow-steps">• Analyse individuelle • Recommandations EQ • Balance mix</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="btn" onclick="runSelectedWorkflow()" id="runBtn" disabled>🚀 Lancer l'Analyse</button>
+            <button class="btn success" onclick="showResults()" style="display: none;" id="resultsBtn">📊 Voir les Résultats</button>
+            <button class="btn purple" onclick="showAnalysisHistory()">📚 Historique des Analyses</button>
+        </div>
+        
+        <div id="status" class="status">
+            <h3>Status de l'Analyse</h3>
+            <div class="progress">
+                <div class="progress-fill" id="progress-bar" style="width: 0%;"></div>
+            </div>
+            <div id="progress-text">0% complété</div>
+            <div id="details"></div>
+        </div>
+        
+        <div id="results" class="results">
+            <h2>📊 Résultats de l'Analyse</h2>
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedWorkflow = null;
+        
+        const workflowNames = {
+            'basic_analysis': 'Analyse Basique',
+            'master_reference': 'Master vs Référence', 
+            'complete_analysis': 'Analyse Complète',
+            'correlation_matrix': 'Matrice de Corrélation',
+            'genre_aware': 'Analyse Genre-Aware',
+            'stems_optimization': 'Optimisation Stems'
+        };
+        
+        function selectWorkflow(workflowType, element) {
+            // Désélectionner tous
+            document.querySelectorAll('.workflow-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Sélectionner le nouveau
+            element.classList.add('active');
+            selectedWorkflow = workflowType;
+            
+            // Activer le bouton
+            document.getElementById('runBtn').disabled = false;
+            document.getElementById('runBtn').textContent = '🚀 Lancer ' + workflowNames[workflowType];
+            
+            console.log('Workflow sélectionné:', selectedWorkflow);
+        }
+        
+        function runSelectedWorkflow() {
+            if (!selectedWorkflow) {
+                alert('Veuillez sélectionner un workflow');
+                return;
+            }
+            
+            document.getElementById('status').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('resultsBtn').style.display = 'none';
+            
+            // Simulation d'analyse
+            updateProgress(10, 'Initialisation...');
+            
+            setTimeout(() => {
+                updateProgress(30, 'Chargement des fichiers audio...');
+            }, 500);
+            
+            setTimeout(() => {
+                updateProgress(60, 'Analyse en cours (' + workflowNames[selectedWorkflow] + ')...');
+            }, 1000);
+            
+            setTimeout(() => {
+                updateProgress(90, 'Génération du rapport...');
+            }, 1500);
+            
+            setTimeout(() => {
+                updateProgress(100, 'Analyse terminée avec succès !');
+                document.getElementById('resultsBtn').style.display = 'inline-block';
+            }, 2000);
+        }
+        
+        function updateProgress(percent, message) {
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = percent + '% - ' + message;
+        }
+        
+        function showResults() {
+            // Simulation de résultats
+            const mockResults = {
+                quality_score: Math.floor(Math.random() * 40) + 60, // Score entre 60-100
+                summary: "Bonne qualité - Quelques améliorations recommandées",
+                critical_issues: [
+                    {
+                        type: "frequency_excess",
+                        band: "Aigus (2-8 kHz)",
+                        severity: "high",
+                        description: "Trop d'énergie (2.3x la référence)",
+                        impact: "Fatigue auditive, agressivité"
+                    }
+                ],
+                recommendations_by_priority: {
+                    immediate: [
+                        "🎛️ Réduire les aigus de 3-6dB pour équilibrer"
+                    ],
+                    important: [
+                        "📈 Renforcer légèrement les médiums pour plus de présence"
+                    ],
+                    optional: [
+                        "🎧 Comparer régulièrement avec votre référence",
+                        "👂 Tester sur différents systèmes d'écoute"
+                    ]
+                }
+            };
+            
+            displayResults(mockResults);
+            document.getElementById('results').style.display = 'block';
+        }
+        
+        function displayResults(results) {
+            let html = '<div style="text-align: center; margin: 20px 0;">';
+            
+            // Score de qualité
+            let scoreColor = results.quality_score > 70 ? '#27ae60' : 
+                           results.quality_score > 50 ? '#f39c12' : '#e74c3c';
+            
+            html += `<div style="width: 80px; height: 80px; border-radius: 50%; background: ${scoreColor}; color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold;">${results.quality_score}</div>`;
+            html += `<div style="margin-top: 10px; font-size: 18px;"><strong>${results.summary}</strong></div>`;
+            html += '</div>';
+            
+            // Problèmes critiques
+            if (results.critical_issues && results.critical_issues.length > 0) {
+                html += '<h3 style="color: #e74c3c;">🚨 Problèmes Détectés</h3>';
+                results.critical_issues.forEach(issue => {
+                    let issueColor = issue.severity === 'critical' ? '#e74c3c' : 
+                                   issue.severity === 'high' ? '#f39c12' : '#3498db';
+                    html += `<div style="margin: 10px 0; padding: 15px; border-left: 4px solid ${issueColor}; background: #f8f9fa;">`;
+                    html += `<strong>${issue.type.replace('_', ' ').toUpperCase()} - ${issue.band}</strong><br>`;
+                    html += `📝 ${issue.description}<br>`;
+                    html += `💥 Impact: ${issue.impact}`;
+                    html += '</div>';
+                });
+            }
+            
+            // Recommandations
+            if (results.recommendations_by_priority) {
+                html += '<h3 style="color: #27ae60;">🔧 Plan d\'Action</h3>';
+                
+                if (results.recommendations_by_priority.immediate && results.recommendations_by_priority.immediate.length > 0) {
+                    html += '<h4 style="color: #e74c3c;">🚨 Actions URGENTES :</h4>';
+                    results.recommendations_by_priority.immediate.forEach(rec => {
+                        html += `<div style="margin: 8px 0; padding: 12px; background: #fdf2f2; border-left: 4px solid #e74c3c;">${rec}</div>`;
+                    });
+                }
+                
+                if (results.recommendations_by_priority.important && results.recommendations_by_priority.important.length > 0) {
+                    html += '<h4 style="color: #f39c12;">⚠️ Actions IMPORTANTES :</h4>';
+                    results.recommendations_by_priority.important.forEach(rec => {
+                        html += `<div style="margin: 8px 0; padding: 12px; background: #fffbf2; border-left: 4px solid #f39c12;">${rec}</div>`;
+                    });
+                }
+                
+                if (results.recommendations_by_priority.optional && results.recommendations_by_priority.optional.length > 0) {
+                    html += '<h4 style="color: #3498db;">💡 Actions OPTIONNELLES :</h4>';
+                    results.recommendations_by_priority.optional.forEach(rec => {
+                        html += `<div style="margin: 8px 0; padding: 12px; background: #f2f8ff; border-left: 4px solid #3498db;">${rec}</div>`;
+                    });
+                }
+            }
+            
+            document.getElementById('results-content').innerHTML = html;
+        }
+        
+        function showAnalysisHistory() {
+            // Simulation d'historique
+            let historyHtml = '<div style="margin-top: 30px; border-top: 2px solid #9b59b6; padding-top: 20px;">';
+            historyHtml += '<h2 style="color: #2c3e50;">📚 Historique des Analyses</h2>';
+            
+            historyHtml += '<div class="alert alert-warning">';
+            historyHtml += '<strong>📝 Mode Démo :</strong> Fonctionnalité disponible uniquement avec le serveur backend.';
+            historyHtml += '</div>';
+            
+            historyHtml += '<h3 style="color: #27ae60;">📊 Analyses Simulées</h3>';
+            historyHtml += '<div style="margin: 10px 0; padding: 15px; background: #d4edda; border-radius: 4px;">';
+            historyHtml += '<strong>complete_analysis_20250127.json</strong> (45.2 KB)<br>';
+            historyHtml += '<small>Modifié: ' + new Date().toLocaleString() + '</small>';
+            historyHtml += '</div>';
+            
+            historyHtml += '<div style="margin: 10px 0; padding: 15px; background: #d4edda; border-radius: 4px;">';
+            historyHtml += '<strong>master_reference_comparison.json</strong> (23.1 KB)<br>';
+            historyHtml += '<small>Modifié: ' + new Date(Date.now() - 3600000).toLocaleString() + '</small>';
+            historyHtml += '</div>';
+            
+            historyHtml += '</div>';
+            
+            document.getElementById('details').innerHTML = historyHtml;
+            document.getElementById('status').style.display = 'block';
+        }
+        
+        // Initialisation
+        window.onload = function() {
+            console.log('Dashboard Audio Standalone chargé');
+        };
+    </script>
+</body>
+</html>

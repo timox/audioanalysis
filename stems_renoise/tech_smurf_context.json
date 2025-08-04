@@ -1,0 +1,39 @@
+{
+  "genre_family": "electronic_experimental",
+  "genre_key": "techno_experimental",
+  "genre_name": "Techno Expérimental",
+  "genre_description": "Techno longue forme avec éléments expérimentaux",
+  "characteristics": [
+    "répétitif",
+    "industriel", 
+    "futuriste",
+    "expérimental",
+    "forme longue",
+    "24 stems"
+  ],
+  "accepts_rhythmic_patterns": true,
+  "accepts_electronic_elements": true,
+  "accepts_repetition": true,
+  "accepts_industrial_sounds": true,
+  "accepts_mechanical_rhythms": true,
+  "accepts_long_forms": true,
+  "accepts_experimental_techniques": true,
+  "accepts_unusual_patterns": true,
+  "accepts_complex_programming": true,
+  "rejects_irregular_rhythms": false,
+  "target_bpm": 130,
+  "style_comments": "tech-smurf pur 86% - Techno expérimentale longue durée",
+  "project_specific": {
+    "name": "tech-smurf",
+    "version": "pur 86%",
+    "duration": "9min 25s",
+    "stems_count": 24,
+    "complexity": "élevée"
+  },
+  "intentional_effects": [
+    "automation",
+    "modulation",
+    "industrial textures",
+    "mechanical rhythms"
+  ]
+}

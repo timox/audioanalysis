@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "type": "consolidated_analysis",
+    "timestamp": "2025-08-03T23:46:22.599038",
+    "audio_file": "stems_renoise/tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+    "file_size_mb": 142.55489349365234,
+    "analyses_performed": [],
+    "analyses_failed": [
+      "temporal"
+    ]
+  },
+  "analyses": {},
+  "errors": {
+    "temporal": "Sample width 3 non supporté"
+  },
+  "summary": {
+    "overall_quality": "excellent",
+    "main_issues": [],
+    "strengths": []
+  },
+  "recommendations": [],
+  "visualization_hints": {
+    "dashboard_layout": "multi_panel",
+    "priority_order": [
+      "dynamics",
+      "temporal",
+      "frequency",
+      "stereo",
+      "comparison"
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+RAPPORT D'ANALYSE MASTERING
+==============================
+
+PISTE: ausoirsortentleschatsv62025V62025_01-2025-07-0718-57-34_Mix
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 71.0 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_06-2025-07-0718-57-34_Track 06
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 62.1 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_05-2025-07-0718-57-34_#Mix (Track 05)
+--------------------
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 55.0 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_12-2025-07-0718-57-34_#Mix (Track 12)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 68.6 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_10-2025-07-0718-57-34_#Mix (Track 10)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 65.7 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_23-2025-07-0718-57-34_#Mix (Track 23)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 70.6 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_14-2025-07-0718-57-34_#Mix (Track 14)
+--------------------
+[medium] Mix très dynamique - compression douce recommandée
+  → Compresseur multibande avec ratio 2:1 à 3:1
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 42.1 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_08-2025-07-0718-57-34_#Mix (Track 08)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 73.0 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_15-2025-07-0718-57-34_#Mix (Track 15)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 73.8 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_21-2025-07-0718-57-34_#Mix (Track 21)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 65.0 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_03-2025-07-0718-57-34_#Mix (Track 03)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 65.3 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_02-2025-07-0718-57-34_#Mix
+--------------------
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 67.4 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_19-2025-07-0718-57-34_#Mix (Track 19)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 72.3 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_17-2025-07-0718-57-34_#Mix (Track 17)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 62.3 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_24-2025-07-0718-57-34_Track 24
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 77.0 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_18-2025-07-0718-57-34_#Mix (Track 18)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 68.1 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_22-2025-07-0718-57-34_#Mix (Track 22)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 58.2 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_16-2025-07-0718-57-34_#Mix (Track 16)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 60.8 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_09-2025-07-0718-57-34_Track 09
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 70.1 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_20-2025-07-0718-57-34_#Mix (Track 20)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 66.4 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_04-2025-07-0718-57-34_#Mix (Track 04)
+--------------------
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 54.8 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_07-2025-07-0718-57-34_#Mix (Track 07)
+--------------------
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 55.4 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_11-2025-07-0718-57-34_#Mix (Track 11)
+--------------------
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 59.6 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+
+PISTE: ausoirsortentleschatsv62025V62025_13-2025-07-0718-57-34_#Mix (Track 13)
+--------------------
+[high] Mix déjà très compressé - utiliser un mastering léger
+  → Limiter à -1dB avec ratio faible, éviter la compression supplémentaire
+[high] Mix trop faible - nécessite plus de gain
+  → Augmenter de 76.7 LUFS
+[medium] Masquages fréquentiels détectés
+  → EQ multibande ou de-esser selon les fréquences affectées
+

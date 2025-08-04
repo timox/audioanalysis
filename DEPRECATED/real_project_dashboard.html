@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis - Dashboard Réel</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .project-selector {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .files-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .logs-section {
+            background: #2c3e50;
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .file-category {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .file-category.locked {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .file-category h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .file-item {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .file-item:hover {
+            border-color: #3498db;
+            background: white;
+        }
+
+        .file-item.selected {
+            border-color: #27ae60;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .file-item.master {
+            border-color: #e74c3c;
+            background: #f8d7da;
+        }
+
+        .file-item.reference {
+            border-color: #f39c12;
+            background: #fff3cd;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn.success {
+            background: #27ae60;
+        }
+
+        .btn.warning {
+            background: #f39c12;
+        }
+
+        .btn.danger {
+            background: #e74c3c;
+        }
+
+        .actions-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .actions-section.locked {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .analysis-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .analysis-card:hover {
+            border-color: #3498db;
+            background: white;
+        }
+
+        .analysis-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .processing-modal {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            min-width: 400px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #27ae60;
+            transition: width 0.3s ease;
+        }
+
+        .log-entry {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .log-entry.info {
+            border-left: 4px solid #3498db;
+        }
+
+        .log-entry.success {
+            border-left: 4px solid #27ae60;
+        }
+
+        .log-entry.warning {
+            border-left: 4px solid #f39c12;
+        }
+
+        .log-entry.error {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .project-path {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .file-count {
+            background: #27ae60;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        .connection-status {
+            background: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+        }
+
+        .connection-status.disconnected {
+            background: #e74c3c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .selection-summary {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .selection-summary h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .selection-item {
+            background: white;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .project-item {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .project-item:hover {
+            border-color: #3498db;
+            background: white;
+        }
+
+        .project-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .project-item .project-path {
+            background: #e9ecef;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .project-item .file-count {
+            background: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="project-info">
+                <h1>🎵 Audio Analysis</h1>
+                <div>
+                    <div id="projectName">Aucun projet sélectionné</div>
+                    <div class="project-path" id="projectPath">Connecté au serveur local</div>
+                </div>
+            </div>
+            <div>
+                <div class="connection-status" id="connectionStatus">Connexion...</div>
+                <button class="btn" onclick="loadProjects()">📁 Choisir Projet</button>
+                <button class="btn danger" onclick="clearProject()">🗑️ Effacer</button>
+            </div>
+        </div>
+
+        <!-- Sélection du projet -->
+        <div class="project-selector" id="projectSelector">
+            <h3>📁 Projets Disponibles</h3>
+            <p>Sélectionnez un projet parmi ceux détectés sur le serveur</p>
+            <div class="project-list" id="projectList">
+                <div style="text-align: center; padding: 20px;">
+                    <button class="btn" onclick="loadProjects()">🔄 Charger les Projets</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- Section des fichiers -->
+            <div class="files-section" id="filesSection">
+                <h2>🎛️ Gestion des Fichiers</h2>
+                
+                <!-- Stems -->
+                <div class="file-category" id="stemsCategory">
+                    <h3>
+                        🎹 Stems
+                        <span class="file-count" id="stemsCount">0</span>
+                    </h3>
+                    <p>Sélectionnez les stems à inclure dans l'analyse</p>
+                    <div class="file-list" id="stemsList"></div>
+                </div>
+
+                <!-- Master -->
+                <div class="file-category" id="masterCategory">
+                    <h3>
+                        🎛️ Master
+                        <span class="file-count" id="masterCount">0</span>
+                    </h3>
+                    <p>Sélectionnez LE fichier master (un seul)</p>
+                    <div class="file-list" id="masterList"></div>
+                </div>
+
+                <!-- Références -->
+                <div class="file-category" id="referencesCategory">
+                    <h3>
+                        🎯 Références
+                        <span class="file-count" id="referencesCount">0</span>
+                    </h3>
+                    <p>Sélectionnez les références pour comparaison</p>
+                    <div class="file-list" id="referencesList"></div>
+                </div>
+
+                <!-- Résumé de la sélection -->
+                <div class="selection-summary" id="selectionSummary" style="display: none;">
+                    <h4>📋 Sélection Actuelle</h4>
+                    <div id="selectionDetails"></div>
+                </div>
+            </div>
+
+            <!-- Section des logs -->
+            <div class="logs-section">
+                <h3>📜 Logs de Traitement</h3>
+                <div id="logsContainer">
+                    <div class="log-entry info">[INIT] Système initialisé</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section des actions -->
+        <div class="actions-section" id="actionsSection" style="display: none;">
+            <h3>🚀 Analyses Disponibles</h3>
+            <div class="analysis-grid">
+                <div class="analysis-card" onclick="startAnalysis('comparison')">
+                    <strong>🔄 Comparaison</strong><br>
+                    <small>Master vs Référence</small>
+                </div>
+                <div class="analysis-card" onclick="startAnalysis('stems')">
+                    <strong>🎹 Analyse Stems</strong><br>
+                    <small>Contribution des stems</small>
+                </div>
+                <div class="analysis-card" onclick="startAnalysis('mastering')">
+                    <strong>🎛️ Mastering</strong><br>
+                    <small>Stems → Master</small>
+                </div>
+                <div class="analysis-card" onclick="startAnalysis('multiref')">
+                    <strong>🎯 Multi-Références</strong><br>
+                    <small>Comparaison multiple</small>
+                </div>
+                <div class="analysis-card" onclick="startAnalysis('full')">
+                    <strong>📊 Analyse Complète</strong><br>
+                    <small>Tous les fichiers</small>
+                </div>
+                <div class="analysis-card" onclick="openVisualizer()">
+                    <strong>📋 Visualiseur</strong><br>
+                    <small>Voir les rapports</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay de traitement -->
+    <div class="processing-overlay hidden" id="processingOverlay">
+        <div class="processing-modal">
+            <h3 id="processingTitle">🔄 Traitement en Cours</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="processingStatus">Initialisation...</div>
+            <div id="processingLogs" style="max-height: 200px; overflow-y: auto; text-align: left; background: #f8f9fa; padding: 10px; border-radius: 5px; margin-top: 15px;"></div>
+            <button class="btn warning" onclick="showFullLogs()" style="margin-top: 15px;">
+                📜 Voir tous les Logs
+            </button>
+            <button class="btn danger" onclick="cancelAnalysis()" style="margin-top: 15px;">
+                ❌ Annuler
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let socket = null;
+        let currentProject = null;
+        let projectFiles = [];
+        let selectedStems = [];
+        let selectedMaster = null;
+        let selectedReferences = [];
+        let isProcessing = false;
+        let currentAnalysisId = null;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            initSocket();
+            loadProjects();
+        });
+
+        // Gestion WebSocket
+        function initSocket() {
+            socket = io();
+            
+            socket.on('connect', function() {
+                document.getElementById('connectionStatus').textContent = 'Connecté';
+                document.getElementById('connectionStatus').className = 'connection-status';
+                addLog('info', 'Connecté au serveur');
+            });
+            
+            socket.on('disconnect', function() {
+                document.getElementById('connectionStatus').textContent = 'Déconnecté';
+                document.getElementById('connectionStatus').className = 'connection-status disconnected';
+                addLog('error', 'Déconnecté du serveur');
+            });
+            
+            socket.on('analysis_update', function(data) {
+                updateAnalysisProgress(data);
+            });
+        }
+
+        // Gestion des projets
+        async function loadProjects() {
+            try {
+                const response = await fetch('/api/projects');
+                const data = await response.json();
+                
+                displayProjects(data.projects);
+                addLog('info', `${data.projects.length} projets trouvés`);
+            } catch (error) {
+                addLog('error', `Erreur chargement projets: ${error.message}`);
+            }
+        }
+
+        function displayProjects(projects) {
+            const container = document.getElementById('projectList');
+            container.innerHTML = '';
+            
+            if (projects.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 20px;">Aucun projet trouvé</div>';
+                return;
+            }
+            
+            projects.forEach(project => {
+                const projectElement = document.createElement('div');
+                projectElement.className = 'project-item';
+                projectElement.innerHTML = `
+                    <h4>${project.name}</h4>
+                    <div class="project-path">${project.path}</div>
+                    <div><span class="file-count">${project.file_count}</span> fichiers audio</div>
+                `;
+                projectElement.onclick = () => selectProject(project);
+                container.appendChild(projectElement);
+            });
+        }
+
+        async function selectProject(project) {
+            try {
+                const response = await fetch(`/api/project/${project.id}/files`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    addLog('error', data.error);
+                    return;
+                }
+                
+                currentProject = project;
+                projectFiles = data.files;
+                
+                // Mettre à jour l'interface
+                document.getElementById('projectName').textContent = project.name;
+                document.getElementById('projectPath').textContent = project.path;
+                document.getElementById('projectSelector').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('actionsSection').style.display = 'block';
+                
+                displayFiles();
+                addLog('info', `Projet chargé: ${project.name} (${data.files.length} fichiers)`);
+                
+            } catch (error) {
+                addLog('error', `Erreur chargement projet: ${error.message}`);
+            }
+        }
+
+        function displayFiles() {
+            const stems = projectFiles.filter(f => f.suggested_type === 'stem');
+            const audio = projectFiles.filter(f => f.suggested_type === 'audio' || f.suggested_type === 'master');
+            const references = projectFiles.filter(f => f.suggested_type === 'reference');
+            
+            displayFileCategory('stemsList', stems, 'stem');
+            displayFileCategory('masterList', audio, 'master');
+            displayFileCategory('referencesList', [...audio, ...references], 'reference');
+            
+            updateFileCounts();
+        }
+
+        function displayFileCategory(containerId, files, category) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            files.forEach(file => {
+                const fileElement = document.createElement('div');
+                fileElement.className = 'file-item';
+                fileElement.innerHTML = `
+                    <strong>${file.name}</strong><br>
+                    <small>${(file.size / 1024 / 1024).toFixed(1)}MB</small>
+                `;
+                fileElement.onclick = () => selectFile(file, category, fileElement);
+                container.appendChild(fileElement);
+            });
+        }
+
+        function selectFile(file, category, element) {
+            if (isProcessing) return;
+            
+            if (category === 'stem') {
+                toggleStemSelection(file, element);
+            } else if (category === 'master') {
+                selectMaster(file, element);
+            } else if (category === 'reference') {
+                toggleReferenceSelection(file, element);
+            }
+            
+            updateSelectionSummary();
+            updateFileCounts();
+        }
+
+        function toggleStemSelection(file, element) {
+            const index = selectedStems.findIndex(s => s.name === file.name);
+            if (index >= 0) {
+                selectedStems.splice(index, 1);
+                element.classList.remove('selected');
+            } else {
+                selectedStems.push(file);
+                element.classList.add('selected');
+            }
+        }
+
+        function selectMaster(file, element) {
+            // Désélectionner l'ancien master
+            document.querySelectorAll('#masterList .file-item').forEach(el => {
+                el.classList.remove('selected', 'master');
+            });
+            
+            selectedMaster = file;
+            element.classList.add('selected', 'master');
+            addLog('info', `Master sélectionné: ${file.name}`);
+        }
+
+        function toggleReferenceSelection(file, element) {
+            const index = selectedReferences.findIndex(r => r.name === file.name);
+            if (index >= 0) {
+                selectedReferences.splice(index, 1);
+                element.classList.remove('selected', 'reference');
+            } else {
+                selectedReferences.push(file);
+                element.classList.add('selected', 'reference');
+            }
+        }
+
+        function updateFileCounts() {
+            document.getElementById('stemsCount').textContent = selectedStems.length;
+            document.getElementById('masterCount').textContent = selectedMaster ? 1 : 0;
+            document.getElementById('referencesCount').textContent = selectedReferences.length;
+        }
+
+        function updateSelectionSummary() {
+            const summary = document.getElementById('selectionSummary');
+            const details = document.getElementById('selectionDetails');
+            
+            if (selectedStems.length === 0 && !selectedMaster && selectedReferences.length === 0) {
+                summary.style.display = 'none';
+                return;
+            }
+            
+            summary.style.display = 'block';
+            details.innerHTML = '';
+            
+            if (selectedMaster) {
+                const item = document.createElement('div');
+                item.className = 'selection-item';
+                item.innerHTML = `
+                    <span>🎛️ Master: ${selectedMaster.name}</span>
+                    <button class="remove-btn" onclick="removeMaster()">×</button>
+                `;
+                details.appendChild(item);
+            }
+            
+            selectedStems.forEach(stem => {
+                const item = document.createElement('div');
+                item.className = 'selection-item';
+                item.innerHTML = `
+                    <span>🎹 Stem: ${stem.name}</span>
+                    <button class="remove-btn" onclick="removeStem('${stem.name}')">×</button>
+                `;
+                details.appendChild(item);
+            });
+            
+            selectedReferences.forEach(ref => {
+                const item = document.createElement('div');
+                item.className = 'selection-item';
+                item.innerHTML = `
+                    <span>🎯 Référence: ${ref.name}</span>
+                    <button class="remove-btn" onclick="removeReference('${ref.name}')">×</button>
+                `;
+                details.appendChild(item);
+            });
+        }
+
+        function removeMaster() {
+            selectedMaster = null;
+            document.querySelectorAll('#masterList .file-item').forEach(el => {
+                el.classList.remove('selected', 'master');
+            });
+            updateSelectionSummary();
+            updateFileCounts();
+        }
+
+        function removeStem(stemName) {
+            selectedStems = selectedStems.filter(s => s.name !== stemName);
+            document.querySelectorAll('#stemsList .file-item').forEach(el => {
+                if (el.textContent.includes(stemName)) {
+                    el.classList.remove('selected');
+                }
+            });
+            updateSelectionSummary();
+            updateFileCounts();
+        }
+
+        function removeReference(refName) {
+            selectedReferences = selectedReferences.filter(r => r.name !== refName);
+            document.querySelectorAll('#referencesList .file-item').forEach(el => {
+                if (el.textContent.includes(refName)) {
+                    el.classList.remove('selected', 'reference');
+                }
+            });
+            updateSelectionSummary();
+            updateFileCounts();
+        }
+
+        // Gestion des analyses
+        async function startAnalysis(type) {
+            if (isProcessing) return;
+            
+            // Validation des sélections
+            if (!validateSelection(type)) return;
+            
+            isProcessing = true;
+            lockInterface();
+            
+            const analysisNames = {
+                'comparison': 'Comparaison Master/Référence',
+                'stems': 'Analyse des Stems',
+                'mastering': 'Analyse Mastering',
+                'multiref': 'Comparaison Multi-Références',
+                'full': 'Analyse Complète'
+            };
+            
+            const analysisName = analysisNames[type];
+            
+            try {
+                const response = await fetch('/api/analysis/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        type: type,
+                        project: currentProject,
+                        files: {
+                            master: selectedMaster ? selectedMaster.name : null,
+                            stems: selectedStems.map(s => s.name),
+                            references: selectedReferences.map(r => r.name)
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    addLog('error', data.error);
+                    unlockInterface();
+                    return;
+                }
+                
+                currentAnalysisId = data.analysis_id;
+                addLog('info', `Analyse démarrée: ${analysisName}`);
+                showProcessingModal(analysisName);
+                
+                // S'abonner aux mises à jour
+                socket.emit('subscribe_analysis', { analysis_id: currentAnalysisId });
+                
+            } catch (error) {
+                addLog('error', `Erreur lancement analyse: ${error.message}`);
+                unlockInterface();
+            }
+        }
+
+        function validateSelection(type) {
+            switch (type) {
+                case 'comparison':
+                    if (!selectedMaster || selectedReferences.length === 0) {
+                        addLog('error', 'Comparaison: Master et référence requis');
+                        return false;
+                    }
+                    break;
+                case 'stems':
+                    if (selectedStems.length === 0) {
+                        addLog('error', 'Analyse stems: Aucun stem sélectionné');
+                        return false;
+                    }
+                    break;
+                case 'mastering':
+                    if (!selectedMaster || selectedStems.length === 0) {
+                        addLog('error', 'Analyse mastering: Master et stems requis');
+                        return false;
+                    }
+                    break;
+                case 'multiref':
+                    if (!selectedMaster || selectedReferences.length < 2) {
+                        addLog('error', 'Multi-références: Master et au moins 2 références requis');
+                        return false;
+                    }
+                    break;
+                case 'full':
+                    if (!selectedMaster) {
+                        addLog('error', 'Analyse complète: Master requis');
+                        return false;
+                    }
+                    break;
+            }
+            return true;
+        }
+
+        function updateAnalysisProgress(data) {
+            if (data.analysis_id !== currentAnalysisId) return;
+            
+            // Mettre à jour la barre de progression
+            document.getElementById('progressFill').style.width = data.progress + '%';
+            document.getElementById('processingStatus').textContent = data.message;
+            
+            // Ajouter aux logs
+            addLog(data.status === 'error' ? 'error' : 'info', data.message);
+            
+            // Mettre à jour les logs de la modal
+            const processingLogs = document.getElementById('processingLogs');
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<small>[${new Date().toLocaleTimeString()}]</small> ${data.message}`;
+            processingLogs.appendChild(logEntry);
+            processingLogs.scrollTop = processingLogs.scrollHeight;
+            
+            // Si terminé
+            if (data.status === 'completed') {
+                setTimeout(() => {
+                    hideProcessingModal();
+                    unlockInterface();
+                    
+                    if (confirm('Analyse terminée ! Voulez-vous voir les résultats ?')) {
+                        openVisualizer();
+                    }
+                }, 1000);
+            } else if (data.status === 'error') {
+                setTimeout(() => {
+                    hideProcessingModal();
+                    unlockInterface();
+                }, 2000);
+            }
+        }
+
+        function lockInterface() {
+            document.getElementById('filesSection').classList.add('locked');
+            document.getElementById('actionsSection').classList.add('locked');
+        }
+
+        function unlockInterface() {
+            isProcessing = false;
+            currentAnalysisId = null;
+            document.getElementById('filesSection').classList.remove('locked');
+            document.getElementById('actionsSection').classList.remove('locked');
+        }
+
+        function showProcessingModal(analysisName) {
+            document.getElementById('processingTitle').textContent = `🔄 ${analysisName}`;
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('processingStatus').textContent = 'Initialisation...';
+            document.getElementById('processingLogs').innerHTML = '';
+            document.getElementById('processingOverlay').classList.remove('hidden');
+        }
+
+        function hideProcessingModal() {
+            document.getElementById('processingOverlay').classList.add('hidden');
+        }
+
+        function showFullLogs() {
+            hideProcessingModal();
+            document.querySelector('.logs-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelAnalysis() {
+            if (currentAnalysisId && confirm('Voulez-vous vraiment annuler cette analyse ?')) {
+                // TODO: Implémenter l'annulation côté serveur
+                addLog('warning', 'Analyse annulée par l\'utilisateur');
+                hideProcessingModal();
+                unlockInterface();
+            }
+        }
+
+        function addLog(type, message) {
+            const container = document.getElementById('logsContainer');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `
+                <strong>[${new Date().toLocaleTimeString()}]</strong> ${message}
+            `;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearProject() {
+            currentProject = null;
+            projectFiles = [];
+            selectedStems = [];
+            selectedMaster = null;
+            selectedReferences = [];
+            
+            document.getElementById('projectName').textContent = 'Aucun projet sélectionné';
+            document.getElementById('projectPath').textContent = 'Connecté au serveur local';
+            document.getElementById('projectSelector').style.display = 'block';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('actionsSection').style.display = 'none';
+            
+            document.getElementById('logsContainer').innerHTML = '<div class="log-entry info">[RESET] Système réinitialisé</div>';
+            
+            loadProjects();
+        }
+
+        function openVisualizer() {
+            window.open('audio_report_viewer.html', '_blank');
+        }
+    </script>
+</body>
+</html>

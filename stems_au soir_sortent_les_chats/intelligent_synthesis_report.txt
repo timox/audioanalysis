@@ -1,0 +1,33 @@
+SYNTHÈSE INTELLIGENTE - ANALYSE CONTEXTUELLE
+==================================================
+
+📊 RÉSUMÉ EXÉCUTIF
+--------------------
+Pistes analysées: 24
+Style détecté: unknown
+Cohérence artistique: 0%
+Problèmes techniques: 164
+Choix artistiques respectés: 0
+Confiance technique: 8%
+
+🎯 RECOMMANDATIONS STRATÉGIQUES
+------------------------------
+Stratégie: correction_selective
+Message: Corrections sélectives recommandées
+
+📋 ACTIONS PRIORITAIRES
+----------------------
+[IMPORTANT] Examiner 164 problèmes techniques probables
+  • Transition trop rapide pour être intentionnelle
+  • Transition trop rapide pour être intentionnelle
+  • Transition trop rapide pour être intentionnelle
+
+[MINEUR] Évaluer 1815 cas ambigus selon l'intention artistique
+  • Automation rapide - possible choix artistique ou bug
+  • Automation rapide - possible choix artistique ou bug
+
+🎛️ APPROCHE MASTERING RECOMMANDÉE
+-----------------------------------
+Type: balanced_mastering
+Description: Mastering équilibré respectant l'intention artistique
+Réglages: Compression modérée, EQ correctif, limiting standard

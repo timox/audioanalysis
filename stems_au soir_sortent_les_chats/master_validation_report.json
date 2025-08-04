@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "validation_type": "master_context_aware",
+    "master_file": "masterausoirsortentleschats.wav",
+    "master_exists": true,
+    "total_issues_analyzed": 0
+  },
+  "validated_issues": {
+    "definitely_technical": [],
+    "probably_artistic": [],
+    "requires_listening": [],
+    "false_positives": []
+  },
+  "recommendations": {
+    "immediate_fixes": [],
+    "listen_and_decide": [],
+    "preserve_as_creative": []
+  },
+  "statistics": {
+    "total_issues": 0,
+    "technical_fixes": 0,
+    "artistic_preserve": 0,
+    "manual_review": 0,
+    "false_positives": 0
+  }
+}

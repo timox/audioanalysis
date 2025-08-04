@@ -1,0 +1,68 @@
+2025-08-03 23:46:22,298 - ERROR - error_logger:68 - Échec analyse dynamics | Exception: Sample width 3 non supporté
+2025-08-03 23:46:22,298 - ERROR - error_logger:69 - Traceback: Traceback (most recent call last):
+  File "/home/timo/audio_analysis/analysis_manager.py", line 111, in run_analysis
+    result = self._run_single_analysis(analysis_type, audio_file, output_dir)
+  File "/home/timo/audio_analysis/analysis_manager.py", line 142, in _run_single_analysis
+    result = analyzer.run_analysis(
+  File "/home/timo/audio_analysis/analyzers/base_analyzer.py", line 139, in run_analysis
+    results = self.analyze(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/dynamics_detector.py", line 131, in analyze
+    audio_data, sample_rate = self._load_audio(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/dynamics_detector.py", line 194, in _load_audio
+    return self._load_wav(filepath)
+  File "/home/timo/audio_analysis/analyzers/dynamics_detector.py", line 212, in _load_wav
+    raise ValueError(f"Sample width {sample_width} non supporté")
+ValueError: Sample width 3 non supporté
+
+2025-08-03 23:46:22,311 - ERROR - error_logger:71 - Failed multi_analysis_tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22 | Context: {'status': 'FAILED', 'timestamp': '2025-08-03T23:46:22.311234', 'results_summary': '0 analyses réussies, 1 erreurs'}
+2025-08-03 23:46:22,394 - ERROR - error_logger:68 - Échec analyse frequency | Exception: Sample width 3 non supporté
+2025-08-03 23:46:22,395 - ERROR - error_logger:69 - Traceback: Traceback (most recent call last):
+  File "/home/timo/audio_analysis/analysis_manager.py", line 111, in run_analysis
+    result = self._run_single_analysis(analysis_type, audio_file, output_dir)
+  File "/home/timo/audio_analysis/analysis_manager.py", line 142, in _run_single_analysis
+    result = analyzer.run_analysis(
+  File "/home/timo/audio_analysis/analyzers/base_analyzer.py", line 139, in run_analysis
+    results = self.analyze(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/frequency_analyzer.py", line 67, in analyze
+    audio_data, sample_rate = self._load_audio(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/frequency_analyzer.py", line 152, in _load_audio
+    return self._load_wav(filepath)
+  File "/home/timo/audio_analysis/analyzers/frequency_analyzer.py", line 170, in _load_wav
+    raise ValueError(f"Sample width {sample_width} non supporté")
+ValueError: Sample width 3 non supporté
+
+2025-08-03 23:46:22,407 - ERROR - error_logger:71 - Failed multi_analysis_tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22 | Context: {'status': 'FAILED', 'timestamp': '2025-08-03T23:46:22.407261', 'results_summary': '0 analyses réussies, 1 erreurs'}
+2025-08-03 23:46:22,490 - ERROR - error_logger:68 - Échec analyse mixing | Exception: Sample width 3 non supporté
+2025-08-03 23:46:22,491 - ERROR - error_logger:69 - Traceback: Traceback (most recent call last):
+  File "/home/timo/audio_analysis/analysis_manager.py", line 111, in run_analysis
+    result = self._run_single_analysis(analysis_type, audio_file, output_dir)
+  File "/home/timo/audio_analysis/analysis_manager.py", line 142, in _run_single_analysis
+    result = analyzer.run_analysis(
+  File "/home/timo/audio_analysis/analyzers/base_analyzer.py", line 139, in run_analysis
+    results = self.analyze(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/mixing_workflow_analyzer.py", line 71, in analyze
+    audio_data, sample_rate = self._load_audio(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/mixing_workflow_analyzer.py", line 149, in _load_audio
+    return self._load_wav(filepath)
+  File "/home/timo/audio_analysis/analyzers/mixing_workflow_analyzer.py", line 167, in _load_wav
+    raise ValueError(f"Sample width {sample_width} non supporté")
+ValueError: Sample width 3 non supporté
+
+2025-08-03 23:46:22,503 - ERROR - error_logger:71 - Failed multi_analysis_tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22 | Context: {'status': 'FAILED', 'timestamp': '2025-08-03T23:46:22.503178', 'results_summary': '0 analyses réussies, 1 erreurs'}
+2025-08-03 23:46:22,586 - ERROR - error_logger:68 - Échec analyse temporal | Exception: Sample width 3 non supporté
+2025-08-03 23:46:22,587 - ERROR - error_logger:69 - Traceback: Traceback (most recent call last):
+  File "/home/timo/audio_analysis/analysis_manager.py", line 111, in run_analysis
+    result = self._run_single_analysis(analysis_type, audio_file, output_dir)
+  File "/home/timo/audio_analysis/analysis_manager.py", line 142, in _run_single_analysis
+    result = analyzer.run_analysis(
+  File "/home/timo/audio_analysis/analyzers/base_analyzer.py", line 139, in run_analysis
+    results = self.analyze(audio_file_path)
+  File "/home/timo/audio_analysis/analyzers/temporal_analyzer.py", line 220, in analyze
+    audio_data, sample_rate = self.load_audio(filepath)
+  File "/home/timo/audio_analysis/analyzers/temporal_analyzer.py", line 47, in load_audio
+    return self._load_wav(filepath)
+  File "/home/timo/audio_analysis/analyzers/temporal_analyzer.py", line 72, in _load_wav
+    raise ValueError(f"Sample width {sample_width} non supporté")
+ValueError: Sample width 3 non supporté
+
+2025-08-03 23:46:22,599 - ERROR - error_logger:71 - Failed multi_analysis_tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22 | Context: {'status': 'FAILED', 'timestamp': '2025-08-03T23:46:22.599301', 'results_summary': '0 analyses réussies, 1 erreurs'}

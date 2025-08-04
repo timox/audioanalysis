@@ -1,0 +1,249 @@
+{
+  "project_info": {
+    "folder": "stems_renoise",
+    "total_files": 26,
+    "masters": [
+      "master.wav"
+    ],
+    "references": [
+      "reference_05 Tunox.mp3"
+    ],
+    "stems": [
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_23-2025-06-3018-35-28_Track 23.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_12-2025-06-3018-35-28_Track 12.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_01-2025-06-3018-35-28_Track 01.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_08-2025-06-3018-35-28_Track 08.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_28-2025-06-3018-35-28_Track 28.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_14-2025-06-3018-35-28_Track 14.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_30-2025-06-3018-35-28_Track 30.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_10-2025-06-3018-35-28_Track 10.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_09-2025-06-3018-35-28_Track 09.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_21-2025-06-3018-35-28_Track 21.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_11-2025-06-3018-35-28_Track 11.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_26-2025-06-3018-35-28_Track 26.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_06-2025-06-3018-35-28_Track 06.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_18-2025-06-3018-35-28_Track 18.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_27-2025-06-3018-35-28_Track 27.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_04-2025-06-3018-35-28_Track 04.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_20-2025-06-3018-35-28_Track 20.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_24-2025-06-3018-35-28_Track 24.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_29-2025-06-3018-35-28_Track 29.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_03-2025-06-3018-35-28_Track 03.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_31-2025-06-3018-35-28_Track 31.wav",
+      "tech-smurf  pur 86%.v2xrnsVZZZZZ_07-2025-06-3018-35-28_Track 07.wav"
+    ]
+  },
+  "comparisons": {
+    "master_vs_reference": {
+      "files": {
+        "file1": {
+          "name": "master.wav",
+          "duration_seconds": 564.9230839002267,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 24,
+          "size_mb": 142.55402374267578
+        },
+        "file2": {
+          "name": "tmptcaz7c02.wav",
+          "duration_seconds": 416.94666666666666,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 16,
+          "size_mb": 70.14238929748535
+        }
+      },
+      "metadata_comparison": {
+        "sample_rate_match": true,
+        "channels_match": true,
+        "bit_depth_match": false,
+        "duration_difference_seconds": 147.97641723356008,
+        "size_difference_mb": 72.41163444519043,
+        "format_compatibility": "partial"
+      },
+      "audio_comparison": {
+        "level_differences": {
+          "rms_difference_db": -1.3613645068736542,
+          "peak_difference_db": -0.5141046700336377,
+          "rms_significant": false,
+          "peak_significant": false,
+          "file2_louder": false
+        },
+        "dynamic_differences": {
+          "dynamic_range_difference_db": 0.847259836840017,
+          "file2_more_dynamic": true,
+          "significant_dr_change": false,
+          "compression_applied": false
+        },
+        "activity_differences": {
+          "silence_ratio_difference": 0.004096371882086166,
+          "activity_ratio_difference": 0.0,
+          "file2_more_active": false,
+          "significant_activity_change": false
+        },
+        "character_assessment": {
+          "file1_character": [
+            "très actif",
+            "fort"
+          ],
+          "file2_character": [
+            "très actif",
+            "fort"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "compatibility_score": 80,
+        "similarity_score": 96,
+        "main_differences": [
+          "Fichiers très similaires"
+        ],
+        "recommendations": [
+          "Aucune action particulière nécessaire"
+        ]
+      }
+    },
+    "master_vs_stem": {
+      "files": {
+        "file1": {
+          "name": "master.wav",
+          "duration_seconds": 564.9230839002267,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 24,
+          "size_mb": 142.55402374267578
+        },
+        "file2": {
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "duration_seconds": 564.9230839002267,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 24,
+          "size_mb": 142.55489349365234
+        }
+      },
+      "metadata_comparison": {
+        "sample_rate_match": true,
+        "channels_match": true,
+        "bit_depth_match": true,
+        "duration_difference_seconds": 0.0,
+        "size_difference_mb": 0.0008697509765625,
+        "format_compatibility": "excellent"
+      },
+      "audio_comparison": {
+        "level_differences": {
+          "rms_difference_db": -14.283775498983127,
+          "peak_difference_db": -11.587549723309547,
+          "rms_significant": true,
+          "peak_significant": true,
+          "file2_louder": false
+        },
+        "dynamic_differences": {
+          "dynamic_range_difference_db": 2.6962257756735806,
+          "file2_more_dynamic": true,
+          "significant_dr_change": false,
+          "compression_applied": false
+        },
+        "activity_differences": {
+          "silence_ratio_difference": 0.1201904761904762,
+          "activity_ratio_difference": 0.0,
+          "file2_more_active": false,
+          "significant_activity_change": false
+        },
+        "character_assessment": {
+          "file1_character": [
+            "très actif",
+            "fort"
+          ],
+          "file2_character": [
+            "très actif"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "compatibility_score": 100,
+        "similarity_score": 73,
+        "main_differences": [
+          "Niveau: fichier 2 plus faible (-14.3 dB)"
+        ],
+        "recommendations": [
+          "Normaliser les niveaux pour comparer le contenu"
+        ]
+      }
+    },
+    "stem_comparison": {
+      "files": {
+        "file1": {
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_22-2025-06-3018-35-28_Track 22.wav",
+          "duration_seconds": 564.9230839002267,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 24,
+          "size_mb": 142.55489349365234
+        },
+        "file2": {
+          "name": "tech-smurf  pur 86%.v2xrnsVZZZZZ_25-2025-06-3018-35-28_Track 25.wav",
+          "duration_seconds": 564.9230839002267,
+          "sample_rate": 44100,
+          "channels": 2,
+          "bit_depth": 24,
+          "size_mb": 142.55489349365234
+        }
+      },
+      "metadata_comparison": {
+        "sample_rate_match": true,
+        "channels_match": true,
+        "bit_depth_match": true,
+        "duration_difference_seconds": 0.0,
+        "size_difference_mb": 0.0,
+        "format_compatibility": "excellent"
+      },
+      "audio_comparison": {
+        "level_differences": {
+          "rms_difference_db": -72.53667108703735,
+          "peak_difference_db": -84.40969557288417,
+          "rms_significant": true,
+          "peak_significant": true,
+          "file2_louder": false
+        },
+        "dynamic_differences": {
+          "dynamic_range_difference_db": -11.873024485846827,
+          "file2_more_dynamic": false,
+          "significant_dr_change": true,
+          "compression_applied": true
+        },
+        "activity_differences": {
+          "silence_ratio_difference": 0.8554784580498866,
+          "activity_ratio_difference": -1.0,
+          "file2_more_active": false,
+          "significant_activity_change": true
+        },
+        "character_assessment": {
+          "file1_character": [
+            "très actif"
+          ],
+          "file2_character": [
+            "silencieux",
+            "compressé",
+            "faible"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "compatibility_score": 100,
+        "similarity_score": 20,
+        "main_differences": [
+          "Niveau: fichier 2 plus faible (-72.5 dB)",
+          "Dynamique: fichier 2 plus compressé (-11.9 dB)",
+          "Activité: fichier 2 moins actif"
+        ],
+        "recommendations": [
+          "Normaliser les niveaux pour comparer le contenu",
+          "Compression détectée - vérifier les traitements de mastering"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "genre_family": "electronic_experimental",
+  "genre_key": "idm",
+  "genre_name": "IDM (Intelligent Dance Music)",
+  "genre_description": "Électronique complexe, non-dansante",
+  "characteristics": [
+    "rythmiques complexes",
+    "programmation avancée"
+  ],
+  "intentional_effects": [],
+  "accepts_irregular_rhythms": true,
+  "accepts_complex_programming": true,
+  "accepts_sequencing": true,
+  "accepts_effects_processing": true,
+  "accepts_synthesizers": true,
+  "accepts_electronic_drums": true,
+  "accepts_sampling": true
+}

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Audio - Interface Moderne</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+        
+        /* Étapes du workflow */
+        .workflow-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+        
+        .step {
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: #ecf0f1;
+            color: #7f8c8d;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: #3498db;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .step.completed {
+            background: #27ae60;
+            color: white;
+        }
+        
+        /* Grille des workflows */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .workflow-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .workflow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .workflow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .workflow-card:hover::before,
+        .workflow-card.active::before {
+            transform: scaleX(1);
+        }
+        
+        .workflow-card.active {
+            border-color: #3498db;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.2);
+        }
+        
+        .workflow-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .workflow-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .workflow-desc {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .workflow-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .feature-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .workflow-card.active .feature-tag {
+            background: #3498db;
+            color: white;
+        }
+        
+        /* Zone de contrôle */
+        .control-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .selected-workflow {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .selected-workflow.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .main-button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .main-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+        
+        .main-button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .main-button.success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+        
+        .main-button.purple {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+        
+        /* Zone de résultats */
+        .results-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .results-panel.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            background: #ecf0f1;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            color: #7f8c8d;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .quality-score {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            margin: 20px;
+            position: relative;
+        }
+        
+        .quality-score::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3));
+            z-index: -1;
+        }
+        
+        .issue-card {
+            background: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .recommendation {
+            background: #f0f8ff;
+            border-left: 4px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard { padding: 20px; }
+            .workflow-grid { grid-template-columns: 1fr; }
+            .workflow-steps { flex-direction: column; }
+            .header h1 { font-size: 2rem; }
+        }
+        
+        /* Animations fluides */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🎵 Dashboard Audio Pro</h1>
+            <p>Interface moderne pour l'analyse audio professionnelle</p>
+        </div>
+        
+        <div class="workflow-steps">
+            <div class="step active" id="step-select">1. Sélection</div>
+            <div class="step" id="step-analyze">2. Analyse</div>
+            <div class="step" id="step-results">3. Résultats</div>
+        </div>
+        
+        <div class="workflow-grid">
+            <div class="workflow-card" onclick="selectWorkflow('basic_analysis', this)">
+                <span class="workflow-icon">📊</span>
+                <div class="workflow-title">Analyse Basique</div>
+                <div class="workflow-desc">Analyse rapide et efficace des métriques essentielles</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">RMS/Peak</span>
+                    <span class="feature-tag">Clipping</span>
+                    <span class="feature-tag">Rapide</span>
+                </div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('master_reference', this)">
+                <span class="workflow-icon">🎯</span>
+                <div class="workflow-title">Master vs Référence</div>
+                <div class="workflow-desc">Comparaison professionnelle avec une référence de qualité</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">Spectral</span>
+                    <span class="feature-tag">Recommandations</span>
+                    <span class="feature-tag">Pro</span>
+                </div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('complete_analysis', this)">
+                <span class="workflow-icon">🔬</span>
+                <div class="workflow-title">Analyse Complète</div>
+                <div class="workflow-desc">Workflow complet avec synthèse intelligente et scoring</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">Complet</span>
+                    <span class="feature-tag">IA</span>
+                    <span class="feature-tag">Score</span>
+                </div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('correlation_matrix', this)">
+                <span class="workflow-icon">🔗</span>
+                <div class="workflow-title">Matrice de Corrélation</div>
+                <div class="workflow-desc">Analyse avancée des relations entre stems et détection de phase</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">Phase</span>
+                    <span class="feature-tag">Corrélations</span>
+                    <span class="feature-tag">Avancé</span>
+                </div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('genre_aware', this)">
+                <span class="workflow-icon">🎼</span>
+                <div class="workflow-title">Analyse Genre-Aware</div>
+                <div class="workflow-desc">Analyse intelligente adaptée au style musical détecté</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">Auto-détection</span>
+                    <span class="feature-tag">Adaptatif</span>
+                    <span class="feature-tag">Smart</span>
+                </div>
+            </div>
+            
+            <div class="workflow-card" onclick="selectWorkflow('stems_optimization', this)">
+                <span class="workflow-icon">🎛️</span>
+                <div class="workflow-title">Optimisation Stems</div>
+                <div class="workflow-desc">Analyse détaillée de chaque stem pour optimisation du mix</div>
+                <div class="workflow-features">
+                    <span class="feature-tag">EQ</span>
+                    <span class="feature-tag">Balance</span>
+                    <span class="feature-tag">Mix</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <div class="selected-workflow" id="selected-info">
+                <h3>✨ <span id="selected-name">Workflow sélectionné</span></h3>
+                <p id="selected-desc">Description du workflow</p>
+            </div>
+            
+            <button class="main-button" onclick="runSelectedWorkflow()" id="runBtn" disabled>
+                🚀 Sélectionnez un workflow
+            </button>
+            
+            <button class="main-button success" onclick="showResults()" id="resultsBtn" style="display: none;">
+                📊 Voir les Résultats
+            </button>
+            
+            <button class="main-button purple" onclick="showAnalysisHistory()">
+                📚 Historique
+            </button>
+        </div>
+        
+        <div class="results-panel" id="results-panel">
+            <div class="progress-container" id="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">Prêt à analyser</div>
+            </div>
+            
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedWorkflow = null;
+        
+        const workflows = {
+            'basic_analysis': {
+                name: 'Analyse Basique',
+                desc: 'Analyse rapide des niveaux, dynamique et métadonnées essentielles',
+                duration: 1000
+            },
+            'master_reference': {
+                name: 'Master vs Référence',
+                desc: 'Comparaison spectrale détaillée avec référence professionnelle',
+                duration: 2000
+            },
+            'complete_analysis': {
+                name: 'Analyse Complète',
+                desc: 'Workflow complet avec synthèse IA et score de qualité',
+                duration: 3000
+            },
+            'correlation_matrix': {
+                name: 'Matrice de Corrélation',
+                desc: 'Analyse des relations entre stems et détection de problèmes de phase',
+                duration: 2500
+            },
+            'genre_aware': {
+                name: 'Analyse Genre-Aware',
+                desc: 'Analyse intelligente adaptée au style musical détecté automatiquement',
+                duration: 2200
+            },
+            'stems_optimization': {
+                name: 'Optimisation Stems',
+                desc: 'Analyse détaillée de chaque stem avec recommandations EQ et balance',
+                duration: 3500
+            }
+        };
+        
+        function selectWorkflow(workflowType, element) {
+            // Désélectionner tous
+            document.querySelectorAll('.workflow-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Sélectionner le nouveau
+            element.classList.add('active');
+            selectedWorkflow = workflowType;
+            
+            // Mettre à jour l'interface
+            const workflow = workflows[workflowType];
+            document.getElementById('selected-name').textContent = workflow.name;
+            document.getElementById('selected-desc').textContent = workflow.desc;
+            document.getElementById('selected-info').classList.add('show');
+            
+            // Activer le bouton
+            const runBtn = document.getElementById('runBtn');
+            runBtn.disabled = false;
+            runBtn.textContent = `🚀 Lancer ${workflow.name}`;
+            runBtn.classList.add('pulse');
+            
+            setTimeout(() => runBtn.classList.remove('pulse'), 2000);
+        }
+        
+        function runSelectedWorkflow() {
+            if (!selectedWorkflow) return;
+            
+            // Changer les étapes
+            document.getElementById('step-select').classList.remove('active');
+            document.getElementById('step-select').classList.add('completed');
+            document.getElementById('step-analyze').classList.add('active');
+            
+            // Afficher le panneau de résultats
+            document.getElementById('results-panel').classList.add('show');
+            
+            // Simulation d'analyse progressive
+            const workflow = workflows[selectedWorkflow];
+            const duration = workflow.duration;
+            
+            animateProgress(duration, workflow.name);
+        }
+        
+        function animateProgress(duration, workflowName) {
+            const steps = [
+                { percent: 0, text: 'Initialisation...' },
+                { percent: 15, text: 'Chargement des fichiers audio...' },
+                { percent: 35, text: `Analyse ${workflowName} en cours...` },
+                { percent: 70, text: 'Traitement des données...' },
+                { percent: 90, text: 'Génération du rapport...' },
+                { percent: 100, text: 'Analyse terminée avec succès !' }
+            ];
+            
+            let currentStep = 0;
+            const stepDuration = duration / steps.length;
+            
+            function nextStep() {
+                if (currentStep < steps.length) {
+                    updateProgress(steps[currentStep].percent, steps[currentStep].text);
+                    currentStep++;
+                    setTimeout(nextStep, stepDuration);
+                } else {
+                    // Analyse terminée
+                    document.getElementById('step-analyze').classList.remove('active');
+                    document.getElementById('step-analyze').classList.add('completed');
+                    document.getElementById('step-results').classList.add('active');
+                    
+                    document.getElementById('resultsBtn').style.display = 'inline-block';
+                    document.getElementById('resultsBtn').classList.add('pulse');
+                }
+            }
+            
+            nextStep();
+        }
+        
+        function updateProgress(percent, text) {
+            document.getElementById('progress-fill').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = text;
+        }
+        
+        function showResults() {
+            // Simulation de résultats améliorés
+            const scores = [75, 82, 68, 91, 77, 84];
+            const score = scores[Math.floor(Math.random() * scores.length)];
+            
+            let scoreColor = score > 80 ? '#27ae60' : score > 60 ? '#f39c12' : '#e74c3c';
+            
+            const html = `
+                <div style="text-align: center; margin: 30px 0;">
+                    <div class="quality-score" style="background: ${scoreColor};">${score}</div>
+                    <h2 style="color: #2c3e50; margin: 20px 0;">Résultats de l'Analyse</h2>
+                    <p style="color: #7f8c8d; font-size: 1.1rem;">
+                        ${score > 80 ? 'Excellente qualité' : score > 60 ? 'Bonne qualité' : 'À améliorer'}
+                    </p>
+                </div>
+                
+                <div class="issue-card">
+                    <h4 style="color: #e74c3c; margin-bottom: 10px;">🚨 Point d'Attention</h4>
+                    <p><strong>Aigus trop présents</strong> - Énergie excessive dans les hautes fréquences</p>
+                    <p style="color: #7f8c8d; font-size: 0.9rem;">Impact: Fatigue auditive lors d'écoute prolongée</p>
+                </div>
+                
+                <h4 style="color: #27ae60; margin: 25px 0 15px 0;">🔧 Recommandations</h4>
+                
+                <div class="recommendation">
+                    <strong>🎛️ Action prioritaire:</strong> Réduire les aigus de 2-3dB entre 4-8kHz
+                </div>
+                
+                <div class="recommendation">
+                    <strong>📈 Amélioration:</strong> Renforcer légèrement les médiums pour plus de chaleur
+                </div>
+                
+                <div class="recommendation">
+                    <strong>💡 Conseil:</strong> Tester sur différents systèmes d'écoute avant validation finale
+                </div>
+            `;
+            
+            document.getElementById('results-content').innerHTML = html;
+            document.getElementById('progress-container').style.display = 'none';
+        }
+        
+        function showAnalysisHistory() {
+            const html = `
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">📚 Historique des Analyses</h3>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>🔬 Analyse Complète</strong>
+                            <div style="color: #7f8c8d; font-size: 0.9rem;">Projet: stems_renoise • Score: 84/100</div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">Il y a 2 heures</div>
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>🎯 Master vs Référence</strong>
+                            <div style="color: #7f8c8d; font-size: 0.9rem;">Projet: stems_renoise • Score: 76/100</div>
+                        </div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">Hier</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="main-button" onclick="document.getElementById('results-panel').classList.remove('show')">
+                        ✨ Nouvelle Analyse
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('results-content').innerHTML = html;
+            document.getElementById('progress-container').style.display = 'none';
+            document.getElementById('results-panel').classList.add('show');
+        }
+        
+        // Initialisation
+        window.onload = function() {
+            console.log('Dashboard Audio Pro chargé');
+        };
+    </script>
+</body>
+</html>

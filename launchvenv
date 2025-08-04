@@ -1,0 +1,5 @@
+python3 -m venv audio_analysis_env
+
+ou 
+
+source audio_analysis_env/bin/activate && python3 launch_complete_analysis.py

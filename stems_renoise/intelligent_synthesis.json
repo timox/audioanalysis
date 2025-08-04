@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "synthesis_type": "intelligent_synthesis",
+    "generated_at": "2025-07-27T20:20:19.665922",
+    "data_sources": [
+      "basic_audio_analysis",
+      "master_to_reference_comparison"
+    ]
+  },
+  "critical_issues": [
+    {
+      "type": "phase_problem",
+      "band": "Graves",
+      "severity": "critical",
+      "description": "Corrélation très faible (-0.010)",
+      "impact": "Annulation de fréquences, son creux"
+    },
+    {
+      "type": "phase_problem",
+      "band": "Mediums",
+      "severity": "critical",
+      "description": "Corrélation très faible (-0.049)",
+      "impact": "Annulation de fréquences, son creux"
+    },
+    {
+      "type": "phase_problem",
+      "band": "Aigus",
+      "severity": "critical",
+      "description": "Corrélation très faible (0.006)",
+      "impact": "Annulation de fréquences, son creux"
+    },
+    {
+      "type": "frequency_excess",
+      "band": "Aigus",
+      "severity": "high",
+      "description": "Trop d'énergie (4.8x la référence)",
+      "impact": "Fatigue auditive, déséquilibre"
+    }
+  ],
+  "recommendations_by_priority": {
+    "immediate": [
+      "🔄 Corriger la phase sur Graves - Inverser la polarité ou ajuster le timing",
+      "🔄 Corriger la phase sur Mediums - Inverser la polarité ou ajuster le timing",
+      "🔄 Corriger la phase sur Aigus - Inverser la polarité ou ajuster le timing"
+    ],
+    "important": [
+      "🎛️ Réduire Aigus de 3-6dB pour équilibrer"
+    ],
+    "optional": []
+  },
+  "quality_score": 0,
+  "summary": "Qualité à améliorer - Retravailler les points critiques"
+}
