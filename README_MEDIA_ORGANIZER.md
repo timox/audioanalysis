@@ -3,7 +3,7 @@
 Script PowerShell qui scanne un disque, identifie tous les dossiers contenant des
 photos ou des vidéos, et les regroupe dans un dossier de destination unique.
 Le nom de chaque sous-dossier de destination est la **concaténation du chemin
-du dossier parent d'origine**.
+du dossier parent d'origine**. La déduplication par hash est pilotée par un CSV.
 
 ## Principe
 
@@ -15,43 +15,82 @@ du dossier parent d'origine**.
 La lettre du lecteur est conservée en préfixe (`C_...`) pour éviter les
 collisions si vous scannez plusieurs disques.
 
-## Utilisation
+## Workflow en 3 passes (pilotées par le même CSV)
 
-### 1. Dry run (simulation — mode par défaut, ne déplace RIEN)
+Le fichier **`MediaMove_Files.csv`** (une ligne par fichier) est le pivot :
+généré en passe 1, enrichi en passe 2, consommé en passe 3. Vous pouvez
+l'inspecter et le corriger à la main entre chaque passe.
+
+### Passe 1 — Scan + dry run (ne déplace RIEN)
 
 ```powershell
 .\Organize-MediaFolders.ps1 -SourceRoot C:\ -Destination D:\Destination
 ```
 
-Le dry run affiche et vérifie :
+- Ignore les fichiers < `-MinFileSizeKB` (défaut **50 Ko**) pour ne pas
+  ramener les icônes et vignettes d'applications
+- Vérifie la **longueur des chemins de destination** (alerte si > 240 caractères)
+- Compare la **taille totale nécessaire** à l'**espace libre** du disque cible
+- Pré-détecte les **candidats doublons** (fichiers de même taille)
+- Génère `MediaMove_Files.csv` (pivot) + `MediaMove_Report.csv` (synthèse par dossier)
 
-- la **longueur des chemins de destination** (alerte si > 240 caractères, limite Windows MAX_PATH)
-- la **taille totale nécessaire** vs l'**espace libre** du disque de destination
-- les **doublons potentiels** :
-  - collisions de dossiers de destination (plusieurs sources → même cible)
-  - fichiers identiques (même nom + même taille) présents dans plusieurs dossiers
-- un **rapport CSV** complet : `MediaMove_Report.csv`
-
-### 2. Exécution réelle (après vérification du rapport)
+### Passe 2 — Confirmation des doublons par hash
 
 ```powershell
-.\Organize-MediaFolders.ps1 -SourceRoot C:\ -Destination D:\Destination -Execute
+.\Organize-MediaFolders.ps1 -VerifyDuplicates
 ```
 
-Le script refuse de s'exécuter si des chemins sont trop longs ou si l'espace
-disque est insuffisant. Les collisions de noms de fichiers sont résolues par
-suffixe (`photo_1.jpg`, `photo_2.jpg`, ...). Les échecs sont journalisés dans
-`MediaMove_Errors.log`.
+Stratégie rapide et efficace :
+
+1. Seuls les fichiers de **même taille** sont candidats (les autres ne sont jamais lus)
+2. **Hash partiel** — MD5 des 64 premiers Ko — pour écarter très vite les faux positifs
+3. **Hash complet** (MD5) uniquement quand les hash partiels coïncident
+
+Les doublons confirmés sont **marqués dans le CSV** : colonnes `FullHash`,
+`IsDuplicate`, `DuplicateGroup` et `Action`. Un seul exemplaire par groupe
+garde `Action=MOVE` ; les autres passent à `Action=SKIP_DUPLICATE`.
+
+### Passe 3 — Transfert dédoublonné final
+
+```powershell
+# Déplacement
+.\Organize-MediaFolders.ps1 -Destination D:\Destination -Execute
+
+# Ou copie (les originaux restent en place)
+.\Organize-MediaFolders.ps1 -Destination D:\Destination -Execute -CopyMode
+```
+
+- Relit le **même CSV** et ne transfère que les lignes `Action=MOVE` :
+  **un seul exemplaire** de chaque doublon arrive dans la destination
+- Refuse de démarrer si des chemins sont trop longs ou si l'espace manque
+- Avertit si la passe 2 n'a pas été faite alors que des candidats existent
+- Collisions de noms résolues par suffixe (`photo_1.jpg`, ...) ;
+  échecs journalisés dans `MediaMove_Errors.log`
 
 ## Paramètres
 
 | Paramètre | Défaut | Description |
 |---|---|---|
-| `-SourceRoot` | `C:\` | Racine du scan |
-| `-Destination` | `D:\Destination` | Dossier de destination (créé si absent) |
-| `-Execute` | désactivé | Sans ce switch : dry run uniquement |
+| `-SourceRoot` | `C:\` | Racine du scan (passe 1) |
+| `-Destination` | `D:\Destination` | Dossier de destination |
+| `-VerifyDuplicates` | — | Passe 2 : confirme les doublons par hash |
+| `-Execute` | — | Passe 3 : transfère selon le CSV |
+| `-CopyMode` | — | Avec `-Execute` : copie au lieu de déplacer |
+| `-MinFileSizeKB` | `50` | Taille minimale d'un fichier (anti-icônes) |
 | `-MinFilesPerFolder` | `1` | Nb minimum de médias pour retenir un dossier |
-| `-ReportPath` | `.\MediaMove_Report.csv` | Chemin du rapport CSV |
+| `-FilesCsvPath` | `.\MediaMove_Files.csv` | CSV pivot des 3 passes |
+| `-ReportPath` | `.\MediaMove_Report.csv` | Rapport par dossier (passe 1) |
+
+## Colonnes du CSV pivot (`MediaMove_Files.csv`)
+
+| Colonne | Rôle |
+|---|---|
+| `SourcePath`, `FileName`, `SizeBytes` | Identité du fichier |
+| `DestinationFolder`, `DestinationPath`, `DestPathLength` | Cible calculée |
+| `SizeCandidate` | `True` = doublon *potentiel* (même taille qu'un autre) |
+| `PartialHash`, `FullHash` | Remplis par la passe 2 |
+| `IsDuplicate`, `DuplicateGroup` | Doublon *confirmé* + identifiant de groupe (hash) |
+| `Action` | `MOVE` (transféré) ou `SKIP_DUPLICATE` (ignoré en passe 3) |
 
 ## Extensions reconnues
 
